@@ -93,7 +93,7 @@
         forte.kitty.settings = {
           allow_remote_control = "password";
           # Passwordless requests may only focus a window, open a new one, or close one.
-          remote_control_password = "\"\" focus-window launch close-window";
+          remote_control_password = "\"\" focus-window launch close-window ls";
           listen_on = "unix:/tmp/kitty";
         };
         forte.lazygit.settings = {
