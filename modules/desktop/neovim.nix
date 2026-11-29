@@ -101,19 +101,27 @@
             let
               lazygitEdit = pkgs.writeShellApplication {
                 name = "lazygit-edit";
-                runtimeInputs = [ pkgs.coreutils ];
+                runtimeInputs = [
+                  pkgs.coreutils
+                  pkgs.kitty
+                ];
                 text = ''
                   file=$(realpath -m -- "$1")
                   line=''${2:-0}
-
-                  if [ -n "''${NVIM:-}" ]; then
-                    ${lib.getExe cfg.package} --server "$NVIM" --remote-send '<C-\><C-n><cmd>close<cr>'
-                    ${lib.getExe cfg.package} --server "$NVIM" --remote-expr "v:lua.LazygitEdit([==[$file]==], $line)" >/dev/null
-                  elif [ "$line" -gt 0 ]; then
-                    exec nvim-focus "+$line" "$file"
-                  else
-                    exec nvim-focus "$file"
+                  args=("$file")
+                  if [ "$line" -gt 0 ]; then
+                    args=("+$line" "$file")
                   fi
+
+                  id=$(${lib.getExe cfg.package} -l ${nvimFindScript} "$file" "$line" 2>/dev/null) || id=""
+                  if [ -n "$id" ] && kitty @ focus-window -m "id:$id" >/dev/null 2>&1; then
+                    if [ -n "''${NVIM:-}" ]; then
+                      ${lib.getExe cfg.package} --server "$NVIM" --remote-send '<C-\><C-n><cmd>close<cr>' || true
+                    fi
+                    exit 0
+                  fi
+
+                  exec kitty -1 ${lib.getExe cfg.package} "''${args[@]}"
                 '';
               };
             in
