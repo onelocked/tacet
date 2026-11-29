@@ -8,7 +8,7 @@
       group = "sxyazi";
     };
   };
-  exo.core =
+  exo.skeleton =
     {
       pkgs,
       lib,
@@ -32,6 +32,8 @@
     in
     {
       config = lib.mkIf cfg.enable {
+        forte.xdg.desktopEntries."yazi".noDisplay = true;
+
         hj.packages = [ cfg.package ];
 
         programs.fish.shellFunctions.y.body = # fish
@@ -195,17 +197,6 @@
             };
           };
         };
-      };
-    };
-
-  exo.mods.desktop =
-    { lib, config, ... }:
-    let
-      cfg = config.forte.yazi;
-    in
-    {
-      config = lib.mkIf cfg.enable {
-        forte.xdg.desktopEntries."yazi".noDisplay = true;
       };
     };
   perSystem =

@@ -2,11 +2,6 @@
   exo.mods.desktop = {
     forte.hyprland.lua.window-rules = # lua
       ''
-        --         ▀             █                                ▀█
-        -- █   █  ▀█   █▀▀▀▄ ▄▀▀▀█ ▄▀▀▀▄ █   █       █▄▀▀▀ █   █   █   ▄▀▀▀▄ ▄▀▀▀▀
-        -- █ █ █   █   █   █ █   █ █   █ █ █ █ ▀▀▀▀▀ █     █   █   █   █▀▀▀▀  ▀▀▀▄
-        -- ▀▄█▄▀  ▄█▄  █   █ ▀▄▄▄█ ▀▄▄▄▀ ▀▄█▄▀       █     ▀▄▄▄█   ▀▄▄ ▀▄▄▄▄ ▄▄▄▄▀
-
         hl.window_rule({
           -- Fix some dragging issues with XWayland
           name     = "fix-xwayland-drags",

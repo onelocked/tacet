@@ -91,16 +91,6 @@
                   softrealtime = "auto";
                   renice = 15;
                 };
-                cpu = {
-                  park_cores = "0,1";
-                  pin_cores = "2,3,4,5,6,7";
-                  governor = "performance";
-                  energy_perf_preference = "performance";
-                };
-                custom = {
-                  start = "${config.forte.quickshell.package}/bin/tuishell ipc call gamemode set 1";
-                  end = "${config.forte.quickshell.package}/bin/tuishell ipc call gamemode set 0";
-                };
               };
             };
           })

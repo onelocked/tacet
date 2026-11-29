@@ -1,13 +1,9 @@
 {
   exo.mods.desktop =
+    { scheme, pkgs, ... }:
     {
-      scheme,
-      pkgs,
-      ...
-    }:
-    {
-      forte = {
-        gtk = {
+      perUser.onelock = {
+        forte.gtk = {
           icons = {
             name = "Papirus-Dark";
             package = pkgs.papirus-icon-theme;
@@ -103,6 +99,18 @@
                     --shade-color: rgba(0, 0, 0, 0.36);
                 }
               '';
+          };
+        };
+      };
+      perUser.pipi = {
+        forte.gtk = {
+          icons = {
+            name = "Papirus-Dark";
+            package = pkgs.papirus-icon-theme.override { color = "grey"; };
+          };
+          theme = {
+            name = "adw-gtk3-dark";
+            package = pkgs.adw-gtk3;
           };
         };
       };

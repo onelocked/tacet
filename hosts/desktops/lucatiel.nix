@@ -10,18 +10,33 @@
         gaming
         neovim
         shadps4
+        dev
       ];
       extraConfig =
         {
           config,
           inputs',
           pkgs,
+          lib,
           ...
         }:
         {
           sops.defaultSopsFile = ../../.secrets/personal.yaml;
           forte.flatpak.enable = true;
           forte.kitty.server.enable = false;
+
+          forte.gamemod.settings = {
+            cpu = {
+              park_cores = "0,1";
+              pin_cores = "2,3,4,5,6,7";
+              governor = "performance";
+              energy_perf_preference = "performance";
+            };
+            custom = lib.mkfIf config.forte.quickshell.enable {
+              start = "${config.forte.quickshell.package}/bin/tuishell ipc call gamemode set 1";
+              end = "${config.forte.quickshell.package}/bin/tuishell ipc call gamemode set 0";
+            };
+          };
 
           services.nfs.server = {
             enable = true;
@@ -155,6 +170,7 @@
       };
 
       services.xserver.videoDrivers = [ "nvidia" ]; # needed to  have nviida drivers enabled
+
       forte.allowUnfree = [
         "nvidia-x11"
         "nvidia-kernel-modules"

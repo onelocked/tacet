@@ -178,44 +178,6 @@
             xdg.terminal-exec.settings = {
               default = [ "kitty.desktop" ];
             };
-            forte.hyprland.lua = {
-              window-rules = # lua
-                ''
-                  hl.window_rule({
-                    name             = "kitty",
-                    match            = { class = "kitty" },
-                    opacity          = "1 override 1 override",
-                    fullscreen_state = "0 1",
-                  })
-                  hl.window_rule({
-                    name  = "kitty-scroll",
-                    match = { class = "kitty" },
-                    scrolling_width = 0.333,
-                  })
-                  hl.window_rule({
-                    name             = "kitty-diff",
-                    match            = { class = "diff-nvim" },
-                    float = true,
-                    size = "2100 1200",
-                    center = true,
-                  })
-                '';
-              keybinds = # lua
-                ''
-                  hl.bind("SUPER + T", function()
-                      local win = hl.get_active_window()
-                      if not win or win.class ~= "kitty" then
-                          hl.dispatch(hl.dsp.exec_raw("kitty -1"))
-                          return
-                      end
-                      -- Hyprland has no KITTY_LISTEN_ON variable; pass the socket explicitly.
-                      hl.dispatch(hl.dsp.exec_raw(
-                          "kitty @ --to ${cfg.settings.listen_on}-" .. win.pid ..
-                          " launch --type=os-window --cwd=current --source-window=state:focused || kitty -1"
-                      ))
-                  end)
-                '';
-            };
             xdg.mime.defaultApplications =
               [
                 "terminal"
@@ -224,6 +186,63 @@
               ]
               |> map (mime: lib.nameValuePair mime [ "kitty.desktop" ])
               |> lib.listToAttrs;
+
+            perUser.onelock = {
+              forte.hyprland.lua = {
+                window-rules = # lua
+                  ''
+                    hl.window_rule({
+                      name             = "kitty",
+                      match            = { class = "kitty" },
+                      opacity          = "1 override 1 override",
+                      fullscreen_state = "0 1",
+                    })
+                    hl.window_rule({
+                      name  = "kitty-scroll",
+                      match = { class = "kitty" },
+                      scrolling_width = 0.333,
+                    })
+                  '';
+                keybinds = # lua
+                  ''
+                    hl.bind("SUPER + T", function()
+                        local win = hl.get_active_window()
+                        if not win or win.class ~= "kitty" then
+                            hl.dispatch(hl.dsp.exec_raw("kitty -1"))
+                            return
+                        end
+                        -- Hyprland has no KITTY_LISTEN_ON variable; pass the socket explicitly.
+                        hl.dispatch(hl.dsp.exec_raw(
+                            "kitty @ --to ${cfg.settings.listen_on}-" .. win.pid ..
+                            " launch --type=os-window --cwd=current --source-window=state:focused || kitty -1"
+                        ))
+                    end)
+                  '';
+              };
+            };
+
+            perUser.pipi = {
+              forte.hyprland.lua = {
+                window-rules = # lua
+                  ''
+                    hl.window_rule({
+                      name             = "kitty",
+                      match            = { class = "kitty" },
+                      opacity          = "1 override 1 override",
+                      fullscreen_state = "0 1",
+                    })
+                    hl.window_rule({
+                      name  = "kitty-scroll",
+                      match = { class = "kitty" },
+                      scrolling_width = 0.5,
+                    })
+                  '';
+                keybinds = # lua
+                  ''
+                    hl.bind("SUPER + T", hl.dsp.exec_raw("kitty -1"))
+                  '';
+              };
+            };
           }
           (lib.mkIf cfg.server.enable {
             hj.systemd.services.kitty-server = {

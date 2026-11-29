@@ -4,7 +4,7 @@
     group = "cli";
     type = "fetch";
   };
-  exo.core = { self', ... }: {
+  exo.mods.dev = { self', ... }: {
     hj.packages = [ self'.packages.mddog ];
   };
   perSystem = { pkgs, inputs, ... }: {

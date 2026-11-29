@@ -7,7 +7,7 @@
       group = "sxyazi";
     };
   };
-  exo.core =
+  exo.mods.dev =
     { pkgs, lib, ... }:
     {
       forte.yazi = {

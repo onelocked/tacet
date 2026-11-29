@@ -1,5 +1,5 @@
 {
-  exo.core =
+  exo.mods.dev =
     { lib, scheme, ... }:
     {
       forte.yazi = with scheme; {

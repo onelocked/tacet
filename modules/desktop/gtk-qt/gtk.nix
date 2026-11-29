@@ -5,6 +5,7 @@
       pkgs,
       config,
       self',
+      constants,
       ...
     }:
     let
@@ -12,13 +13,12 @@
       cursor = config.forte.cursor;
 
       dconfSettings =
-        with cfg;
         let
-          mkFont = name: "${name} ${font.size}";
+          mkFont = name: "${name} ${cfg.font.size}";
         in
         {
           "ca/desrt/dconf-editor".show-warning = false;
-          "org/gnome/desktop/thumbnailers".disable-all = true;
+          "org/gnome/desktop/thumbnailers".disable-all = constants.username == "onelock";
           "org/gnome/desktop/screen-time-limits" = {
             history-enabled = false;
           };
@@ -28,14 +28,14 @@
             autorun-never = true;
           };
           "org/gnome/desktop/interface" = {
-            gtk-theme = theme.name;
-            icon-theme = icons.name;
+            gtk-theme = cfg.theme.name;
+            icon-theme = cfg.icons.name;
             cursor-theme = cursor.name;
             cursor-size = cursor.size;
             color-scheme = "prefer-dark";
-            font-name = mkFont font.sansSerif;
-            document-font-name = mkFont font.serif;
-            monospace-font-name = mkFont font.mono;
+            font-name = mkFont cfg.font.sansSerif;
+            document-font-name = mkFont cfg.font.serif;
+            monospace-font-name = mkFont cfg.font.mono;
             font-antialiasing = "rgba";
             font-hinting = "full";
             text-scaling-factor = 1.0;

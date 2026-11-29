@@ -1,9 +1,14 @@
 {
   exo.core =
-    { lib, server, ... }:
+    {
+      config,
+      lib,
+      server,
+      ...
+    }:
     {
       networking = {
-        firewall.enable = true;
+        firewall.enable = lib.mkDefault true;
         networkmanager.enable = true;
       };
 
@@ -13,9 +18,7 @@
 
       services.avahi = lib.mkIf (!server) {
         enable = true;
-        settings = {
-          publish."disable-publishing" = false;
-        };
+        settings.publish."disable-publishing" = false;
         openFirewall = true;
         nssmdns4 = true;
       };
@@ -26,6 +29,36 @@
         kernel.sysctl = {
           "net.ipv4.tcp_congestion_control" = "bbr";
           "net.core.default_qdisc" = "cake";
+        };
+      };
+
+      sops.secrets."pipi/wifi/ssid" = { };
+      sops.secrets."pipi/wifi/psk" = { };
+      perUser.pipi = {
+        networking.networkmanager = {
+          ensureProfiles = {
+            environmentFiles = [
+              config.sops.secrets."pipi/wifi/ssid".path
+              config.sops.secrets."pipi/wifi/psk".path
+            ];
+            profiles.home-wifi = {
+              connection = {
+                id = "home-wifi";
+                type = "wifi";
+                autoconnect = true;
+              };
+              wifi = {
+                mode = "infrastructure";
+                ssid = "$WIFI_SSID";
+              };
+              wifi-security = {
+                key-mgmt = "wpa-psk";
+                psk = "$WIFI_PSK";
+              };
+              ipv4.method = "auto";
+              ipv6.method = "auto";
+            };
+          };
         };
       };
     };

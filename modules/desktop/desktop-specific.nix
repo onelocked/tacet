@@ -7,15 +7,13 @@
 
         services.displayManager.enable = lib.mkForce false;
 
-        services.gvfs.enable = false;
-
         services.scx-loader = {
           enable = true;
           package = pkgs.scx.rustscheds;
           config.scheduler = "scx_cake"; # 🎂
         };
 
-        programs.seahorse.enable = false;
+        programs.seahorse.enable = true;
         services.gnome.gnome-keyring.enable = true;
         security.pam.services.login.enableGnomeKeyring = true;
         forte.persist.home.directories = [ ".local/share/keyrings" ];
@@ -27,7 +25,6 @@
         };
 
         hj.packages = with pkgs; [
-          silicon
           wl-clipboard
           app2unit
         ];

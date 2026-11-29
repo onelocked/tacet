@@ -16,18 +16,33 @@
           ".cache/jellium-desktop"
           ".config/jellium-desktop"
         ];
-        forte.hyprland.lua.window-rules = # lua
-          ''
-            hl.window_rule({
-              name             = "jellium-desktop",
-              match            = { class = "net.nullsum.JelliumDesktop" },
-              workspace        = "6",
-              opacity          = "1 override",
-              idle_inhibit = "focus",
-            })
-          '';
-      };
 
+        perUser.onelock = {
+          forte.hyprland.lua.window-rules = # lua
+            ''
+              hl.window_rule({
+                name             = "jellium-desktop",
+                match            = { class = "net.nullsum.JelliumDesktop" },
+                workspace        = "6",
+                opacity          = "1 override",
+                idle_inhibit = "focus",
+              })
+            '';
+        };
+
+        perUser.pipi = {
+          forte.hyprland.lua.window-rules = # lua
+            ''
+              hl.window_rule({
+                name             = "jellium-desktop",
+                match            = { class = "net.nullsum.JelliumDesktop" },
+                opacity          = "1 override",
+                idle_inhibit = "focus",
+                fullscreen_state = "0 1",
+              })
+            '';
+        };
+      };
       options.forte.jellium-desktop = {
         enable = lib.mkEnableOption "jellium-desktop" // {
           default = true;

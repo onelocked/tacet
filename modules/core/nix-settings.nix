@@ -55,7 +55,10 @@
         };
       };
 
-      environment.systemPackages = [ pkgs.rom ];
+      environment.systemPackages = [
+        pkgs.rom
+        pkgs.dix
+      ];
       hj.xdg.config.files = {
         "rom/config.toml".text = # bash
           ''

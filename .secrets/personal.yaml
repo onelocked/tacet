@@ -8,6 +8,16 @@ wireguard:
         firekeeper: ENC[AES256_GCM,data:P+hRzxDMMZKLXcgs/39FjHulnIsVQZbfzeZyAO2jTfOJcscw4yEUJWJLP0E=,iv:HXQ/3yYJeu0fh5OXlGpt7juLZQ8Ylk+7yg+42PWso/E=,tag:sZsV0X7rZzkgnpeB2/iXmw==,type:str]
         lucatiel: ENC[AES256_GCM,data:J2CznJISk4Y+aDUmxkGhy7i3mypMIjAKvAw12T3QIVhTwbdnsZaNrN3TsTs=,iv:Ed9g2a54Sr9U9U2KSHO+QCHBA2e51pk9Vx5aZVjuFLk=,tag:fOB3T1TAOxs23PL4GJBHrg==,type:str]
 kitty: ENC[AES256_GCM,data:X2B/hOHOUCVYklfk3WaYhMEI5RXONo6pPYH8Ij6st0FKB/mVFIkuQMyVd272wA/n,iv:WhaDs28Mlu3QAcx84kWeWCXX7o/erhqoV+iDDV21Vv8=,tag:+aQiRemuxiJYRp+ibKJZ/Q==,type:str]
+pipi:
+    linux-password: ENC[AES256_GCM,data:pkTNNBrfYysmBU9Yflvi3Cpp/D2eVsBe6d6gxAgY8ccR5XrSG7/1vwWpaTgJgdbGZYOezWZcGYpge/KwBe3yAbqtuC2zfFLKODw+PGrKih323Z1XjOvHrbzQpnjcMwKu5cdatif+OvOp3A==,iv:IKFcYl2/JkfT+2mO5Q/C6qcRFBEuLbdp9UZSDGpuaFw=,tag:s1OL5ehE9DWG7B1ybpReZA==,type:str]
+    wifi:
+        ssid: ENC[AES256_GCM,data:a5SZ8paTkrGMABEdMt7dN3AL6Ua4r/s+,iv:SQ0hevfMfotj44hO4fqSTMj1Hq93THnStzSIFFlwWOM=,tag:6bzyFjmhtBUKnsVACpxoKw==,type:str]
+        psk: ENC[AES256_GCM,data:Og9AjH6oqwS+At0y1fg2f6J8BQ==,iv:T0mmTeSzNj+dfMbm6e2hIQ8BFtj6jnUuy5/D8BOBEw0=,tag:K0e6wwk68TpqvSDGz30P9Q==,type:str]
+    amnezia:
+        privateKey: ENC[AES256_GCM,data:mrUY8EQAeJ2fWvLvPEsQgccphl56RN0reIQr1aCGh8rXxo4rGcBMFKFBvYc=,iv:XYkah40/6oYq4hxnkOGRb3gecIwteB/EK2o3n4e1kLc=,tag:7HeVNaFjusRmlLd5GCL8JA==,type:str]
+        presharedKey: ENC[AES256_GCM,data:1TC/b5H6jG/MI0xNWHhAPljS2XaYJKbTt+2wFjeKtqPdDL73MEby+VQyfiM=,iv:bZlc5ee9B09G2Z7r+M7ImipknoKsIGvxzet1Ono54Jg=,tag:HGYPXXe/iMzdGypL7K4vuA==,type:str]
+        endpoint: ENC[AES256_GCM,data:CNVSrz5eWPCE7qeUMEsx+mfh,iv:9OoK7gqzQ/uljlKrKiBM11QjKxFWY8TBSjCVAqxY+KA=,tag:+cN1SStnafaZK5gZa3+K3w==,type:str]
+    discord-webhook: ENC[AES256_GCM,data:AAxwoYTe4fdoz6fsxCmzDxeyKLV/JA8SX5FR6ptHqEOzMx9al4QkpBKCSSneXAalsmZPVq2F8Iy5RRwn4HC2L2gP8DnZG8gsoWXXcbk7DL2taBOzv/xdbQEYSKa0UQNa9s2Bl0/G0C1j0vhPteG/9tTYyq6AH8m+8g==,iv:VMaXg/u/Rd2jfpam1UaOvVKOURl3xHTQV9pv6y6XYKs=,tag:Fm5B5wdxTlelHS3oUk5mzw==,type:str]
 sops:
     age:
         - enc: |
@@ -19,7 +29,7 @@ sops:
             Sn1H32atf/JWJ12T+NSMatF9byNu4vGk4oM7WBJab9c7FApGX1pyCA==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1cu7gutqmcpxgst7xfqzq6tjmvr02w33ew0q7678nj85zqe7ly99s5fjx0m
-    lastmodified: "2026-11-17T19:48:30Z"
-    mac: ENC[AES256_GCM,data:OKHz+0j5lz5mAzuSgzPwa8yb85nVPnT7jIAg/NGI4pmn43CflY0lxybMW+eZxBh52j66M/6Dnwt+Ik3jbARertsDyn4+MR6LXq0OU/qxcrWt3QUBTvyPdgSijemCvkrr49UImSRJxiG4HuLyuazN8JDrl1kZve8qx0R1vJex4C4=,iv:F/VQ/XI2TBD1E48XkZ2k0EP13MQ752sQslY0SQwR7XA=,tag:iRWelG4IUVVN/hQAh7D5Ug==,type:str]
+    lastmodified: "2026-11-30T17:11:17Z"
+    mac: ENC[AES256_GCM,data:6reSV/01WcRwCSguu/pvDwojIPfAuTFHAok3NERRKV6ilW5KJ648jquFU+Y0HsNZMvdAWsY1pR1bobdppRDy9s5KnOPI+ColP6lWUBpiNh1tpzJB83Gc6aA7bR1eIEiHm7kQ+mefL6j7quD36aRiBaAYYXkhZ8EAFrim8w7WGxk=,iv:bbSN8qVEIGaqsaFtqCKiJUxL5NdDM4SOSR9x3GIqE6I=,tag:ahBxwRouZBvT5Ip27m23gQ==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3

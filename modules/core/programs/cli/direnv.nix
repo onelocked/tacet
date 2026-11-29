@@ -1,5 +1,5 @@
 {
-  exo.core = {
+  exo.mods.dev = {
     programs.direnv = {
       enable = true;
       nix-direnv.enable = true;

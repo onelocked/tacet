@@ -1,5 +1,5 @@
 {
-  exo.mods.opencode = { pkgs, ... }: {
+  exo.mods.agents = { pkgs, ... }: {
     hj.packages = with pkgs; [
       opencode
       omp

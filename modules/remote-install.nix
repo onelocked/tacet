@@ -175,36 +175,34 @@
     vm-empty = {
       bare = true;
       system = "x86_64-linux";
-      modules = [
-        {
-          boot.loader.grub.device = "/dev/vda";
-          fileSystems."/" = {
-            device = "/dev/vda1";
-            fsType = "ext4";
-          };
+      extraConfig = {
+        boot.loader.grub.device = "/dev/vda";
+        fileSystems."/" = {
+          device = "/dev/vda1";
+          fsType = "ext4";
+        };
 
-          virtualisation.vmVariant = {
-            virtualisation.memorySize = 4096;
-            virtualisation.cores = 2;
+        virtualisation.vmVariant = {
+          virtualisation.memorySize = 4096;
+          virtualisation.cores = 2;
 
-            virtualisation.forwardPorts = [
-              {
-                from = "host";
-                host.port = 2222;
-                guest.port = 22;
-              }
-            ];
+          virtualisation.forwardPorts = [
+            {
+              from = "host";
+              host.port = 2222;
+              guest.port = 22;
+            }
+          ];
 
-            virtualisation.diskSize = 20480;
-          };
+          virtualisation.diskSize = 20480;
+        };
 
-          services.openssh.enable = true;
-          services.openssh.settings.PermitRootLogin = "yes";
-          users.users.root.password = "nixos";
+        services.openssh.enable = true;
+        services.openssh.settings.PermitRootLogin = "yes";
+        users.users.root.password = "nixos";
 
-          system.stateVersion = "25.11";
-        }
-      ];
+        system.stateVersion = "25.11";
+      };
     };
     vm-deploy-test = {
       user = "onelock";

@@ -1,14 +1,11 @@
+---
 keys:
   - &personal age1cu7gutqmcpxgst7xfqzq6tjmvr02w33ew0q7678nj85zqe7ly99s5fjx0m
   - &vps_key age1jc5xaxymmx44q9zcxjttcdg6t7ec582d3z4xq7v9tjh6vp72y42qwljkl9
-
 creation_rules:
   - path_regex: personal\.yaml$
     key_groups:
-    - age:
-      - *personal
-
+      - age: [*personal]
   - path_regex: vps\.yaml$
     key_groups:
-    - age:
-      - *vps_key
+      - age: [*vps_key]

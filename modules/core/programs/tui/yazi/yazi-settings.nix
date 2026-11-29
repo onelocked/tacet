@@ -1,5 +1,5 @@
 {
-  exo.core = {
+  exo.mods.dev = {
     forte.yazi = {
       enable = true;
       settings = {

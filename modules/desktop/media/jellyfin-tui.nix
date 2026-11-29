@@ -36,9 +36,7 @@
         };
       };
       options.forte.jellyfin-tui = {
-        enable = lib.mkEnableOption "jellyfin-tui" // {
-          default = true;
-        };
+        enable = lib.mkEnableOption "jellyfin-tui";
       };
     };
 }

@@ -16,7 +16,7 @@
       // (if builtins.isString v then { url = v; } else v)
     );
 
-  exo.core =
+  exo.mods.dev =
     {
       pkgs,
       lib,

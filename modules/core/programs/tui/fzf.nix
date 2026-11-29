@@ -1,5 +1,5 @@
 {
-  exo.core =
+  exo.mods.dev =
     { scheme, ... }:
     {
       forte.fzf = {

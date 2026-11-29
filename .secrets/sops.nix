@@ -18,8 +18,14 @@
       sops = {
         useSystemdActivation = true;
         age = {
-          # NOTE: paths from persist are used, they need to exist before impermanence does its thing
-          keyFile = "/persist${config.hj.directory}/.config/sops/age/keys.txt";
+          # Persisted hosts read the key from the persist store (it must exist
+          # before impermanence links it); hosts without persistence keep it
+          # in their real home.
+          keyFile =
+            if config.forte.persist.enable then
+              "/persist${config.hj.directory}/.config/sops/age/keys.txt"
+            else
+              "${config.hj.directory}/.config/sops/age/keys.txt";
           # This will generate a new key if the key specified above does not exist
           generateKey = false;
         };

@@ -1,11 +1,6 @@
 {
-  exo.core =
-    {
-      scheme,
-      self',
-      pkgs,
-      ...
-    }:
+  exo.mods.dev =
+    { scheme, pkgs, ... }:
     {
       forte.lazygit = {
         enable = true;

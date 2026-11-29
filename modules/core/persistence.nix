@@ -10,7 +10,7 @@
       cfg = config.forte.persist;
     in
     {
-      config = {
+      config = lib.mkIf cfg.enable {
         fileSystems."/nix".neededForBoot = true;
         fileSystems."/persist".neededForBoot = true;
 
@@ -62,6 +62,9 @@
 
       options.forte = {
         persist = {
+          enable = lib.mkEnableOption "persistence" // {
+            default = true;
+          };
           root =
             let
               assertNoHomeDirs =

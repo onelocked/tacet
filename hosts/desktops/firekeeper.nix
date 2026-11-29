@@ -10,7 +10,8 @@
         neovim
         media
         remote-access
-        opencode
+        agents
+        dev
       ];
       extraConfig =
         {

@@ -8,7 +8,7 @@
   };
 
   exo.mods.desktop =
-    { self', ... }:
+    { self', constants, ... }:
     {
       forte.hyprland.plugins = [ self'.legacyPackages.scrolloverview ];
       forte.hyprland.lua.scroll-overview = # lua
@@ -41,7 +41,7 @@
                 },
               })
 
-              hl.bind("SUPER + G", function()
+              hl.bind("${if constants.username == "onelock" then "SUPER + G" else "SUPER + Tab"}", function()
                   hl.plugin.scrolloverview.overview("toggle all")
               end)
 

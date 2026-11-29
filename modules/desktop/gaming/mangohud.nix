@@ -1,5 +1,5 @@
 {
-  exo.mods.gaming = {
+  exo.mods.gaming = { constants, lib, ... }: {
     forte.gaming.mangohud = {
       enable = true;
 
@@ -12,7 +12,7 @@
         background_alpha = 0;
         fps = true;
         frametime = true;
-        fps_limit = "60+30+0"; # careful with the fps limiter, Dark Souls 2 SOFTS doesn't like it
+        fps_limit = "60+30+0";
         fps_limit_method = "early";
         toggle_fps_limit = "Alt_L+f";
         horizontal = true;
@@ -25,6 +25,21 @@
         vram = true;
 
         toggle_hud = "Alt_L+m";
+      }
+      // lib.optionalAttrs (constants.username == "pipi") {
+        # single color for everything
+        text_color = "a7a7a7";
+        gpu_color = "a7a7a7";
+        cpu_color = "a7a7a7";
+        vram_color = "a7a7a7";
+        ram_color = "a7a7a7";
+        engine_color = "a7a7a7";
+        io_color = "a7a7a7";
+        frametime_color = "a7a7a7";
+        media_player_color = "a7a7a7";
+        wine_color = "a7a7a7";
+        battery_color = "a7a7a7";
+        network_color = "a7a7a7";
       };
     };
   };

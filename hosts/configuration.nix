@@ -20,76 +20,97 @@
             rootPath,
             ...
           }:
-          lib.nixosSystem {
-            specialArgs = {
-              inherit
-                inputs
-                self'
-                inputs'
-                packages'
-                rootPath
-                hostName
-                ;
-              inherit (hostConfig) hardware theme server;
-              scheme = mkScheme config.schemes.${hostConfig.theme};
-              constants = {
-                username = hostConfig.user;
-                homedir = "/home/${hostConfig.user}";
+          let
+            base = lib.nixosSystem {
+              specialArgs = {
+                inherit
+                  inputs
+                  self'
+                  inputs'
+                  packages'
+                  rootPath
+                  hostName
+                  ;
+                inherit (hostConfig) hardware theme server;
+                scheme = mkScheme config.schemes.${hostConfig.theme};
+                constants = {
+                  username = hostConfig.user;
+                  homedir = "/home/${hostConfig.user}";
+                };
               };
-            };
-            modules =
-              hostConfig.modules
-              ++ [
-                {
-                  networking.hostName = lib.mkDefault hostName;
-                  nixpkgs.hostPlatform = lib.mkDefault hostConfig.system;
-                }
-              ]
-              ++ lib.optionals (!hostConfig.bare) (
-                [
-                  inputs.disko.nixosModules.disko
-                  config.exo.skeleton
-                  config.exo.core
-                  config.exo.hardware.${hostConfig.hardware}
-                  config.exo.disko.${hostConfig.hardware}
-                  hostConfig.extraConfig
+              modules =
+                hostConfig.modules
+                ++ [
+                  {
+                    networking.hostName = lib.mkDefault hostName;
+                    nixpkgs.hostPlatform = lib.mkDefault hostConfig.system;
+                  }
                 ]
-                ++ lib.optional (!hostConfig.server) config.exo.mods.desktop
-                ++ lib.optional hostConfig.server { environment.variables.TERM = "xterm-256color"; }
-              );
-          }
+                ++ lib.optionals (!hostConfig.bare) (
+                  [
+                    inputs.disko.nixosModules.disko
+                    config.exo.skeleton
+                    config.exo.core
+                    config.exo.hardware.${hostConfig.hardware}
+                    config.exo.disko.${hostConfig.hardware}
+                    hostConfig.extraConfig
+                  ]
+                  ++ lib.optional (!hostConfig.server) config.exo.mods.desktop
+                  ++ lib.optional hostConfig.server { environment.variables.TERM = "xterm-256color"; }
+                );
+            };
+          in
+          if hostConfig.bare then
+            base
+          else
+            base.extendModules {
+              modules = [ (lib.attrByPath [ hostConfig.user ] { } base.config.perUser) ];
+            }
         )
       );
     exo.core =
       {
         config,
         constants,
+        lib,
         server,
         ...
       }:
       let
-        password = config.sops.secrets."linux-password".path;
+        password =
+          config.sops.secrets."${
+            if constants.username == "onelock" then "linux-password" else "pipi/linux-password"
+          }".path;
       in
       {
-        sops.secrets."linux-password".neededForUsers = true; # Required for pre-user-creation
-        users = {
-          mutableUsers = false;
-          users.${constants.username} = {
-            hashedPasswordFile = password;
-            isNormalUser = true;
-            useDefaultShell = true;
-            extraGroups = [
-              "wheel" # Always keep wheel for sudo access
-            ]
-            ++ lib.optionals (!server) [
-              "networkmanager"
-              "kvm"
-              "input"
-              "disk"
-              "libvirtd"
-              "video"
-              "audio"
-            ];
+        options.perUser = lib.mkOption {
+          type = lib.types.lazyAttrsOf lib.types.deferredModule;
+          default = { };
+          description = "Config applied only when the host user matches the attribute name";
+        };
+
+        config = {
+          sops.secrets."linux-password".neededForUsers = true; # Required for pre-user-creation
+          sops.secrets."pipi/linux-password".neededForUsers = true;
+          users = {
+            mutableUsers = false;
+            users.${constants.username} = {
+              hashedPasswordFile = password;
+              isNormalUser = true;
+              useDefaultShell = true;
+              extraGroups = [
+                "wheel" # Always keep wheel for sudo access
+              ]
+              ++ lib.optionals (!server) [
+                "networkmanager"
+                "kvm"
+                "input"
+                "disk"
+                "libvirtd"
+                "video"
+                "audio"
+              ];
+            };
           };
         };
       };

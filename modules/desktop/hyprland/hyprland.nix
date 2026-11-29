@@ -5,14 +5,12 @@
       group = "hypr";
     };
   };
-  exo.mods.desktop = {
+  exo.mods.desktop = { config, ... }: {
     forte.hyprland = {
       enable = true;
       withUWSM = true;
-      withTermFileChooser = true;
-      withHyprpolkit = false;
       withHyprshutdown = true;
-      withHypridle = false;
+      withHyprpolkit = !config.forte.quickshell.enable;
     };
   };
 
@@ -106,13 +104,26 @@
               "PATH=/run/wrappers/bin:/etc/profiles/per-user/%u/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:$PATH";
 
             xdg.portal = {
-              wlr.enable = false;
               enable = true;
               extraPortals = [
                 cfg.portalPackage
                 pkgs.xdg-desktop-portal-gtk
               ];
               configPackages = lib.mkDefault [ cfg.package ];
+              config.hyprland = {
+                default = lib.mkForce [
+                  "hyprland"
+                  "gtk"
+                ];
+                "org.freedesktop.impl.portal.FileChooser" = lib.mkForce (
+                  if config.forte.xdg.termfilechooser.enable then [ "termfilechooser" ] else [ "gnome" ]
+                );
+                "org.freedesktop.impl.portal.Secret" = lib.mkForce [ "gnome-keyring" ];
+                "org.freedesktop.impl.portal.Chooser" = lib.mkForce [ "none" ];
+                "org.freedesktop.impl.portal.AppChooser" = lib.mkForce [ "gtk" ];
+                "org.freedesktop.impl.portal.OpenURI" = lib.mkForce [ "gtk" ];
+                "org.freedesktop.impl.portal.Settings" = lib.mkForce [ "gtk" ];
+              };
             };
             security.pam.services.login.enableGnomeKeyring = true;
             services.getty.autologinUser = constants.username;
@@ -145,20 +156,6 @@
                 }
                 end)
               '';
-          })
-          (lib.mkIf cfg.withTermFileChooser {
-            xdg.portal.config.hyprland = {
-              default = lib.mkForce [
-                "hyprland"
-                "gtk"
-              ];
-              "org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "termfilechooser" ];
-              "org.freedesktop.impl.portal.Secret" = lib.mkForce [ "gnome-keyring" ];
-              "org.freedesktop.impl.portal.Chooser" = lib.mkForce [ "none" ];
-              "org.freedesktop.impl.portal.AppChooser" = lib.mkForce [ "gtk" ];
-              "org.freedesktop.impl.portal.OpenURI" = lib.mkForce [ "gtk" ];
-              "org.freedesktop.impl.portal.Settings" = lib.mkForce [ "gtk" ];
-            };
           })
           (lib.mkIf (cfg.withUWSM) {
             forte.xdg.desktopEntries."uuctl".noDisplay = true;
@@ -289,7 +286,6 @@
         };
 
         withUWSM = lib.mkEnableOption "uwsm";
-        withTermFileChooser = lib.mkEnableOption "termfilchooser";
         withHyprpolkit = lib.mkEnableOption "hyprpolkit";
         withHyprshutdown = lib.mkEnableOption "hyprshutdown";
         withHypridle = lib.mkEnableOption "hypridle";

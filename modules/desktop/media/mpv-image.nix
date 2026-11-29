@@ -32,7 +32,6 @@
           Ctrl+r         set video-zoom 0 ; set video-pan-x 0 ; set video-pan-y 0
         '';
     };
-
   };
   exo.skeleton =
     {

@@ -11,7 +11,7 @@
       iniFormat = lib.generators.toINI { };
     in
     {
-      config = lib.mkIf cfg.enable {
+      config = lib.mkIf (cfg.enable && config.forte.yazi.enable) {
         xdg.portal = {
           extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
           config.common = {
