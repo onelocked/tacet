@@ -14,7 +14,7 @@
         enable = true;
         protontricks.enable = true;
         extraPackages = with pkgs; [
-          self'.packages.mangohud
+          mangohud
           gamemode
           pulseaudio
           systemd
@@ -26,7 +26,7 @@
         package =
           pkgs.steam.override {
             extraLibraries = pkgs: [
-              self'.packages.mangohud
+              pkgs.mangohud
               pkgs.gamemode
               pkgs.gamemode.lib
             ];
