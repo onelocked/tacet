@@ -10,7 +10,6 @@
     "hyprland": "github:hyprwm/Hyprland",
     "jellium-desktop": "github:andrewrabert/jellium-desktop",
     "lan-mouse": "github:feschber/lan-mouse",
-    "mangohud": "github:flightlessmango/MangoHud",
     "mddog": "github:qu8n/mddog",
     "nitovim": "github:onelocked/nitovim",
     "nixos-core": "github:manic-systems/nixos-core",
@@ -143,15 +142,6 @@
     "rev": "69958c625163649b69e27d0a6fb5a3edd596a467",
     "narHash": "sha256-5M3fR20KcHo2YjrQRKf9geVYh37yrlWZ55XWXecAn1k=",
     "lastModified": 1792937279
-  },
-  "mangohud": {
-    "type": "git",
-    "url": "https://github.com/flightlessmango/MangoHud.git",
-    "ref": "HEAD",
-    "rev": "14e38c67c212e556ef7af4203e840cce087db0db",
-    "narHash": "sha256-SFXDRGj+G2UgxBD54EWQizp053pCjuNqZiEvk2L8pNc=",
-    "lastModified": 1796007745,
-    "submodules": true
   },
   "mddog": {
     "type": "github",
