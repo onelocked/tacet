@@ -55,7 +55,6 @@
     };
   tack.inputs.jellium-desktop = {
     url = "gh:andrewrabert/jellium-desktop";
-    frozen = true;
     submodules = true;
     type = "fetch";
     group = "desktop";
