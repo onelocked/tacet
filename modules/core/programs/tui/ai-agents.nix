@@ -1,7 +1,6 @@
 {
   exo.mods.agents = { pkgs, ... }: {
     hj.packages = with pkgs; [
-      opencode
       omp
       pi-coding-agent
       python3

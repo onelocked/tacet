@@ -122,9 +122,9 @@
     "type": "github",
     "owner": "hyprwm",
     "repo": "Hyprland",
-    "rev": "ed339718c7570eccb0ee5e79d60a4932132c4b22",
-    "narHash": "sha256-bkUWYHqFVOTax9WD9X6VtiLzem86vV9StFgHxrqYzrM=",
-    "lastModified": 1796053875,
+    "rev": "97f1d42160f70616720954d064ebc7f3ad817235",
+    "narHash": "sha256-+5swe52gEbpCKT9E5g5C9tcALbHB2uprjTQ95Jayjbc=",
+    "lastModified": 1796084493,
     "public": true
   },
   "jellium-desktop": {
@@ -229,11 +229,11 @@
   },
   "proton-ge": {
     "type": "fixed",
-    "url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-15/GE-Proton11-15-x86_64.tar.gz",
-    "sha256": "sha256-0C/3daZAlD7b3qHZtlsPES6eWQ6zF5Cat/A4ihZs3rI=",
+    "url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-16/GE-Proton11-16-x86_64.tar.gz",
+    "sha256": "sha256-3EF+M/5hIW5puuA76hPMDbpilpCcTr/YsWXOYvAc320=",
     "unpack": "tarball",
-    "tag": "GE-Proton11-15",
-    "version": "11-15"
+    "tag": "GE-Proton11-16",
+    "version": "11-16"
   },
   "quickshell": {
     "type": "github",
@@ -366,9 +366,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "056d382c19034d8f17035036da280d33b684319a",
-    "narHash": "sha256-/vlKLlNee7ZIw95mWvyNkEI7vtgykACFGlujcIGhn6o=",
-    "lastModified": 1795937355,
+    "rev": "cf30607239a0d731da1dae82926d39bc5d210c60",
+    "narHash": "sha256-X7VJW0G+I2L3glAcbgDkzPgXSOMZ2KXo1Rdnm/w3ETk=",
+    "lastModified": 1796066984,
     "public": true
   },
   "theme-store": {
@@ -420,9 +420,9 @@
     "type": "github",
     "owner": "0xc000022070",
     "repo": "zen-browser-flake",
-    "rev": "c7698fe8722342121891fa6a6ac1353264304075",
-    "narHash": "sha256-XmQRYmCd22MpWiwyFtuuDJuar4nennR0AlRgAdznQgQ=",
-    "lastModified": 1796061361,
+    "rev": "204643278a6873b4ff0cabe29f379b30f44b104c",
+    "narHash": "sha256-Yai06TeJHe8nBSwm0F4UW32ZktY9BWhKFOxOn+6EZQk=",
+    "lastModified": 1796085992,
     "public": true
   }
 }
