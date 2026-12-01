@@ -48,6 +48,10 @@
               ''
                 # Prevent buildFHSEnv from automatically bind-mounting all root host directories (like /home, /root, /var, etc.)
                 ignored+=(/*)
+                # Bind the Wayland socket
+                for sock in "''${XDG_RUNTIME_DIR:-}/''${WAYLAND_DISPLAY:-}" "''${XDG_RUNTIME_DIR:-}/wayland-0"; do
+                  [[ -S "$sock" ]] && ro_mounts+=(--ro-bind "$sock" "$sock")
+                done
               '';
             extraBwrapArgs = [
               "--ro-bind-try /sys /sys"
@@ -56,17 +60,12 @@
               "--ro-bind-try /run/opengl-driver-32 /run/opengl-driver-32"
               "--ro-bind-try /run/current-system /run/current-system"
               "--ro-bind-try /run/dbus /run/dbus"
-              "--ro-bind-try /run/nscd /run/nscd"
               "--ro-bind-try /run/systemd /run/systemd"
 
-              "--bind-try /tmp/.X11-unix /tmp/.X11-unix"
-              "--bind-try $XDG_RUNTIME_DIR/$WAYLAND_DISPLAY $XDG_RUNTIME_DIR/$WAYLAND_DISPLAY"
-              "--bind-try $XDG_RUNTIME_DIR/wayland-0 $XDG_RUNTIME_DIR/wayland-0"
-              "--bind-try $XDG_RUNTIME_DIR/pipewire-0 $XDG_RUNTIME_DIR/pipewire-0"
-              "--bind-try $XDG_RUNTIME_DIR/pulse $XDG_RUNTIME_DIR/pulse"
-              "--bind-try $XDG_RUNTIME_DIR/bus $XDG_RUNTIME_DIR/bus"
-              "--ro-bind-try $XDG_RUNTIME_DIR/speech-dispatcher $XDG_RUNTIME_DIR/speech-dispatcher"
-              "--bind-try $XDG_RUNTIME_DIR/gamemode $XDG_RUNTIME_DIR/gamemode"
+              "--ro-bind-try /tmp/.X11-unix /tmp/.X11-unix"
+              "--ro-bind-try $XDG_RUNTIME_DIR/pipewire-0 $XDG_RUNTIME_DIR/pipewire-0"
+              "--ro-bind-try $XDG_RUNTIME_DIR/pulse $XDG_RUNTIME_DIR/pulse"
+              "--ro-bind-try $XDG_RUNTIME_DIR/bus $XDG_RUNTIME_DIR/bus"
 
               "--tmpfs $HOME"
               "--bind-try $HOME/.steam $HOME/.steam"
@@ -85,7 +84,6 @@
               "--ro-bind-try $HOME/.icons $HOME/.icons"
               "--ro-bind-try $HOME/.local/share/icons $HOME/.local/share/icons"
               "--ro-bind-try $HOME/.local/share/fonts $HOME/.local/share/fonts"
-              "--bind-try $HOME/.local/share/applications $HOME/.local/share/applications"
 
               "--bind-try /games /games"
               "--bind-try /steam /steam"

@@ -93,6 +93,15 @@
                 };
               };
             };
+            security.polkit.extraConfig = ''
+              polkit.addRule(function(action, subject) {
+                if (action.id.indexOf("com.feralinteractive.GameMode.") === 0 &&
+                    (subject.isInGroup("gamemode") || subject.user == "${constants.username}")) {
+                  return polkit.Result.YES;
+                }
+              });
+            '';
+            users.users.${constants.username}.extraGroups = [ "gamemode" ];
           })
           (lib.mkIf cfg.ntsync.enable {
             # support driver for emulation of NT synchronization, used by Wine/Proton
