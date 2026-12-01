@@ -191,7 +191,6 @@
                 idle_inhibit   = "focus",
                 suppress_event = "maximize",
                 tag = "proton-game",
-                content = "game",
             })
             -- focus steam when the game window is closed
             local GAME_TAG    = "proton-game"

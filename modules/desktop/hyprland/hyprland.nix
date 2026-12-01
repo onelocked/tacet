@@ -303,6 +303,91 @@
         hyprland = packages'.hyprland.overrideAttrs (oldAttrs: {
           doCheck = false;
           patches = (oldAttrs.patches or [ ]) ++ [
+            (pkgs.writeText "window-initial-focus" # cpp
+              ''
+                diff --git a/src/desktop/view/window/Window.cpp b/src/desktop/view/window/Window.cpp
+                index 13af16b..69a367f 100644
+                --- a/src/desktop/view/window/Window.cpp
+                +++ b/src/desktop/view/window/Window.cpp
+                @@ -867,6 +867,9 @@ void CWindow::requestClientFullscreen(const SClientFullscreenRequest& request) {
+                         if (m_isMapped) {
+                             if (request.fullscreen.value()) {
+                                 static auto PCLIENTREQFSHANDLER = CConfigValue<Config::BOOL>("binds:client_requested_fs_uses_layout_handler");
+                +                if (m_target->floating() && !m_ruleApplicator->static_.floating.has_value() && *PCLIENTREQFSHANDLER &&
+                +                    Fullscreen::controller()->tiledLayoutSupportsLayoutFS(m_workspace))
+                +                    Config::Actions::floatWindow(Config::Actions::TOGGLE_ACTION_DISABLE, m_self.lock());
+                                 // Keep ternery as `? nullopt : false` because the "layout allowed" means handler is not contrained, so let controller decide if there's an applicable layout handler
+                                 Fullscreen::controller()->setFullscreenMode(m_self.lock(), std::nullopt, Fullscreen::FSMODE_FULLSCREEN,
+                                                                             (*PCLIENTREQFSHANDLER) ? std::nullopt : std::optional<bool>(false));
+                @@ -1430,6 +1433,11 @@ void CWindow::mapWindow() {
+
+                     syncInitialWorkspaceToken(m_workspace);
+
+                +    static auto PCLIENTREQFSHANDLER = CConfigValue<Config::BOOL>("binds:client_requested_fs_uses_layout_handler");
+                +    if (requestedClientFSMode == Fullscreen::FSMODE_FULLSCREEN && !m_ruleApplicator->static_.floating.has_value() && !m_fullscreenPolicy->requestSuppression().fullscreen &&
+                +        *PCLIENTREQFSHANDLER && Fullscreen::controller()->tiledLayoutSupportsLayoutFS(m_workspace))
+                +        m_target->setFloatingInitial(false);
+                +
+                     m_swallowing->reserveCandidate();
+
+                     // emit the IPC event before the layout might focus the window to avoid a focus event first
+                @@ -1509,8 +1517,9 @@ void CWindow::mapWindow() {
+                             Fullscreen::controller()->setFullscreenMode(Fullscreen::controller()->getFullscreenWindow(m_workspace), Fullscreen::FSMODE_NONE, std::nullopt);
+                     }
+
+                +    // A captured pointer must not block a new window's focus from moving to it.
+                     if (!m_ruleApplicator->noFocus().valueOrDefault() && !(m_state & WINDOW_STATE_NO_INITIAL_FOCUS) && (!TRAITS.overrideRedirect || TRAITS.wantsFocus) && !workspaceSilent &&
+                -        !monitorSilent && (!PFORCEFOCUS || PFORCEFOCUS == m_self.lock()) && !g_pInputManager->isConstrained()) {
+                +        !monitorSilent && (!PFORCEFOCUS || PFORCEFOCUS == m_self.lock())) {
+
+                         // don't steal pointer focus with X11 when buttons are held (e.g., during drags)
+                         // if the incoming window is an OR
+                @@ -1529,6 +1538,10 @@ void CWindow::mapWindow() {
+                     if (requestedClientFSMode == Fullscreen::FSMODE_MAXIMIZED && m_fullscreenPolicy->requestSuppression().maximize)
+                         requestedClientFSMode.reset();
+
+                +    if (!requestedFSState.has_value() && !requestedInternalFSMode.has_value() && requestedClientFSMode == Fullscreen::FSMODE_FULLSCREEN && !m_target->floating() &&
+                +        m_ruleApplicator->syncFullscreen().valueOrDefault())
+                +        requestedInternalFSMode = Fullscreen::FSMODE_FULLSCREEN;
+                +
+                     if (!(m_state & WINDOW_STATE_NO_INITIAL_FOCUS) && (requestedInternalFSMode.has_value() || requestedClientFSMode.has_value() || requestedFSState.has_value())) {
+                         // fix fullscreen on requested (basically do a switcheroo)
+                         std::optional<bool> wasFullscreenLayoutHandled = std::nullopt;
+                diff --git a/src/managers/fullscreen/FullscreenController.cpp b/src/managers/fullscreen/FullscreenController.cpp
+                index a736860..f051760 100644
+                --- a/src/managers/fullscreen/FullscreenController.cpp
+                +++ b/src/managers/fullscreen/FullscreenController.cpp
+                @@ -152,6 +152,17 @@ bool CFullscreenController::layoutManagedFS(const PHLWINDOW window) {
+                     return FS_HANDLER_NAME & FULLSCREEN_HANDLER_LAYOUT;
+                 }
+
+                +bool CFullscreenController::tiledLayoutSupportsLayoutFS(const PHLWORKSPACE workspace) {
+                +    if (!workspace)
+                +        return false;
+                +
+                +    const auto HANDLERS = getFsHandlersForWorkspace(workspace);
+                +    if (!HANDLERS.TILED_FS_HANDLER)
+                +        return false;
+                +
+                +    return HANDLERS.TILED_FS_HANDLER->getFullscreenHandlerName() & FULLSCREEN_HANDLER_LAYOUT;
+                +}
+                +
+                 bool CFullscreenController::hasFullscreen(const PHLWORKSPACE workspace, const std::optional<bool> covering) {
+                     if (!workspace)
+                         return false;
+                diff --git a/src/managers/fullscreen/FullscreenController.hpp b/src/managers/fullscreen/FullscreenController.hpp
+                index 1c650ad..3b4d70a 100644
+                --- a/src/managers/fullscreen/FullscreenController.hpp
+                +++ b/src/managers/fullscreen/FullscreenController.hpp
+                @@ -29,6 +29,7 @@ namespace Fullscreen {
+                         bool            isAllowedOverPresentedFullscreen(const PHLWINDOW window);
+
+                         bool            layoutManagedFS(const PHLWINDOW window);
+                +        bool            tiledLayoutSupportsLayoutFS(const PHLWORKSPACE workspace);
+
+                         // Workspace
+              ''
+            )
             (pkgs.writeText "fix-scrolling-spawn" # cpp
               ''
                 diff --git a/src/layout/algorithm/tiled/scrolling/ScrollTapeController.cpp b/src/layout/algorithm/tiled/scrolling/ScrollTapeController.cpp
