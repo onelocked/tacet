@@ -4,10 +4,6 @@
       url = "gh:nixos/nixpkgs/nixos-unstable";
       group = "nix";
     };
-    manix = {
-      url = "gh:manic-systems/manix";
-      group = "nix";
-    };
     disko = {
       url = "gh:nix-community/disko";
       group = "nix";
@@ -17,14 +13,8 @@
       group = "nix";
     };
   };
-  perSystem = { inputs', ... }: {
-    remotePackages.manix = inputs'.manix.packages.default.overrideAttrs {
-      doCheck = false;
-    };
-  };
   exo.core =
     {
-      self',
       pkgs,
       lib,
       constants,
@@ -36,7 +26,7 @@
       nix = {
         channel.enable = false; # required for nix-shell -p to work, set it to true if needed
         optimise.automatic = true;
-        package = self'.packages.manix;
+        package = lib.mkDefault pkgs.nixVersions.latest;
         settings = {
           allow-import-from-derivation = false;
           trusted-users = [ constants.username ];
