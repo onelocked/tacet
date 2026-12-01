@@ -1,5 +1,5 @@
 {
-  exo.mods.media =
+  exo.skeleton =
     {
       self',
       lib,
