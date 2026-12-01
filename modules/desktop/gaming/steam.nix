@@ -111,7 +111,7 @@
         forte.hyprland.lua.window-rules = # lua
           ''
             hl.on("workspace.active", function(ws)
-              if not ws or ws.id ~= 5 then
+              if not ws or ws.id ~= 1 then
                 return
               end
 
@@ -138,7 +138,7 @@
                   class = "^steam$",
                   title = "negative:^(notificationtoasts_.*_desktop)$",
               },
-              workspace = "5 silent",
+              workspace = "1 silent",
               scrolling_width = 0.505,
             })
 
@@ -187,7 +187,7 @@
                 name  = "move-all-games",
                 match = { xdg_tag = "proton-game" },
                 content        = "game",
-                workspace      = "6",
+                workspace      = "2",
                 idle_inhibit   = "focus",
                 suppress_event = "maximize",
                 tag = "proton-game",

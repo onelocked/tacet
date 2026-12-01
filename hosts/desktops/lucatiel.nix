@@ -69,7 +69,7 @@
               })
 
               hl.on("hyprland.start", function()
-                hl.dispatch(hl.dsp.exec_cmd("sleep 5 && wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.35"))
+                hl.dispatch(hl.dsp.exec_cmd("sleep 5 && wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.45"))
               end)
             '';
 
