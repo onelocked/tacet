@@ -44,28 +44,6 @@ in
       }:
       {
         packages = { inherit (packages') tack; };
-        packages.tack-fish-completions =
-          let
-            tackInputNames = lib.concatStringsSep " " (lib.attrNames config.tack.inputs);
-          in
-          pkgs.writeTextDir "share/fish/vendor_completions.d/tack.fish" /* fish */ ''
-            function __tack_patch_subcommand
-                set -l words (commandline -opc)
-                test (count $words) -eq 2; and test "$words[2]" = patch
-            end
-
-            function __tack_patch_name
-                set -l words (commandline -opc)
-                test (count $words) -eq 3; and test "$words[2]" = patch; and contains -- $words[3] add update rm
-            end
-
-            complete -c tack -f
-            complete -c tack -n __fish_use_subcommand -a 'init update look verify tree add rm alias freeze unfreeze signer patch materialize dedup undo redo'
-            complete -c tack -n '__fish_seen_subcommand_from update look tree freeze unfreeze materialize rm' -a '${tackInputNames}'
-            complete -c tack -n __tack_patch_subcommand -a 'add update rm'
-            complete -c tack -n __tack_patch_name -a '${tackInputNames}'
-          '';
-
         apps.tack-rebuild = {
           type = "app";
           meta.description = "A flake-file like, pins.toml updater for tack";
@@ -200,16 +178,17 @@ in
       };
 
     exo.core =
-      { packages', self', ... }:
+      { packages', ... }:
       {
-        hj.packages = [
-          packages'.tack
-          self'.packages.tack-fish-completions
-        ];
+        hj.packages = [ packages'.tack ];
         hj.environment.sessionVariables = {
           TACK_NIX_CONF_TOKENS = "1";
         };
         forte.persist.home.directories = [ ".cache/nix" ];
+
+        programs.fish.interactiveShellInit = ''
+          COMPLETE=fish tack | source
+        '';
       };
   };
   options.tack = {
