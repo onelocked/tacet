@@ -64,6 +64,10 @@ group = "desktop"
 type = "fetch"
 url = "gh:feschber/lan-mouse"
 
+[inputs.manix]
+group = "nix"
+url = "gh:manic-systems/manix"
+
 [inputs.mddog]
 group = "cli"
 type = "fetch"

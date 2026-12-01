@@ -10,6 +10,7 @@
     "hyprland": "github:hyprwm/Hyprland",
     "jellium-desktop": "github:andrewrabert/jellium-desktop",
     "lan-mouse": "github:feschber/lan-mouse",
+    "manix": "github:manic-systems/manix",
     "mddog": "github:qu8n/mddog",
     "nitovim": "github:onelocked/nitovim",
     "nixos-core": "github:manic-systems/nixos-core",
@@ -79,9 +80,9 @@
     "type": "github",
     "owner": "hercules-ci",
     "repo": "flake-parts",
-    "rev": "024633cd702b10285db5cb19b40ad48d2399ba60",
-    "narHash": "sha256-zTwuwezD0w3hpga6a6P8emidzAZFyWqlNeRBlpWOOl8=",
-    "lastModified": 1790898470
+    "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+    "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+    "lastModified": 1793576659
   },
   "flake-utils": {
     "type": "github",
@@ -142,6 +143,15 @@
     "rev": "69958c625163649b69e27d0a6fb5a3edd596a467",
     "narHash": "sha256-5M3fR20KcHo2YjrQRKf9geVYh37yrlWZ55XWXecAn1k=",
     "lastModified": 1792937279
+  },
+  "manix": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "manix",
+    "rev": "492dd9af8b5a5c57cc65c5b33f1f02156bf79f7c",
+    "narHash": "sha256-BcQdixTA/GfIav11mEnqzwvS55HbS4Bw1KS03CZxj0g=",
+    "lastModified": 1796086814,
+    "public": true
   },
   "mddog": {
     "type": "github",
