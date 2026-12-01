@@ -25,14 +25,14 @@
           forte.flatpak.enable = true;
           forte.kitty.server.enable = false;
 
-          forte.gamemod.settings = {
+          programs.gamemode.settings = {
             cpu = {
               park_cores = "0,1";
               pin_cores = "2,3,4,5,6,7";
               governor = "performance";
               energy_perf_preference = "performance";
             };
-            custom = lib.mkfIf config.forte.quickshell.enable {
+            custom = lib.mkIf config.forte.quickshell.enable {
               start = "${config.forte.quickshell.package}/bin/tuishell ipc call gamemode set 1";
               end = "${config.forte.quickshell.package}/bin/tuishell ipc call gamemode set 0";
             };
