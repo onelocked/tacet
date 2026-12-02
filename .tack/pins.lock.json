@@ -1,6 +1,7 @@
 {
   "$declared": {
     "apple-font-emoji": "https://github.com/samuelngs/apple-emoji-ttf/releases/download/macos-26-20260613-f1fc560b/AppleColorEmoji-Linux.ttf",
+    "cef-binary": "https://cef-builds.spotifycdn.com/cef_binary_{version}+g{commit}+chromium-{major}.{minor}.{build}.{patch}_linux64_minimal.tar.bz2",
     "cliphist": "github:sentriz/cliphist",
     "confirm-dialog": "github:onelocked/confirm-dialog.yazi",
     "disko": "github:nix-community/disko",
@@ -45,6 +46,14 @@
     "url": "https://release-assets.githubusercontent.com/github-production-release-asset/158348890/e9b8c2f1-632b-4d58-ad41-d9eae0f93b64?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-07-12T13%3A47%3A04Z&rscd=attachment%3B+filename%3DAppleColorEmoji-Linux.ttf&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-07-12T12%3A46%3A32Z&ske=2026-07-12T13%3A47%3A04Z&sks=b&skv=2018-11-09&sig=BCOwE0R5JxRQ5gb62ADAwbRzTXK5MPJHiD%2FmKJzPhII%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc4Mzg2NTA4NywibmJmIjoxNzgzODYxNDg3LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.97WRNDFlg60EzhJ4k2FzW86C8R5xG4TGaj8NI1n5EUo&response-content-disposition=attachment%3B%20filename%3DAppleColorEmoji-Linux.ttf&response-content-type=application%2Foctet-stream",
     "sha256": "sha256-uMjtl/ZCuJuko2o+CWYZ8IBdBswlrhEW5pU7mBQq4gw=",
     "unpack": "file"
+  },
+  "cef-binary": {
+    "type": "fixed",
+    "url": "https://cef-builds.spotifycdn.com/cef_binary_158.0.6+g23f1736+chromium-158.0.8127.89_linux64_minimal.tar.bz2",
+    "sha256": "sha256-wLrHLPC8FeSZQNXll2jGyD9aC4g+euAbAlvzu2lj2wc=",
+    "unpack": "tarball",
+    "tag": "cef_binary_158.0.6+g23f1736+chromium-158.0.8127.89_linux64_minimal.tar.bz2",
+    "version": "158.0.6"
   },
   "cliphist": {
     "type": "github",

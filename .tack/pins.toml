@@ -22,6 +22,14 @@ group = "fonts"
 type = "fixed"
 url = "https://github.com/samuelngs/apple-emoji-ttf/releases/download/macos-26-20260613-f1fc560b/AppleColorEmoji-Linux.ttf"
 
+[inputs.cef-binary]
+group = "desktop"
+tag = "cef_binary_{version}+g{commit}+chromium-{major}.{minor}.{build}.{patch}_linux64_minimal.tar.bz2"
+tags_from = "https://cef-builds.spotifycdn.com/index.json"
+type = "fixed"
+unpack = "tarball"
+url = "https://cef-builds.spotifycdn.com/cef_binary_{version}+g{commit}+chromium-{major}.{minor}.{build}.{patch}_linux64_minimal.tar.bz2"
+
 [inputs.cliphist]
 group = "general"
 type = "fetch"

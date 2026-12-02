@@ -59,6 +59,15 @@
     type = "fetch";
     group = "desktop";
   };
+  tack.inputs.cef-binary = {
+    url = "https://cef-builds.spotifycdn.com/cef_binary_{version}+g{commit}+chromium-{major}.{minor}.{build}.{patch}_linux64_minimal.tar.bz2";
+    type = "fixed";
+    unpack = "tarball";
+    # Newest official linux64 minimal build, straight from the CEF CDN index.
+    tag = "cef_binary_{version}+g{commit}+chromium-{major}.{minor}.{build}.{patch}_linux64_minimal.tar.bz2";
+    tags_from = "https://cef-builds.spotifycdn.com/index.json";
+    group = "desktop";
+  };
   perSystem =
     {
       pkgs,
@@ -287,7 +296,6 @@
           {
             lib,
             stdenv,
-            fetchurl,
             glib,
             nss,
             nspr,
@@ -315,14 +323,7 @@
             libx11,
             libxshmfence,
             libxcb,
-            version ? "156.0.14",
-            gitRevision ? "4fa4ab5",
-            chromiumVersion ? "156.0.8078.48",
             buildType ? "Release",
-            srcHashes ? {
-              aarch64-linux = "sha256-zfzVyvqhJrt+ED47b73vlKObt5E5XrIf5mXr7NAI2ZU=";
-              x86_64-linux = "sha256-QZGskgqRoFLroEr7btgw1HrtRqPiRsQ0ovBiwjWI3Io=";
-            },
           }:
 
           let
@@ -358,23 +359,12 @@
               libxshmfence
             ];
 
-            selectSystem =
-              attrs:
-              attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system ${stdenv.hostPlatform.system}");
           in
           stdenv.mkDerivation {
             pname = "cef-binary";
-            inherit version;
+            version = inputs._meta.cef-binary.version;
 
-            src = fetchurl {
-              url = "https://cef-builds.spotifycdn.com/cef_binary_${version}+g${gitRevision}+chromium-${chromiumVersion}_${
-                selectSystem {
-                  aarch64-linux = "linuxarm64";
-                  x86_64-linux = "linux64";
-                }
-              }_minimal.tar.bz2";
-              hash = selectSystem srcHashes;
-            };
+            src = inputs.cef-binary;
 
             stripDebugList = [ "Release" ];
 
@@ -383,6 +373,7 @@
             installPhase = ''
               runHook preInstall
 
+              chmod -R u+w .
               sed 's/-O0/-O2/' -i cmake/cef_variables.cmake
               patchelf --set-rpath "${rpath}" --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" ${buildType}/chrome-sandbox
               patchelf --add-needed libudev.so --set-rpath "${rpath}" ${buildType}/libcef.so
