@@ -107,6 +107,7 @@
       config,
       lib,
       wrapPackage,
+      constants,
       ...
     }:
     let
@@ -167,11 +168,12 @@
             files."configuration/config.toml" = wrapPackage.toml {
               skip-shell-integration-prompt = true;
               skip-commit-generation-prompt = true;
+              worktree-path = "${constants.homedir}/Development/agentic-coding/{{ repo }}-wt/{{ branch | sanitize }}";
               merge = {
                 squash = false;
                 commit = false;
                 rebase = true;
-                remove = false;
+                remove = true;
                 verify = true;
                 ff = true;
               };
