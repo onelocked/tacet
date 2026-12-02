@@ -21,7 +21,17 @@ jobs:
         with:
           name: onelock
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-          skipPush: true  # we push tack explicitly, not every path the job touches
+          skipPush: true  # push tack explicitly
+      - name: Ensure patched tack is cached
+        run: |
+          PATCHED=$(nix-build .tack -A _patched.tack --no-out-link)
+          HASH=$(basename "$PATCHED" | cut -d'-' -f1)
+          if curl -s -f -I "https://onelock.cachix.org/$HASH.narinfo" >/dev/null; then
+            echo "patched tack is already cached."
+          else
+            echo "patched tack is not cached, pushing."
+            cachix push onelock "$PATCHED"
+          fi
       - name: Ensure tack is cached
         run: |
           TACK_PATH=$(nix eval --raw .#tack.outPath)
@@ -109,6 +119,9 @@ jobs:
         with:
           name: onelock
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+      - name: Fetch patched tack
+        run: |
+          nix-build .tack -A _patched.tack --no-out-link
       - name: Materialize required tack inputs
         run: |
           pkg="${{ matrix.package }}"
