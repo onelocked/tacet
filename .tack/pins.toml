@@ -173,6 +173,7 @@ url = "gh:nix-systems/default-linux"
 
 [inputs.tack]
 group = "nix"
+patches = ["patches/tack/raise-tag-page-limit.patch"]
 url = "gh:manic-systems/tack"
 
 [inputs.theme-store]

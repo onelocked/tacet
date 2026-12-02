@@ -369,7 +369,20 @@
     "rev": "cf30607239a0d731da1dae82926d39bc5d210c60",
     "narHash": "sha256-X7VJW0G+I2L3glAcbgDkzPgXSOMZ2KXo1Rdnm/w3ETk=",
     "lastModified": 1796066984,
-    "public": true
+    "public": true,
+    "patched": {
+      "path": "/nix/store/sb66n4gwpgzz62mij9di0n5n4qwh8y2b-source",
+      "narHash": "sha256-aJBxYt3dEviesH2ePQM7FR31fQ2AEx+q18iljbFJosg=",
+      "lastModified": 1796066984,
+      "patches": [
+        {
+          "source": "patches/tack/raise-tag-page-limit.patch",
+          "file": "patches/tack/raise-tag-page-limit.patch",
+          "sha256": "bc2d5e4a4fe66dd626f3f71cab46cac718f802c2f594ed90a326da19a4f48644"
+        }
+      ],
+      "diff": "861ac3b174827125b0f5b700b425c20932db94dd9aa3ee3c48ef1f4c44a89089"
+    }
   },
   "theme-store": {
     "type": "github",

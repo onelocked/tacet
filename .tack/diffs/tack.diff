@@ -1,0 +1,12 @@
+diff --git a/src/fetch/http.rs b/src/fetch/http.rs
+--- a/src/fetch/http.rs
++++ b/src/fetch/http.rs
+@@ -65,7 +65,7 @@
+ const GITHUB_GRAPHQL_URL: &str = "https://api.github.com/graphql";
+ const GITHUB_GRAPHQL_TIMEOUT: Duration = Duration::from_secs(15);
+ const DIFF_TIMEOUT: Duration = Duration::from_secs(15);
+-const MAX_BODY_BYTES: u64 = 10 * 1024 * 1024;
++const MAX_BODY_BYTES: u64 = 32 * 1024 * 1024;
+ const APPLICATION_JSON: &str = "application/json";
+ 
+ pub(super) fn agent() -> &'static Agent {
