@@ -24,6 +24,18 @@
               '';
             ghrun.body = # fish
               ''
+                if test "$(git branch --show-current)" != master
+                    echo "not on master, not running the workflow." >&2
+                    return 1
+                end
+                if test -n "$(git status --porcelain)"; or not git rev-parse --verify -q '@{u}' >/dev/null
+                    echo "uncommitted or unpushed changes. push first." >&2
+                    return 1
+                end
+                if test (git rev-list --count '@{u}..HEAD') -gt 0
+                    echo (git rev-list --count '@{u}..HEAD') " unpushed commit(s). push first." >&2
+                    return 1
+                end
                 set -l url (string match -r 'https://github\.com/\S+/actions/runs/\d+' -- (gh workflow run cachix.yml $argv 2>&1))
                 xdg-open $url &>/dev/null
               '';
