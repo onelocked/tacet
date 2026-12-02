@@ -27,7 +27,7 @@
             clearIfTracked(w)
           end)
 
-          hl.bind("ALT + SHIFT + E", function()
+          hl.bind("SUPER + SHIFT + E", function()
             if pipAddress ~= nil then
               local target = "address:" .. pipAddress
               hl.dispatch(hl.dsp.window.pin({ window = target }))
@@ -41,8 +41,8 @@
             if w == nil then return end
 
             hl.dispatch(hl.dsp.window.float({ action = "enable" }))
-            hl.dispatch(hl.dsp.window.move({ x = 1, y = 1063 }))
             hl.dispatch(hl.dsp.window.resize({ x = 669, y = 376 }))
+            hl.dispatch(hl.dsp.window.move({ x = 1, y = 1063 }))
             hl.dispatch(hl.dsp.window.pin())
             hl.dispatch(hl.dsp.window.cycle_next({ tiled = true }))
             pipAddress = w.address
