@@ -35,6 +35,14 @@
       forte.hyprland.lua.window-rules = # lua
         ''
           hl.window_rule({
+            name            = "Moonlight-no-activate",
+            match           = { class = "com.moonlight_stream.Moonlight", title = "Moonlight"},
+            fullscreen      = false,
+            suppress_event   = "fullscreen maximize activate activatefocus",
+            workspace       = "4 silent",
+            no_auto_hdr     = true,
+          })
+          hl.window_rule({
             name             = "Moonlight",
             match            = { class = "com.moonlight_stream.Moonlight", title = "firekeeper - Moonlight" },
             fullscreen       = false,
