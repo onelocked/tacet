@@ -130,6 +130,9 @@ url = "gh:quickshell-mirror/quickshell"
 [inputs.rclip-sync]
 url = "gh:onelocked/rclip-sync"
 
+[inputs.rls]
+url = "gh:onelocked/rls"
+
 [inputs.rust-overlay]
 url = "gh:oxalica/rust-overlay"
 

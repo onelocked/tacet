@@ -23,6 +23,7 @@
     "proton-ge": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/{tag}/{tag}-x86_64.tar.gz",
     "quickshell": "github:quickshell-mirror/quickshell",
     "rclip-sync": "github:onelocked/rclip-sync",
+    "rls": "github:onelocked/rls",
     "rust-overlay": "github:oxalica/rust-overlay",
     "scroll-overview": "github:onelocked/hyprland-scroll-overview/master",
     "sf-compact": "https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg",
@@ -259,6 +260,15 @@
     "rev": "26a82bceab0f1ef95109b883d21fa18dfad9b00f",
     "narHash": "sha256-Qo38ndRd/qx47sXam3wFGmfcPPhePf1drwKyr0NUcvI=",
     "lastModified": 1791558929
+  },
+  "rls": {
+    "type": "github",
+    "owner": "onelocked",
+    "repo": "rls",
+    "rev": "28a0b3373dd21c34cc1e634c96d9e664f276a7c6",
+    "narHash": "sha256-t4t4IDptvH0v+C5xo169HUioNx+g0r7A677/E8rbEvI=",
+    "lastModified": 1796350393,
+    "public": true
   },
   "rust-overlay": {
     "type": "github",
