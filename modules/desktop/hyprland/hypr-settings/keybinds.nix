@@ -54,6 +54,9 @@
           hl.bind("SUPER + k", hl.dsp.focus({ direction = "up" }))
           hl.bind("SUPER + j", hl.dsp.focus({ direction = "down" }))
 
+          hl.bind("SUPER + D", hl.dsp.focus({ workspace = "e+1" }))
+          hl.bind("SUPER + U", hl.dsp.focus({ workspace = "e-1" }))
+
           hl.bind("SUPER + SHIFT + k", hl.dsp.window.move({ workspace = "e-1" }))
           hl.bind("SUPER + SHIFT + j", hl.dsp.window.move({ workspace = "e+1" }))
 
