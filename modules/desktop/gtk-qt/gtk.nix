@@ -52,9 +52,11 @@
     in
     {
       config = lib.mkIf cfg.enable {
-        hj.packages = with cfg; [
-          theme.package
-          icons.package
+        hj.packages = [
+          cfg.theme.package
+          cfg.icons.package
+          pkgs.glib
+          pkgs.gsettings-desktop-schemas
         ];
 
         hj.xdg.config.files = lib.optionalAttrs (cfg.theme.css != "") (
