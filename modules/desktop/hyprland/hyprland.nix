@@ -108,6 +108,9 @@
               extraPortals = [
                 cfg.portalPackage
                 pkgs.xdg-desktop-portal-gtk
+              ]
+              ++ lib.optionals (!config.forte.xdg.termfilechooser.enable) [
+                pkgs.xdg-desktop-portal-gnome
               ];
               configPackages = lib.mkDefault [ cfg.package ];
               config.hyprland = {
