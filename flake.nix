@@ -1,6 +1,6 @@
 {
   outputs =
-    { self, ... }:
+    args:
     let
       inputs = import ./.tack;
       inherit (inputs.nixpkgs) lib;
@@ -27,7 +27,7 @@
         let
           pkgs = inputs.nixpkgs.legacyPackages.${system};
           inputs' = inputs |> lib.mapAttrs (_: projectInput system);
-          self' = projectInput system self;
+          self' = projectInput system args.self;
           packages' =
             inputs'
             |> lib.mapAttrs (
