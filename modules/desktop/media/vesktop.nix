@@ -419,7 +419,7 @@
                 exec = "${self'.packages.vpnrun}/bin/vpnrun ${vesktop-alt}/bin/vesktop-alt %U";
                 terminal = false;
                 type = "Application";
-                icon = "vesktop";
+                icon = "discord";
               };
             };
             forte.hyprland.lua.window-rules = # lua

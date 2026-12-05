@@ -1,5 +1,5 @@
 {
-  exo.mods.desktop = { pkgs, ... }: {
+  exo.mods.desktop = {
     security.rtkit.enable = true;
     services = {
       pulseaudio.enable = false;
@@ -14,20 +14,6 @@
       };
     };
     perUser.pipi = {
-      hj.systemd.services.qpwgraph = {
-        description = "qpwgraph PipeWire patchbay";
-        wantedBy = [ "graphical-session.target" ];
-        partOf = [ "graphical-session.target" ];
-        after = [
-          "graphical-session.target"
-          "pipewire.service"
-        ];
-        serviceConfig = {
-          ExecStart = "${pkgs.qpwgraph}/bin/qpwgraph --minimized --activated /home/pipi/Documents/audio.qpwgraph";
-          Restart = "on-failure";
-          RestartSec = 2;
-        };
-      };
       services.pipewire.extraConfig = {
         pipewire."90-virtual-sinks" =
           let
@@ -69,8 +55,8 @@
           "pulse.rules" = [
             {
               matches = [
-                { "application.process.binary" = "~.*([Vv]esktop|[Ee]quibop|[Aa]yu[Gg]ram).*"; }
-                { "application.name" = "~.*([Vv]esktop|[Ee]quibop|[Aa]yu[Gg]ram).*"; }
+                { "application.process.binary" = "~.*([Vv]esktop|[Ee]quibop|[Aa]yu[Gg]ram|[Mm]oonlight).*"; }
+                { "application.name" = "~.*([Vv]esktop|[Ee]quibop|[Aa]yu[Gg]ram|[Mm]oonlight).*"; }
               ];
               actions.update-props = {
                 "target.object" = "Private_sink";
