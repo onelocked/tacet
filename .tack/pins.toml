@@ -179,7 +179,6 @@ type = "fetch"
 url = "gh:AminurAlam/yazi-plugins"
 
 [inputs.sunbird]
-frozen = true
 group = "discord"
 type = "fixed"
 url = "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so"

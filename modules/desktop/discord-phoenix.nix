@@ -8,7 +8,6 @@
     };
     sunbird = {
       url = "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so";
-      frozen = true;
       type = "fixed";
       group = "discord";
     };

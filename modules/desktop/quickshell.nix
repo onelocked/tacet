@@ -62,7 +62,7 @@
             "SUPER + SPACE" = "dock search";
             "SUPER + ALT + L" = "lock lock";
             "ALT + SHIFT + A " = "booru toggle";
-            "Print" = "screenshot open";
+            "Print" = "screenshot toggle";
             "SUPER + V" = "clipboard toggle";
           }
           |> lib.mapAttrsToList (
