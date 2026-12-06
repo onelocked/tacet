@@ -40,6 +40,12 @@ group = "sxyazi"
 type = "fetch"
 url = "gh:onelocked/confirm-dialog.yazi"
 
+[inputs.discord-phoenix]
+frozen = true
+group = "discord"
+type = "fixed"
+url = "https://dl.redeem.saarland/desktop/gd033504/discord-phoenix-linux-x64.AppImage"
+
 [inputs.disko]
 group = "nix"
 url = "gh:nix-community/disko"
@@ -171,6 +177,12 @@ url = "gh:Gerg-L/spicetify-nix"
 group = "sxyazi"
 type = "fetch"
 url = "gh:AminurAlam/yazi-plugins"
+
+[inputs.sunbird]
+frozen = true
+group = "discord"
+type = "fixed"
+url = "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so"
 
 [inputs.systemctl-tui]
 group = "general"

@@ -55,8 +55,13 @@
           "pulse.rules" = [
             {
               matches = [
-                { "application.process.binary" = "~.*([Vv]esktop|[Ee]quibop|[Aa]yu[Gg]ram|[Mm]oonlight).*"; }
-                { "application.name" = "~.*([Vv]esktop|[Ee]quibop|[Aa]yu[Gg]ram|[Mm]oonlight).*"; }
+                {
+                  "application.process.binary" =
+                    "~.*([Vv]esktop|[Ee]quibop|[Aa]yu[Gg]ram|[Mm]oonlight|[Dd]iscord-phoenix).*";
+                }
+                {
+                  "application.name" = "~.*([Vv]esktop|[Ee]quibop|[Aa]yu[Gg]ram|[Mm]oonlight|[Dd]iscord-phoenix).*";
+                }
               ];
               actions.update-props = {
                 "target.object" = "Private_sink";

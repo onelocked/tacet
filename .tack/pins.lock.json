@@ -4,6 +4,7 @@
     "cef-binary": "https://cef-builds.spotifycdn.com/cef_binary_{version}+g{commit}+chromium-{major}.{minor}.{build}.{patch}_linux64_minimal.tar.bz2",
     "cliphist": "github:sentriz/cliphist",
     "confirm-dialog": "github:onelocked/confirm-dialog.yazi",
+    "discord-phoenix": "https://dl.redeem.saarland/desktop/gd033504/discord-phoenix-linux-x64.AppImage",
     "disko": "github:nix-community/disko",
     "fuzzy-search": "github:onelocked/fuzzy-search.yazi",
     "helium-browser": "github:amaanq/helium-flake",
@@ -32,6 +33,7 @@
     "sops-nix": "github:Mic92/sops-nix",
     "spicetify-nix": "github:Gerg-L/spicetify-nix",
     "spot": "github:AminurAlam/yazi-plugins",
+    "sunbird": "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so",
     "systemctl-tui": "github:rgwood/systemctl-tui",
     "systems": "github:nix-systems/default-linux",
     "tack": "github:manic-systems/tack",
@@ -76,6 +78,12 @@
     "rev": "0231323227dc97b1a4f070f4b8bf8c37d538a6df",
     "narHash": "sha256-3KxK0cTjm9z+ilXhBFbvWyZmWVfiaJKKIpbVcEABjYE=",
     "lastModified": 1779719331
+  },
+  "discord-phoenix": {
+    "type": "fixed",
+    "url": "https://dl.redeem.saarland/desktop/gd033504/discord-phoenix-linux-x64.AppImage",
+    "sha256": "sha256-NAqMDCyykU265/LyRIrlhRvFadrGG+6Znak1jhG/dyQ=",
+    "unpack": "file"
   },
   "disko": {
     "type": "github",
@@ -341,6 +349,12 @@
     },
     "public": true
   },
+  "sunbird": {
+    "type": "fixed",
+    "url": "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so",
+    "sha256": "sha256-fv7lzvbRVsPTQ/OnBUuJ4UYQK4ntBXqCgU3CgSzPcXg=",
+    "unpack": "file"
+  },
   "systemctl-tui": {
     "type": "github",
     "owner": "rgwood",
@@ -414,9 +428,9 @@
     "type": "git",
     "url": "https://gitea.onelock.org/onelock/tuishell",
     "ref": "HEAD",
-    "rev": "83b325f801d3cae02ea85a1de914662efaee5561",
-    "narHash": "sha256-KsXUm4lFR83BQGWCARbNH70Y8iamcOd53xPhM2fPYOQ=",
-    "lastModified": 1795479249
+    "rev": "b04ca6956873d004f72b200049d3bf0fb2afa97e",
+    "narHash": "sha256-Hwi71SXsj6GiLIctc3cbDUR7KkZOM6mLEpMMY9BY5oI=",
+    "lastModified": 1796499144
   },
   "yazbar": {
     "type": "github",
