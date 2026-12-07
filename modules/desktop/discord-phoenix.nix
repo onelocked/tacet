@@ -53,7 +53,7 @@
     };
 
   exo.mods.desktop =
-    { self', ... }:
+    { self', pkgs, ... }:
     {
       hj.packages = [ self'.packages.discord-phoenix ];
 
@@ -122,29 +122,45 @@
           };
         };
       };
-      perUser.pipi = {
-        forte.xdg.desktopEntries = {
-          "com.discord.libdiscord" = {
-            name = "Discord Phoenix";
-            genericName = "Rust re-write";
-            exec = "${self'.packages.vpnrun}/bin/vpnrun ${self'.packages.discord-phoenix}/bin/discord-phoenix %U";
-            terminal = false;
-            type = "Application";
-            icon = "com.discord.libdiscord";
-            mimeType = [ "x-scheme-handler/discord" ];
-          };
-        };
-        forte.hyprland.lua.window-rules = # lua
-          ''
-            hl.window_rule({
-              name            = "discord-phoenix",
-              match           = { class = "com.discord.libdiscord" },
-              scrolling_width = 0.5,
-              workspace        = "6 silent",
-              suppress_event  = "fullscreen maximize",
-              fullscreen_state = "0 3",
-            })
+      perUser.pipi =
+        let
+          discord-phoenix-alt = pkgs.writeShellScriptBin "discord-phoenix-alt" ''
+            export XDG_DATA_HOME="''${XDG_DATA_HOME:-$HOME/.local/share}/discord-alt"
+            export XDG_STATE_HOME="''${XDG_STATE_HOME:-$HOME/.local/state}/discord-alt"
+            exec ${self'.packages.discord-phoenix}/bin/discord-phoenix "$@"
           '';
-      };
+        in
+        {
+          forte.xdg.desktopEntries = {
+            "com.discord.libdiscord" = {
+              name = "Discord Phoenix";
+              genericName = "0350am";
+              exec = "${self'.packages.vpnrun}/bin/vpnrun ${self'.packages.discord-phoenix}/bin/discord-phoenix %U";
+              terminal = false;
+              type = "Application";
+              icon = "com.discord.libdiscord";
+              mimeType = [ "x-scheme-handler/discord" ];
+            };
+            "discord-alt" = {
+              name = "Discord";
+              genericName = "nevesomm";
+              exec = "${self'.packages.vpnrun}/bin/vpnrun ${discord-phoenix-alt}/bin/discord-phoenix-alt %U";
+              terminal = false;
+              type = "Application";
+              icon = "discord";
+            };
+          };
+          forte.hyprland.lua.window-rules = # lua
+            ''
+              hl.window_rule({
+                name            = "discord-phoenix",
+                match           = { class = "com.discord.libdiscord" },
+                scrolling_width = 0.5,
+                workspace        = "6 silent",
+                suppress_event  = "fullscreen maximize",
+                fullscreen_state = "0 3",
+              })
+            '';
+        };
     };
 }
