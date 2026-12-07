@@ -1,8 +1,7 @@
 {
   tack.inputs = {
     discord-phoenix = {
-      url = "https://dl.redeem.saarland/desktop/gd033504/discord-phoenix-linux-x64.AppImage";
-      frozen = true;
+      url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro";
       type = "fixed";
       group = "discord";
     };
@@ -13,43 +12,84 @@
     };
   };
   perSystem =
+    { pkgs, inputs, ... }:
     {
-      pkgs,
-      inputs,
-      self',
-      ...
-    }:
-    {
-      packages.xdg-open-shim = pkgs.writeShellScriptBin "xdg-open" ''
-        exec ${pkgs.systemd}/bin/systemd-run --user --collect --quiet -- ${pkgs.xdg-utils}/bin/xdg-open "$@"
-      '';
-
-      packages.discord-phoenix = pkgs.appimageTools.wrapType2 {
+      packages.discord-phoenix = pkgs.stdenv.mkDerivation (finalAttrs: {
         pname = "discord-phoenix";
-        version = "1.0";
+        version = "latest";
         src = inputs.discord-phoenix;
 
-        extraPkgs = p: [ p.libva ];
+        nativeBuildInputs = with pkgs; [
+          brotli
+          autoPatchelfHook
+          makeWrapper
+        ];
 
-        profile = ''
-          export PATH="${self'.packages.xdg-open-shim}/bin:$PATH"
-          export LD_PRELOAD="${inputs.sunbird}"''${LD_PRELOAD:+:$LD_PRELOAD}
-        '';
+        buildInputs = with pkgs; [
+          alsa-lib
+          atk
+          at-spi2-atk
+          at-spi2-core
+          cairo
+          expat
+          fontconfig
+          gdk-pixbuf
+          glib
+          cups
+          libgbm
+          libglvnd
+          libpulseaudio
+          libva
+          vulkan-loader
+          libx11
+          libxcb
+          libxcomposite
+          libxcursor
+          libxdamage
+          libxext
+          libxfixes
+          libxkbcommon
+          libxrandr
+          nspr
+          nss
+          pango
+          pciutils
+          pipewire
+          systemdLibs
+          wayland
 
-        extraInstallCommands = # bash
+          #video playback
+          gst_all_1.gstreamer.out
+          gst_all_1.gst-plugins-base
+          gst_all_1.gst-plugins-good
+          gst_all_1.gst-plugins-bad
+          gst_all_1.gst-libav
+
+        ];
+
+        runtimeDependencies = [ pkgs.stdenv.cc.cc.lib ];
+
+        dontUnpack = true;
+        dontStrip = true;
+
+        installPhase = # bash
           ''
-            contents=${
-              pkgs.appimageTools.extract {
-                pname = "discord-phoenix";
-                version = "1.0";
-                src = inputs.discord-phoenix;
-              }
-            }
-            cp -r "$contents/usr/share" $out/share
-            substituteInPlace $out/share/applications/com.discord.libdiscord.desktop \
-              --replace-quiet 'Exec=AppRun' 'Exec=discord-phoenix'
+            mkdir -p $out/opt/discord-phoenix $out/bin
+            brotli -d < $src | tar xf - --strip-components=1 -C $out/opt/discord-phoenix files
+            chmod +x $out/opt/discord-phoenix/bin/discord-phoenix
+
+            makeWrapper $out/opt/discord-phoenix/bin/discord-phoenix $out/bin/discord-phoenix \
+              --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath finalAttrs.buildInputs} \
+              --prefix LD_LIBRARY_PATH : ${pkgs.addDriverRunpath.driverLink}/lib \
+              --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${pkgs.lib.makeSearchPath "lib/gstreamer-1.0" finalAttrs.buildInputs} \
+              --prefix XDG_DATA_DIRS : ${pkgs.addDriverRunpath.driverLink}/share \
+              --set LD_PRELOAD "${inputs.sunbird}" \
+              --suffix VK_ADD_DRIVER_FILES : ${pkgs.addDriverRunpath.driverLink}/share/vulkan/icd.d
+
+            ln -s $out/opt/discord-phoenix/share $out/share
           '';
-      };
+
+      });
     };
 
   exo.mods.desktop =
@@ -74,53 +114,59 @@
               fullscreen_state = "0 3",
             })
           '';
-        hj.systemd.services = {
-          discord-phoenix = {
-            enableDefaultPath = false;
-            description = "vesktop autostart";
-            after = [ "graphical-session.target" ];
-            wantedBy = [ "graphical-session.target" ];
-            serviceConfig = {
-              Type = "simple";
-              ExecStart = "${self'.packages.discord-phoenix}/bin/discord-phoenix";
-              Environment = "PATH=${self'.packages.xdg-open-shim}/bin:/run/current-system/sw/bin";
+        hj.systemd.services =
+          let
+            xdg-open-shim = pkgs.writeShellScriptBin "xdg-open" ''
+              exec ${pkgs.systemd}/bin/systemd-run --user --collect --quiet -- ${pkgs.xdg-utils}/bin/xdg-open "$@"
+            '';
+          in
+          {
+            discord-phoenix = {
+              enableDefaultPath = false;
+              description = "vesktop autostart";
+              after = [ "graphical-session.target" ];
+              wantedBy = [ "graphical-session.target" ];
+              serviceConfig = {
+                Type = "simple";
+                ExecStart = "${self'.packages.discord-phoenix}/bin/discord-phoenix";
+                Environment = "PATH=${xdg-open-shim}/bin:/run/current-system/sw/bin";
 
-              NoNewPrivileges = true;
-              PrivateUsers = true;
-              PrivateTmp = true;
-              ProtectSystem = "strict";
-              ProtectHome = "tmpfs";
-              BindPaths = [
-                "-%h/.cache/radv_builtin_shaders"
-                "-%h/.local/share/discord-phoenix"
-                "-%h/.local/state/discord-phoenix"
-                "-%h/.cache/fontconfig"
-                "-%h/.cache/mesa_shader_cache"
-                "-%h/.cache/radv_builtin_shaders"
-                "-%t"
-              ];
-              InaccessiblePaths = [ "-/persist" ];
-              ProtectKernelTunables = true;
-              ProtectKernelModules = true;
-              ProtectKernelLogs = true;
-              ProtectControlGroups = true;
-              ProtectClock = true;
-              ProtectHostname = true;
-              ProtectProc = "invisible";
-              RestrictSUIDSGID = true;
-              RestrictRealtime = true;
-              LockPersonality = true;
-              RestrictAddressFamilies = [
-                "AF_UNIX"
-                "AF_INET"
-                "AF_INET6"
-                "AF_NETLINK"
-              ];
-              SystemCallArchitectures = "native";
-              UMask = "0077";
+                NoNewPrivileges = true;
+                PrivateUsers = true;
+                PrivateTmp = true;
+                ProtectSystem = "strict";
+                ProtectHome = "tmpfs";
+                BindPaths = [
+                  "-%h/.cache/radv_builtin_shaders"
+                  "-%h/.local/share/discord-phoenix"
+                  "-%h/.local/state/discord-phoenix"
+                  "-%h/.cache/fontconfig"
+                  "-%h/.cache/mesa_shader_cache"
+                  "-%h/.cache/radv_builtin_shaders"
+                  "-%t"
+                ];
+                InaccessiblePaths = [ "-/persist" ];
+                ProtectKernelTunables = true;
+                ProtectKernelModules = true;
+                ProtectKernelLogs = true;
+                ProtectControlGroups = true;
+                ProtectClock = true;
+                ProtectHostname = true;
+                ProtectProc = "invisible";
+                RestrictSUIDSGID = true;
+                RestrictRealtime = true;
+                LockPersonality = true;
+                RestrictAddressFamilies = [
+                  "AF_UNIX"
+                  "AF_INET"
+                  "AF_INET6"
+                  "AF_NETLINK"
+                ];
+                SystemCallArchitectures = "native";
+                UMask = "0077";
+              };
             };
           };
-        };
       };
       perUser.pipi =
         let

@@ -44,7 +44,7 @@ url = "gh:onelocked/confirm-dialog.yazi"
 frozen = true
 group = "discord"
 type = "fixed"
-url = "https://dl.redeem.saarland/desktop/gd033504/discord-phoenix-linux-x64.AppImage"
+url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro"
 
 [inputs.disko]
 group = "nix"
