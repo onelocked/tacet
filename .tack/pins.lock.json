@@ -175,12 +175,12 @@
     "type": "github",
     "owner": "qu8n",
     "repo": "mddog",
-    "rev": "c3183dfb5937631c20c0d3349a8b2121ba7ab968",
-    "narHash": "sha256-1juyFoJcK4vKODlImgrXm7s9HvTGDQpPM8bg7+DU+TU=",
-    "lastModified": 1796399094,
+    "rev": "2ad058fe31641d629ac1056050003a9d332e204e",
+    "narHash": "sha256-BGKmRFSi7pGBhrKzIDeJ8pvz6PJ38PqBwUWozU4g1UA=",
+    "lastModified": 1796597438,
     "archive": {
-      "hash": "sha256-1ijLKtIQMqgNN4mJ6bVF6anrSArvG8egV/Be9H7nBiU=",
-      "outHash": "sha256-WepdImYRl+FCmRrR6jhKOFM6JmP3jdE3gK+XEVwbxLU="
+      "hash": "sha256-JiRDfA3u4usoLhg/MUyLvCmIKPDo78iycm+A35PxHVw=",
+      "outHash": "sha256-DpROQO88x3nORiHr4l6EjDBH+hO4Tq7Li7RkW3lCmcQ="
     },
     "public": true
   },
