@@ -88,7 +88,6 @@
 
             ln -s $out/opt/discord-phoenix/share $out/share
           '';
-
       });
     };
 
@@ -123,7 +122,7 @@
           {
             discord-phoenix = {
               enableDefaultPath = false;
-              description = "vesktop autostart";
+              description = "discord autostart";
               after = [ "graphical-session.target" ];
               wantedBy = [ "graphical-session.target" ];
               serviceConfig = {
@@ -142,7 +141,6 @@
                   "-%h/.local/state/discord-phoenix"
                   "-%h/.cache/fontconfig"
                   "-%h/.cache/mesa_shader_cache"
-                  "-%h/.cache/radv_builtin_shaders"
                   "-%t"
                 ];
                 InaccessiblePaths = [ "-/persist" ];
@@ -185,7 +183,6 @@
               terminal = false;
               type = "Application";
               icon = "com.discord.libdiscord";
-              mimeType = [ "x-scheme-handler/discord" ];
             };
             "discord-alt" = {
               name = "Discord";

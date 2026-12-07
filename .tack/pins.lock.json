@@ -352,7 +352,7 @@
   "sunbird": {
     "type": "fixed",
     "url": "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so",
-    "sha256": "sha256-xrIduk+gqPh0RCRXfKLiDgXAGyudNviI+vD7G2K6QbA=",
+    "sha256": "sha256-hfap/6JqUrynlUGTuF1T8G3JWeLfM23AZhaIHlByaz8=",
     "unpack": "file"
   },
   "systemctl-tui": {
