@@ -158,6 +158,8 @@
       modulesPath,
       lib,
       config,
+      wrapPackage,
+      scheme,
       ...
     }:
     {
@@ -188,7 +190,27 @@
       networking.interfaces.eno1.wakeOnLan.enable = true;
       hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
-      hj.packages = [ self'.packages.amdgpu_top ];
+      hj.packages = with scheme; [
+        (wrapPackage {
+          package = self'.packages.amdgpu_top;
+          binName = "gtop";
+          files.configuration."theme.toml" = wrapPackage.toml {
+            background = base00;
+            primary = base07;
+            title_primary = base0D;
+            title_secondary = base08;
+            highlight = base02;
+            highlight_text = base07;
+            highlight_inactive = base0F;
+            secondary = base03;
+            tertiary = base0C;
+          };
+          args = [
+            "--theme"
+            "${wrapPackage.out}/configuration/theme.toml"
+          ];
+        })
+      ];
     };
 
   exo.disko.firekeeper = {
@@ -262,22 +284,34 @@
       };
     };
   };
+  tack.inputs.amdgpu_top = {
+    url = "gh:onelocked/amdgpu_top";
+    type = "fetch";
+    group = "cli";
+  };
   perSystem =
-    { pkgs, ... }:
+    { pkgs, inputs, ... }:
     {
-      remotePackages.amdgpu_top = pkgs.amdgpu_top.overrideAttrs (old: {
-        doCheck = false;
-        cargoBuildFlags = (old.cargoBuildFlags or [ ]) ++ [
-          "--no-default-features"
-          "--features"
-          "tui,libamdgpu_top/libdrm_link"
+      remotePackages.amdgpu_top = pkgs.rustPlatform.buildRustPackage {
+        pname = inputs._meta.amdgpu_top.repo;
+        version = inputs._meta.amdgpu_top.rev;
+
+        src = inputs.amdgpu_top;
+
+        cargoHash = "sha256-+TScYegf06UhCCaaHeW7A4dwLUkMqLJwssopMTEmknA=";
+
+        buildNoDefaultFeatures = true;
+
+        buildFeatures = [
+          "tui"
+          "libdrm_link"
         ];
-        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
-        postInstall = (old.postInstall or "") + ''
-          rm -rf $out/share/applications
-          makeWrapper $out/bin/amdgpu_top $out/bin/gtop \
-            --add-flags '--dark'
-        '';
-      });
+        buildInputs = [ pkgs.libdrm ];
+
+        doCheck = false;
+
+        meta.mainProgram = "amdgpu_top";
+      };
+
     };
 }

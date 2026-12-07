@@ -16,6 +16,11 @@ gh = "github:{path}"
 [tack]
 recomposable = true
 
+[inputs.amdgpu_top]
+group = "cli"
+type = "fetch"
+url = "gh:onelocked/amdgpu_top"
+
 [inputs.apple-font-emoji]
 frozen = true
 group = "fonts"
@@ -41,7 +46,6 @@ type = "fetch"
 url = "gh:onelocked/confirm-dialog.yazi"
 
 [inputs.discord-phoenix]
-frozen = true
 group = "discord"
 type = "fixed"
 url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro"

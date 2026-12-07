@@ -24,7 +24,7 @@
             with scheme;
             {
               accent = base0D;
-              border = base03;
+              border = base0D;
               selection = base02;
               primary = base0D;
             }
