@@ -80,12 +80,12 @@
           hl.bind("SUPER + Z", toggle_zoom)
 
 
-          hl.bind("SUPER + bracketright", function()
+          hl.bind("SUPER + CTRL + L", function()
               hl.dispatch(hl.dsp.layout("consume_or_expel next"))
               hl.dispatch(hl.dsp.layout("colresize 0.333"))
           end)
 
-          hl.bind("SUPER + bracketleft", function()
+          hl.bind("SUPER + CTRL + H", function()
               hl.dispatch(hl.dsp.layout("consume_or_expel prev"))
               hl.dispatch(hl.dsp.layout("colresize 0.333"))
           end)
