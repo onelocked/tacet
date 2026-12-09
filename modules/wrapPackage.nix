@@ -88,7 +88,7 @@ let
             textFiles = right |> lib.imap0 (index: file: file // { key = "f${toString index}"; });
             linkFiles = wrong;
           in
-          pkgs.runCommandLocal "${lib.getName package}-onewrap"
+          pkgs.runCommandLocal "${lib.getName package}-wrapped"
             (
               {
                 nativeBuildInputs = with pkgs; [

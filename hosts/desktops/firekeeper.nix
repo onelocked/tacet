@@ -23,6 +23,7 @@
         }:
         {
           forte.ai-agents.omp.enable = true;
+          forte.ai-agents.opencode.enable = true;
           forte.openssh.enable = lib.mkForce false;
           forte.opkssh.enable = true;
           sops.defaultSopsFile = ../../.secrets/personal.yaml;
