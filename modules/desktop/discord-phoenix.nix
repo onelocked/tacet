@@ -204,6 +204,19 @@
                 fullscreen_state = "0 3",
               })
             '';
+
+          hj.systemd.services = {
+            discord-phoenix = {
+              enableDefaultPath = false;
+              description = "discord autostart";
+              after = [ "graphical-session.target" ];
+              wantedBy = [ "graphical-session.target" ];
+              serviceConfig = {
+                Type = "simple";
+                ExecStart = "${self'.packages.vpnrun}/bin/vpnrun ${self'.packages.discord-phoenix}/bin/discord-phoenix";
+              };
+            };
+          };
         };
     };
 }
