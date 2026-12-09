@@ -12,7 +12,7 @@ in
     tack = {
       inputs.tack = {
         url = "gh:manic-systems/tack";
-        group = "nix";
+        group = "core";
         # CEF's index.json is 10.7 MiB; tack caps tag pages at 10 MiB.
         patches = [ "patches/tack/raise-tag-page-limit.patch" ];
       };
@@ -34,6 +34,7 @@ in
         "treefmt-nix"
         "home-manager"
         "nix-darwin"
+        "git-hooks-nix"
       ];
     };
 

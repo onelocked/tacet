@@ -1,7 +1,7 @@
 {
   tack.inputs.nixos-core = {
     url = "gh:manic-systems/nixos-core";
-    group = "nix";
+    group = "core";
   };
   perSystem =
     { inputs', ... }:

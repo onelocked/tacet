@@ -51,7 +51,7 @@ type = "fixed"
 url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro"
 
 [inputs.disko]
-group = "nix"
+group = "core"
 url = "gh:nix-community/disko"
 
 [inputs.fuzzy-search]
@@ -64,7 +64,7 @@ group = "browser"
 url = "gh:amaanq/helium-flake"
 
 [inputs.hjem]
-group = "nix"
+group = "core"
 url = "gh:feel-co/hjem"
 
 [inputs.hyprland]
@@ -82,10 +82,6 @@ group = "desktop"
 type = "fetch"
 url = "gh:feschber/lan-mouse"
 
-[inputs.manix]
-group = "nix"
-url = "gh:manic-systems/manix"
-
 [inputs.mddog]
 group = "cli"
 type = "fetch"
@@ -95,16 +91,20 @@ url = "gh:qu8n/mddog"
 group = "general"
 url = "gh:onelocked/nitovim"
 
+[inputs.nix]
+group = "core"
+url = "gh:NixOS/nix"
+
 [inputs.nixos-core]
-group = "nix"
+group = "core"
 url = "gh:manic-systems/nixos-core"
 
 [inputs.nixos-hardware]
-group = "nix"
+group = "core"
 url = "gh:NixOS/nixos-hardware"
 
 [inputs.nixpkgs]
-group = "nix"
+group = "core"
 url = "gh:nixos/nixpkgs/nixos-unstable"
 
 [inputs.no-header-prompt]
@@ -170,7 +170,7 @@ type = "fixed"
 url = "applefont:SF-Pro.dmg"
 
 [inputs.sops-nix]
-group = "nix"
+group = "core"
 url = "gh:Mic92/sops-nix"
 
 [inputs.spicetify-nix]
@@ -194,11 +194,11 @@ type = "fetch"
 url = "gh:rgwood/systemctl-tui"
 
 [inputs.systems]
-group = "nix"
+group = "core"
 url = "gh:nix-systems/default-linux"
 
 [inputs.tack]
-group = "nix"
+group = "core"
 patches = ["patches/tack/raise-tag-page-limit.patch"]
 url = "gh:manic-systems/tack"
 

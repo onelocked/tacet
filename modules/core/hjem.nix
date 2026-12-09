@@ -2,7 +2,7 @@
 {
   tack.inputs.hjem = {
     url = "gh:feel-co/hjem";
-    group = "nix";
+    group = "core";
   };
   exo.core =
     {

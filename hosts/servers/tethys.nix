@@ -2,7 +2,7 @@
 {
   tack.inputs.nixos-hardware = {
     url = "gh:NixOS/nixos-hardware";
-    group = "nix";
+    group = "core";
   };
   exo.configurations = {
     pi5 = {

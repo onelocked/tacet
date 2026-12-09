@@ -2,7 +2,7 @@
 {
   tack.inputs.sops-nix = {
     url = "gh:Mic92/sops-nix";
-    group = "nix";
+    group = "core";
   };
   exo.core =
     {

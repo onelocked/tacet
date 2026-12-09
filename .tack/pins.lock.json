@@ -13,9 +13,9 @@
     "hyprland": "github:hyprwm/Hyprland",
     "jellium-desktop": "github:andrewrabert/jellium-desktop",
     "lan-mouse": "github:feschber/lan-mouse",
-    "manix": "github:manic-systems/manix",
     "mddog": "github:qu8n/mddog",
     "nitovim": "github:onelocked/nitovim",
+    "nix": "github:NixOS/nix",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixos-hardware": "github:NixOS/nixos-hardware",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
@@ -176,15 +176,6 @@
     "narHash": "sha256-5M3fR20KcHo2YjrQRKf9geVYh37yrlWZ55XWXecAn1k=",
     "lastModified": 1792937279
   },
-  "manix": {
-    "type": "github",
-    "owner": "manic-systems",
-    "repo": "manix",
-    "rev": "5cc4538ab1d0f67fdb04750af76e579762ba0c65",
-    "narHash": "sha256-vxVQ7GVkp2yxu7iLqm6/XSn/erQFl7qSY/x+HSeifzM=",
-    "lastModified": 1796603448,
-    "public": true
-  },
   "mddog": {
     "type": "github",
     "owner": "qu8n",
@@ -205,6 +196,15 @@
     "rev": "b914ca7a72ddb8fef1c33a10538d3e9d9d38d198",
     "narHash": "sha256-FeKTehKQyJcY6jAKX6hDMB7basNh7jLsEpq3mGOP9YA=",
     "lastModified": 1796169260,
+    "public": true
+  },
+  "nix": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nix",
+    "rev": "70bcf94093e9f808bfb362e4c883ad991ffcc59e",
+    "narHash": "sha256-d2cbFJ6M0NL0ecREHVi5TTM2xnStegmFb7g2Enkvtys=",
+    "lastModified": 1796769898,
     "public": true
   },
   "nixos-core": {

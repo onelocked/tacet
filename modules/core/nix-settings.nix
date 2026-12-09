@@ -2,15 +2,15 @@
   tack.inputs = {
     nixpkgs = {
       url = "gh:nixos/nixpkgs/nixos-unstable";
-      group = "nix";
+      group = "core";
     };
     disko = {
       url = "gh:nix-community/disko";
-      group = "nix";
+      group = "core";
     };
     systems = {
       url = "gh:nix-systems/default-linux";
-      group = "nix";
+      group = "core";
     };
   };
   exo.core =
