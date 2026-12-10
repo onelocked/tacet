@@ -100,7 +100,7 @@
           color0 = base00;
           color1 = base08;
           color2 = base0B;
-          color3 = base0A;
+          color3 = "#c99700";
           color4 = base0D;
           color5 = base0E;
           color6 = base0C;
@@ -110,8 +110,8 @@
           color8 = base03;
           color9 = base12;
           color10 = base14;
-          color11 = base09;
-          color12 = base0D;
+          color11 = "#c99700";
+          color12 = base16;
           color13 = base17;
           color14 = base15;
           color15 = base07;
