@@ -19,10 +19,10 @@
                 command = "hunk pager --mode=split";
               }
               {
-                command = ''delta --file-style "${base0E}" --features space-separated --light --diff-highlight --true-color always --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}" --line-fill-method=ansi --navigate --keep-plus-minus-markers --commit-style="${base0B}"'';
+                command = ''delta --file-style "${base0E}" --features space-separated --dark --diff-highlight --true-color always --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}" --line-fill-method=ansi --navigate --keep-plus-minus-markers --commit-style="${base0B}"'';
               }
               {
-                command = ''delta --side-by-side --file-style "${base0E}" --features space-separated --light --diff-highlight --true-color always --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}" --line-fill-method=ansi --navigate --keep-plus-minus-markers --commit-style="${base0B}"'';
+                command = ''delta --side-by-side --file-style "${base0E}" --features space-separated --dark --diff-highlight --true-color always --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}" --line-fill-method=ansi --navigate --keep-plus-minus-markers --commit-style="${base0B}"'';
               }
             ];
             update = {
@@ -168,6 +168,7 @@
             files."configuration/config.toml" = wrapPackage.toml {
               skip-shell-integration-prompt = true;
               skip-commit-generation-prompt = true;
+              switch.picker.pager = "delta --paging=never --width=$COLUMNS --dark --true-color=never";
               worktree-path = "${constants.homedir}/Development/agentic-coding/{{ repo }}-wt/{{ branch | sanitize }}";
               merge = {
                 squash = false;

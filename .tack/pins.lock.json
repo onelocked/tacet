@@ -442,9 +442,9 @@
     "type": "git",
     "url": "https://gitea.onelock.org/onelock/tuishell",
     "ref": "HEAD",
-    "rev": "84fefdab2b67b45dc501baf886c66a1c1fd035a0",
-    "narHash": "sha256-x1Ru7ecjMp6AyrSi1djR2Q63n+3GMutIS8BuQNV8UJw=",
-    "lastModified": 1796919631
+    "rev": "48d816dca15af604a763844747788230dbc39f95",
+    "narHash": "sha256-qHED1LzS0bIZUwFlxhn1p3vJ9Wdt2VI87NjAX+Uf3NA=",
+    "lastModified": 1796944744
   },
   "yazbar": {
     "type": "github",

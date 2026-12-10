@@ -23,7 +23,7 @@
           };
           delta = {
             navigate = true;
-            light = true;
+            dark = true;
             line-numbers = true;
             hyperlinks = true;
           };
