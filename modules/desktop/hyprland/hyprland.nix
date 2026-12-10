@@ -574,6 +574,25 @@
 
               ''
             )
+            (pkgs.writeText "exit-on-crash" # cpp
+              ''
+                diff --git a/start/src/main.cpp b/start/src/main.cpp
+                --- a/start/src/main.cpp
+                +++ b/start/src/main.cpp
+                @@ -111,9 +111,8 @@ int main(int argc, const char** argv, const char** envp) {
+                         g_instance.reset();
+
+                         if (!RET) {
+                -            g_logger->log(Hyprutils::CLI::LOG_ERR, "Hyprland exit not-cleanly, restarting");
+                -            safeMode = true;
+                -            continue;
+                +            g_logger->log(Hyprutils::CLI::LOG_ERR, "Hyprland exit not-cleanly, exiting for session-manager restart");
+                +            return 1;
+                         }
+
+                         g_logger->log(Hyprutils::CLI::LOG_DEBUG, "Hyprland exit cleanly.");
+              ''
+            )
           ];
         });
         xdg-desktop-portal-hyprland = packages'.hyprland.xdg-desktop-portal-hyprland.overrideAttrs {
