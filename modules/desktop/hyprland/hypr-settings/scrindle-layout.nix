@@ -4,7 +4,7 @@
       forte.hyprland.lua.settings = # lua
         ''
           local function rebuild_state(ws)
-              if not ws or ws.tiled_layout ~= "scrolling" or (ws.name ~= "3" and ws.name ~= "4") then
+              if not ws or ws.tiled_layout ~= "scrolling" or ws.name ~= "4" then
                   return
               end
               if hl.get_active_special_workspace() then

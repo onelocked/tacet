@@ -203,69 +203,236 @@
                       scrolling_width = 0.333,
                     })
                   '';
-                keybinds =
-                  let
-                    superT = pkgs.writeShellApplication {
-                      name = "super-t";
-                      runtimeInputs = [
-                        pkgs.jq
-                        config.forte.herdr.package
-                        cfg.package
-                      ];
-                      text = ''
-                        set -o pipefail
-                        socket="$1"
+                keybinds = lib.mkMerge [
+                  (lib.mkIf config.forte.herdr.enable (
+                    let
+                      superT = pkgs.writeShellApplication {
+                        name = "super-t";
+                        runtimeInputs = [
+                          pkgs.jq
+                          config.forte.herdr.package
+                          cfg.package
+                        ];
+                        text = ''
+                          set -o pipefail
+                          socket="$1"
 
-                        launch_kitty() {
-                          kitty @ --to "$socket" launch --type=os-window --cwd=current \
-                            --source-window=state:focused || kitty -1
-                        }
+                          launch_kitty() {
+                            kitty @ --to "$socket" launch --type=os-window --cwd=current \
+                              --source-window=state:focused || kitty -1
+                          }
 
-                        is_herdr_window() {
-                          kitty @ --to "$socket" ls | jq -e '
-                            [.[] | select(.is_focused)
-                             | .tabs[] | .windows[]
-                             | select(.is_focused)
-                             | .foreground_processes[]?
-                             | .cmdline[0] // empty
-                             | select(test("(^|/)herdr$"))] | length > 0' >/dev/null
-                        }
+                          is_herdr_window() {
+                            kitty @ --to "$socket" ls | jq -e '
+                              [.[] | select(.is_focused)
+                               | .tabs[] | .windows[]
+                               | select(.is_focused)
+                               | .foreground_processes[]?
+                               | .cmdline[0] // empty
+                               | select(test("(^|/)herdr$"))] | length > 0' >/dev/null
+                          }
 
-                        split_herdr() {
-                          local info pane cwd
-                          info=$(herdr pane current) || return 1
-                          pane=$(jq -r '.result.pane.pane_id // empty' <<<"$info")
-                          cwd=$(jq -r '.result.pane.cwd // empty' <<<"$info")
-                          [ -n "$pane" ] || return 1
-                          if [ -n "$cwd" ]; then
-                            herdr pane split --pane "$pane" --direction right --cwd "$cwd" --focus
+                          split_herdr() {
+                            local info pane cwd
+                            info=$(herdr pane current) || return 1
+                            pane=$(jq -r '.result.pane.pane_id // empty' <<<"$info")
+                            cwd=$(jq -r '.result.pane.cwd // empty' <<<"$info")
+                            [ -n "$pane" ] || return 1
+                            if [ -n "$cwd" ]; then
+                              herdr pane split --pane "$pane" --direction right --cwd "$cwd" --focus
+                            else
+                              herdr pane split --pane "$pane" --direction right --focus
+                            fi
+                          }
+
+                          if is_herdr_window; then
+                            split_herdr || launch_kitty
                           else
-                            herdr pane split --pane "$pane" --direction right --focus
+                            launch_kitty
                           fi
-                        }
+                        '';
+                      };
+                      superQ = pkgs.writeShellApplication {
+                        name = "super-q";
+                        runtimeInputs = [
+                          pkgs.jq
+                          config.forte.herdr.package
+                          cfg.package
+                        ];
+                        text = ''
+                          set -o pipefail
+                          socket="$1"
 
-                        if is_herdr_window; then
-                          split_herdr || launch_kitty
-                        else
-                          launch_kitty
-                        fi
-                      '';
-                    };
-                  in
-                  #lua
-                  ''
-                    hl.bind("SUPER + T", function()
-                        local win = hl.get_active_window()
-                        if not win or win.class ~= "kitty" then
-                            hl.dispatch(hl.dsp.exec_raw("kitty -1"))
-                            return
-                        end
-                        -- Hyprland has no KITTY_LISTEN_ON variable; pass the socket explicitly.
-                        hl.dispatch(hl.dsp.exec_raw(
-                            "${lib.getExe superT} ${cfg.settings.listen_on}-" .. win.pid
-                        ))
-                    end)
-                  '';
+                          is_herdr_window() {
+                            kitty @ --to "$socket" ls | jq -e '
+                              [.[] | select(.is_focused)
+                               | .tabs[] | .windows[]
+                               | select(.is_focused)
+                               | .foreground_processes[]?
+                               | .cmdline[0] // empty
+                               | select(test("(^|/)herdr$"))] | length > 0' >/dev/null
+                          }
+
+                          close_herdr_pane() {
+                            local pane
+                            pane=$(herdr pane current | jq -r '.result.pane.pane_id // empty') || return 1
+                            [ -n "$pane" ] || return 1
+                            herdr pane close "$pane"
+                          }
+
+                          close_kitty_window() {
+                            local id
+                            id=$(kitty @ --to "$socket" ls | jq -r '
+                              [.[] | select(.is_focused)
+                               | .tabs[] | .windows[]
+                               | select(.is_focused)
+                               | .id][0] // empty') || return 1
+                            [ -n "$id" ] || return 1
+                            kitty @ --to "$socket" close-window -m "id:$id"
+                          }
+
+                          if is_herdr_window; then
+                            close_herdr_pane
+                          else
+                            close_kitty_window
+                          fi
+                        '';
+                      };
+                      superFocus = pkgs.writeShellApplication {
+                        name = "super-focus";
+                        runtimeInputs = [
+                          pkgs.jq
+                          pkgs.coreutils
+                          pkgs.gnused
+                          config.forte.herdr.package
+                          config.forte.hyprland.package
+                          cfg.package
+                        ];
+                        text = ''
+                          set -o pipefail
+                          socket="$1"
+                          dir="$2"
+                          mode="''${3:-focus}"
+
+                          case "$dir" in
+                            left|right|up|down) ;;
+                            *) exit 1 ;;
+                          esac
+                          case "$mode" in
+                            focus|swap) ;;
+                            *) exit 1 ;;
+                          esac
+
+                          is_herdr_window() {
+                            kitty @ --to "$socket" ls | jq -e '
+                              [.[] | select(.is_focused)
+                               | .tabs[] | .windows[]
+                               | select(.is_focused)
+                               | .foreground_processes[]?
+                               | .cmdline[0] // empty
+                               | select(test("(^|/)herdr$"))] | length > 0' >/dev/null
+                          }
+
+                          hypr_focus() {
+                            local expr his
+                            case "$mode:$dir" in
+                              swap:left) expr='hl.dispatch(hl.dsp.layout("swapcol l"))' ;;
+                              swap:right) expr='hl.dispatch(hl.dsp.layout("swapcol r"))' ;;
+                              *:left) expr='hl.dispatch(hl.dsp.layout("focus l"))' ;;
+                              *:right) expr='hl.dispatch(hl.dsp.layout("focus r"))' ;;
+                              *:up) expr='hl.dispatch(hl.dsp.focus({ direction = "up" }))' ;;
+                              *:down) expr='hl.dispatch(hl.dsp.focus({ direction = "down" }))' ;;
+                            esac
+                            his="''${HYPRLAND_INSTANCE_SIGNATURE:-}"
+                            if [ -z "$his" ]; then
+                              his=$(hyprctl instances | sed -n 's/^instance \([^:]*\):.*/\1/p' | head -n 1)
+                            fi
+                            [ -n "$his" ] || return 1
+                            HYPRLAND_INSTANCE_SIGNATURE="$his" hyprctl eval "$expr"
+                          }
+
+                          if is_herdr_window; then
+                            neighbor=$(herdr pane neighbor --direction "$dir" 2>/dev/null | jq -r '.result.neighbor.neighbor_pane_id // empty') || neighbor=""
+                            if [ -n "$neighbor" ]; then
+                              if [ "$mode" = swap ]; then
+                                herdr pane swap --direction "$dir" && exit 0
+                              else
+                                herdr pane focus --direction "$dir" && exit 0
+                              fi
+                            fi
+                          fi
+
+                          hypr_focus
+                        '';
+                      };
+                    in
+                    #lua
+                    ''
+                      hl.bind("SUPER + T", function()
+                          local ws = hl.get_active_workspace()
+                          if ws and ws.name == "3" then
+                              local has_kitty = false
+                              for _, win in ipairs(ws:get_windows()) do
+                                  if win.class == "kitty" then
+                                      has_kitty = true
+                                      break
+                                  end
+                              end
+                              if not has_kitty then
+                                  hl.dispatch(hl.dsp.exec_raw("kitty -1 ${lib.getExe config.forte.herdr.package}"))
+                                  return
+                              end
+                          end
+                          local win = hl.get_active_window()
+                          if not win or win.class ~= "kitty" then
+                              hl.dispatch(hl.dsp.exec_raw("kitty -1"))
+                              return
+                          end
+                          -- Hyprland has no KITTY_LISTEN_ON variable; pass the socket explicitly.
+                          hl.dispatch(hl.dsp.exec_raw(
+                              "${lib.getExe superT} ${cfg.settings.listen_on}-" .. win.pid
+                          ))
+                      end)
+
+                      hl.bind("SUPER + Q", function()
+                          local win = hl.get_active_window()
+                          if not win then return end
+                          if win.class ~= "kitty" then
+                              hl.dispatch(hl.dsp.window.close())
+                              return
+                          end
+                          hl.dispatch(hl.dsp.exec_raw(
+                              "${lib.getExe superQ} ${cfg.settings.listen_on}-" .. win.pid
+                          ))
+                      end)
+
+                      local function bind_focus(key, dir, fallback, mode)
+                          hl.bind(key, function()
+                              local win = hl.get_active_window()
+                              if not win then return end
+                              if win.class ~= "kitty" then
+                                  fallback()
+                                  return
+                              end
+                              hl.dispatch(hl.dsp.exec_raw(
+                                  "${lib.getExe superFocus} ${cfg.settings.listen_on}-" .. win.pid .. " " .. dir .. " " .. (mode or "focus")
+                              ))
+                          end)
+                      end
+                      bind_focus("SUPER + h", "left", function() hl.dispatch(hl.dsp.layout("focus l")) end)
+                      bind_focus("SUPER + l", "right", function() hl.dispatch(hl.dsp.layout("focus r")) end)
+                      bind_focus("SUPER + k", "up", function() hl.dispatch(hl.dsp.focus({ direction = "up" })) end)
+                      bind_focus("SUPER + j", "down", function() hl.dispatch(hl.dsp.focus({ direction = "down" })) end)
+                      bind_focus("SUPER + SHIFT + h", "left", function() hl.dispatch(hl.dsp.layout("swapcol l")) end, "swap")
+                      bind_focus("SUPER + SHIFT + l", "right", function() hl.dispatch(hl.dsp.layout("swapcol r")) end, "swap")
+                    ''
+                  ))
+                  (lib.mkIf (!config.forte.herdr.enable) # lua
+                    ''
+                      hl.bind("SUPER + T", hl.dsp.exec_raw("kitty -1"))
+                    ''
+                  )
+                ];
               };
             };
 
