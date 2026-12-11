@@ -60,15 +60,17 @@
           |> lib.fileset.toList;
       };
 
+      inherit (topEval.config) systems perSystem flake;
+
       # Evaluate perSystem blocks for each system
-      systemOutputs = lib.genAttrs topEval.config.systems (
+      systemOutputs = lib.genAttrs systems (
         system:
         withSystem system (
           specialArgs:
           (lib.evalModules {
             inherit specialArgs;
             modules = [
-              topEval.config.perSystem
+              perSystem
               { config._module.freeformType = lib.types.lazyAttrsOf lib.types.unspecified; }
             ];
           }).config
@@ -77,8 +79,8 @@
 
       # Transpose system-dependent configurations to the top level
       transposed = lib.genAttrs systemOutputKeys (
-        key: lib.genAttrs (lib.attrNames systemOutputs) (system: systemOutputs.${system}.${key} or { })
+        key: lib.genAttrs systems (system: systemOutputs.${system}.${key} or { })
       );
     in
-    topEval.config.flake // transposed;
+    flake // transposed;
 }
