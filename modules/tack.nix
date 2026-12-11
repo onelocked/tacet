@@ -68,7 +68,7 @@ in
               text =
                 let
                   cfg = config.tack |> lib.filterAttrsRecursive (_: value: !isNull value);
-                  nameValuePairToToml = # This represents a simple Nix -> TOML name-value pair
+                  nameValuePairToToml =
                     name: value: "${lib.strings.escapeNixIdentifier name} = ${mapValueToTomlRhs value}";
                   mapAttrSetToToml = sep: lib.concatMapAttrsStringSep sep nameValuePairToToml;
                   mapValueToTomlRhs = v: if lib.isAttrs v then "{ ${mapAttrSetToToml ", " v} }" else lib.toJSON v;
@@ -149,19 +149,20 @@ in
                   fi
 
                   TMP_PINS="$(mktemp -t old_pins.toml.XXXXX)"
-                  # Delete temp file on script exit
                   trap 'rm -f "$TMP_PINS"' EXIT
 
                   ${rmPatchCommands}
 
                   ${removedInputs |> map (removedInput: "tack rm ${removedInput}") |> lib.concatLines}
 
-                  ${lib.optionalString (cfg != oldTackToml) /* bash */ ''
-                    mv "$PINS_FILE" "$TMP_PINS"
-                    cat << 'EOF' > "$PINS_FILE"
-                    ${tackTomlString}
-                    EOF
-                  ''}
+                  ${lib.optionalString (cfg != oldTackToml) # bash
+                    ''
+                      mv "$PINS_FILE" "$TMP_PINS"
+                      cat << 'EOF' > "$PINS_FILE"
+                      ${tackTomlString}
+                      EOF
+                    ''
+                  }
 
                   ${lib.optionalString (updatedInputs != [ ]) "tack update ${lib.join " " updatedInputs}"}
 

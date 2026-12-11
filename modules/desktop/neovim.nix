@@ -42,11 +42,16 @@
                 if ok and chan > 0 then
                   local req_ok, result = pcall(
                     vim.rpcrequest, chan, "nvim_exec_lua",
-                    "return _G.nvim_focus_file(...)", { target, pos }
+                    "return _G.nvim_focus_file(...)", { target, pos, true }
                   )
                   pcall(vim.fn.chanclose, chan)
-                  if req_ok and type(result) == "table" and result.found and result.kitty_id then
-                    io.write(result.kitty_id)
+                  if req_ok and type(result) == "table" and result.found
+                    and (result.kitty_id or result.herdr_pane_id) then
+                    if result.herdr_pane_id then
+                      io.write("herdr:" .. result.herdr_pane_id)
+                    else
+                      io.write("kitty:" .. result.kitty_id)
+                    end
                     os.exit(0)
                   end
                 end
@@ -70,10 +75,15 @@
           done
 
           if [ -n "$file" ] && [ -f "$file" ]; then
-            id=$(${lib.getExe cfg.package} -l ${nvimFindScript} "$file" "$line" 2>/dev/null) || id=""
-            if [ -n "$id" ] && kitty @ focus-window -m "id:$id" >/dev/null 2>&1; then
-              exit 0
-            fi
+            result=$(${lib.getExe cfg.package} -l ${nvimFindScript} "$file" "$line" 2>/dev/null) || result=""
+            case "$result" in
+              herdr:*) exit 0 ;;
+              kitty:*)
+                if kitty @ focus-window -m "id:''${result#kitty:}" >/dev/null 2>&1; then
+                  exit 0
+                fi
+                ;;
+            esac
           fi
 
           exec ${lib.getExe cfg.package} "$@"
@@ -104,6 +114,8 @@
                 runtimeInputs = [
                   pkgs.coreutils
                   pkgs.kitty
+                  pkgs.jq
+                  pkgs.herdr
                 ];
                 text = ''
                   file=$(realpath -m -- "$1")
@@ -113,12 +125,32 @@
                     args=("+$line" "$file")
                   fi
 
-                  id=$(${lib.getExe cfg.package} -l ${nvimFindScript} "$file" "$line" 2>/dev/null) || id=""
-                  if [ -n "$id" ] && kitty @ focus-window -m "id:$id" >/dev/null 2>&1; then
+                  close_lazygit_term() {
                     if [ -n "''${NVIM:-}" ]; then
                       ${lib.getExe cfg.package} --server "$NVIM" --remote-send '<C-\><C-n><cmd>close<cr>' || true
                     fi
-                    exit 0
+                  }
+
+                  result=$(${lib.getExe cfg.package} -l ${nvimFindScript} "$file" "$line" 2>/dev/null) || result=""
+                  case "$result" in
+                    herdr:*)
+                      close_lazygit_term
+                      exit 0
+                      ;;
+                    kitty:*)
+                      if kitty @ focus-window -m "id:''${result#kitty:}" >/dev/null 2>&1; then
+                        close_lazygit_term
+                        exit 0
+                      fi
+                      ;;
+                  esac
+
+                  if [ "''${HERDR_ENV:-}" = 1 ] && [ -n "''${HERDR_PANE_ID:-}" ]; then
+                    nvim_cmd=$(printf '%q ' "${lib.getExe cfg.package}" "''${args[@]}")
+                    new_pane=$(herdr pane split --current --direction right --cwd "$(dirname -- "$file")" --focus | jq -r '.result.pane.pane_id // empty') || new_pane=""
+                    if [ -n "$new_pane" ] && herdr pane run "$new_pane" "$nvim_cmd"; then
+                      exit 0
+                    fi
                   fi
 
                   exec kitty -1 ${lib.getExe cfg.package} "''${args[@]}"

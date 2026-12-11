@@ -9,13 +9,13 @@
     "disko": "github:nix-community/disko",
     "fuzzy-search": "github:onelocked/fuzzy-search.yazi",
     "helium-browser": "github:amaanq/helium-flake",
+    "herdr": "github:herdrdev/herdr",
     "hjem": "github:feel-co/hjem",
     "hyprland": "github:hyprwm/Hyprland",
     "jellium-desktop": "github:andrewrabert/jellium-desktop",
     "lan-mouse": "github:feschber/lan-mouse",
     "mddog": "github:qu8n/mddog",
     "nitovim": "github:onelocked/nitovim",
-    "nix": "github:NixOS/nix",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixos-hardware": "github:NixOS/nixos-hardware",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
@@ -141,6 +141,27 @@
     "lastModified": 1796830873,
     "public": true
   },
+  "herdr": {
+    "type": "github",
+    "owner": "herdrdev",
+    "repo": "herdr",
+    "rev": "fc0f99a5c54e40e60270c4f91c20ebaef03bb924",
+    "narHash": "sha256-dr4HB98TW5aa687eXU54VY8L8DhXFQRMNlbAT5WOoP0=",
+    "lastModified": 1796504769,
+    "patched": {
+      "path": "/nix/store/1f8648dsfrxn2y6zrxykcgwc5vv08v3l-source",
+      "narHash": "sha256-pkcrvbnfG7C4GEBQ+rQ8OTzfxu8RE5i2+w6BNM7/aDo=",
+      "lastModified": 1796504769,
+      "patches": [
+        {
+          "source": "patches/herdr/equalize-panes.patch",
+          "file": "patches/herdr/equalize-panes.patch",
+          "sha256": "c936763177d1c38bf1e2a04b4958c9f8d811677129a9e4981bc5c55d0f31f66d"
+        }
+      ],
+      "diff": "8d4fe33830faca02e670eff5e76c82aa4e82b43b8ca1edde645c1ad98e218c0a"
+    }
+  },
   "hjem": {
     "type": "github",
     "owner": "feel-co",
@@ -193,18 +214,9 @@
     "type": "github",
     "owner": "onelocked",
     "repo": "nitovim",
-    "rev": "b914ca7a72ddb8fef1c33a10538d3e9d9d38d198",
-    "narHash": "sha256-FeKTehKQyJcY6jAKX6hDMB7basNh7jLsEpq3mGOP9YA=",
-    "lastModified": 1796169260,
-    "public": true
-  },
-  "nix": {
-    "type": "github",
-    "owner": "NixOS",
-    "repo": "nix",
-    "rev": "f8fda642fbd0c75f25188ba01e753867fc0da1c3",
-    "narHash": "sha256-sWzsVcW+qQ3+xtONRdVODgXDMU1BzX8F9N7Uku23h2w=",
-    "lastModified": 1796918330,
+    "rev": "f691f2af7ee21296527e02e1478846dbb96c2d15",
+    "narHash": "sha256-ngyXOX5HlN+AaieIe/ap767gXNWEUMB1X0Y2CYo5e9M=",
+    "lastModified": 1797025906,
     "public": true
   },
   "nixos-core": {

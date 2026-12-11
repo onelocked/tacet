@@ -203,7 +203,56 @@
                       scrolling_width = 0.333,
                     })
                   '';
-                keybinds = # lua
+                keybinds =
+                  let
+                    superT = pkgs.writeShellApplication {
+                      name = "super-t";
+                      runtimeInputs = [
+                        pkgs.jq
+                        config.forte.herdr.package
+                        cfg.package
+                      ];
+                      text = ''
+                        set -o pipefail
+                        socket="$1"
+
+                        launch_kitty() {
+                          kitty @ --to "$socket" launch --type=os-window --cwd=current \
+                            --source-window=state:focused || kitty -1
+                        }
+
+                        is_herdr_window() {
+                          kitty @ --to "$socket" ls | jq -e '
+                            [.[] | select(.is_focused)
+                             | .tabs[] | .windows[]
+                             | select(.is_focused)
+                             | .foreground_processes[]?
+                             | .cmdline[0] // empty
+                             | select(test("(^|/)herdr$"))] | length > 0' >/dev/null
+                        }
+
+                        split_herdr() {
+                          local info pane cwd
+                          info=$(herdr pane current) || return 1
+                          pane=$(jq -r '.result.pane.pane_id // empty' <<<"$info")
+                          cwd=$(jq -r '.result.pane.cwd // empty' <<<"$info")
+                          [ -n "$pane" ] || return 1
+                          if [ -n "$cwd" ]; then
+                            herdr pane split --pane "$pane" --direction right --cwd "$cwd" --focus
+                          else
+                            herdr pane split --pane "$pane" --direction right --focus
+                          fi
+                        }
+
+                        if is_herdr_window; then
+                          split_herdr || launch_kitty
+                        else
+                          launch_kitty
+                        fi
+                      '';
+                    };
+                  in
+                  #lua
                   ''
                     hl.bind("SUPER + T", function()
                         local win = hl.get_active_window()
@@ -213,8 +262,7 @@
                         end
                         -- Hyprland has no KITTY_LISTEN_ON variable; pass the socket explicitly.
                         hl.dispatch(hl.dsp.exec_raw(
-                            "kitty @ --to ${cfg.settings.listen_on}-" .. win.pid ..
-                            " launch --type=os-window --cwd=current --source-window=state:focused || kitty -1"
+                            "${lib.getExe superT} ${cfg.settings.listen_on}-" .. win.pid
                         ))
                     end)
                   '';

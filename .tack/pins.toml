@@ -7,7 +7,7 @@ systems = "systems"
 tack = "tack"
 
 [omit_inputs]
-names = ["flake-compat","pre-commit-hooks","treefmt-nix","home-manager","nix-darwin"]
+names = ["flake-compat","pre-commit-hooks","treefmt-nix","home-manager","nix-darwin","git-hooks-nix"]
 
 [shorturls]
 applefont = "https://devimages-cdn.apple.com/design/resources/download/{path}"
@@ -63,6 +63,10 @@ url = "gh:onelocked/fuzzy-search.yazi"
 group = "browser"
 url = "gh:amaanq/helium-flake"
 
+[inputs.herdr]
+patches = ["patches/herdr/equalize-panes.patch"]
+url = "gh:herdrdev/herdr"
+
 [inputs.hjem]
 group = "core"
 url = "gh:feel-co/hjem"
@@ -90,10 +94,6 @@ url = "gh:qu8n/mddog"
 [inputs.nitovim]
 group = "general"
 url = "gh:onelocked/nitovim"
-
-[inputs.nix]
-group = "core"
-url = "gh:NixOS/nix"
 
 [inputs.nixos-core]
 group = "core"

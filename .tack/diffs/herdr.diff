@@ -1,0 +1,346 @@
+diff --git a/docs/next/website/src/content/docs/configuration.mdx b/docs/next/website/src/content/docs/configuration.mdx
+--- a/docs/next/website/src/content/docs/configuration.mdx
++++ b/docs/next/website/src/content/docs/configuration.mdx
+@@ -313,6 +313,13 @@
+ 
+ `ui.pane_borders` accepts `"auto"` (the default, borders only for split panes), `"always"` (also frame a single pane), or `"off"`. A single-pane frame requires `ui.pane_outer_borders = true`, because all its edges are outer edges. Existing boolean values remain valid: `true` means `"auto"` and `false` means `"off"`.
+ 
++Set `ui.pane_equalize_on_split = true` to equalize split panes by leaf count after every split and close — three panes in a row become thirds instead of 50/25/25. The default is `false`, which keeps the halving behavior. Manual border drags and keyboard resizes keep your ratios until the next split or close equalizes them again.
++
++```toml
++[ui]
++pane_equalize_on_split = true
++```
++
+ Set `tab_bar_position = "bottom"` under `[ui]` to place the desktop tab row below the terminal panes. Prefix, Navigate, Copy, and Resize mode bars temporarily replace the bottom tab row while active. The default is `"top"`.
+ 
+ Configure an ordered tmux-style status area at the right edge of the tab row:
+diff --git a/docs/next/website/src/data/config-reference.json b/docs/next/website/src/data/config-reference.json
+--- a/docs/next/website/src/data/config-reference.json
++++ b/docs/next/website/src/data/config-reference.json
+@@ -994,6 +994,12 @@
+           "description": "Keep split panes visually separated instead of sharing divider borders."
+         },
+         {
++          "key": "ui.pane_equalize_on_split",
++          "type": "boolean",
++          "default": "false",
++          "description": "Equalize split ratios by leaf count after a pane split or close, instead of halving the split pane each time. Manual border drags and resizes keep their ratios until the next split or close."
++        },
++        {
+           "key": "ui.show_agent_labels_on_pane_borders",
+           "type": "boolean",
+           "default": "false",
+diff --git a/src/app/actions.rs b/src/app/actions.rs
+--- a/src/app/actions.rs
++++ b/src/app/actions.rs
+@@ -2095,6 +2095,10 @@
+         self.pane_id_aliases.retain(|_, alias| *alias != pane_id);
+         self.public_pane_id_aliases
+             .retain(|_, alias| *alias != pane_id);
++        let layout_tab_idx = self
++            .workspaces[ws_idx]
++            .find_tab_index_for_pane(pane_id)
++            .filter(|tab_idx| self.workspaces[ws_idx].tabs[*tab_idx].layout.pane_count() > 1);
+         let should_close_workspace = {
+             let ws = &mut self.workspaces[ws_idx];
+             ws.remove_pane(pane_id)
+@@ -2137,6 +2141,9 @@
+                 }
+             }
+         } else {
++            if let Some(tab_idx) = layout_tab_idx {
++                self.equalize_pane_layout_if_enabled(ws_idx, tab_idx);
++            }
+             self.remove_unattached_terminal_ids(pane_terminal_id);
+         }
+     }
+diff --git a/src/app/api/panes.rs b/src/app/api/panes.rs
+--- a/src/app/api/panes.rs
++++ b/src/app/api/panes.rs
+@@ -111,6 +111,8 @@
+             Some(Err(err)) => return encode_error(id, "pane_split_failed", err.to_string()),
+             None => return encode_error(id, "pane_not_found", "pane not found"),
+         };
++        self.state
++            .equalize_pane_layout_if_enabled(ws_idx, target_tab_idx);
+         if let Some(pane) = self.state.workspaces[ws_idx].pane_state_mut(new_pane.pane_id) {
+             pane.right_click_passthrough = matches!(
+                 params.right_click,
+@@ -1144,7 +1146,12 @@
+         };
+         let source_removed_tab_id = taken.removed_tab_idx.map(|_| previous_tab_id.clone());
+         let source_workspace_empty = taken.workspace_empty;
++        let source_tab_remains = taken.removed_tab_idx.is_none();
+         let moved = taken.moved;
++        if source_tab_remains {
++            self.state
++                .equalize_pane_layout_if_enabled(source_ws_idx, source_tab_idx);
++        }
+         let cross_workspace = match &resolved {
+             ResolvedPaneMoveDestination::ExistingTab {
+                 cross_workspace, ..
+@@ -1221,6 +1228,8 @@
+                         );
+                     }
+                 };
++                self.state
++                    .equalize_pane_layout_if_enabled(target_ws_idx, target_tab_idx);
+                 (target_ws_idx, target_tab_idx, moved_pane_id)
+             }
+             ResolvedPaneMoveDestination::NewTab {
+@@ -2014,6 +2023,10 @@
+                 },
+             });
+         } else {
++            if let Some((layout_ws_idx, layout_tab_idx)) = layout_update_target {
++                self.state
++                    .equalize_pane_layout_if_enabled(layout_ws_idx, layout_tab_idx);
++            }
+             self.state.remove_unattached_terminal_ids(terminal_id);
+             self.shutdown_detached_terminal_runtimes();
+             self.schedule_session_save();
+diff --git a/src/app/api/plugins/panes.rs b/src/app/api/plugins/panes.rs
+--- a/src/app/api/plugins/panes.rs
++++ b/src/app/api/plugins/panes.rs
+@@ -155,6 +155,8 @@
+                 )
+             }
+         };
++        self.state
++            .equalize_pane_layout_if_enabled(ws_idx, tab_idx);
+         if params.focus || placement == PluginPanePlacement::Zoomed {
+             self.state.switch_workspace_tab(ws_idx, tab_idx);
+             self.state
+diff --git a/src/app/mod.rs b/src/app/mod.rs
+--- a/src/app/mod.rs
++++ b/src/app/mod.rs
+@@ -552,6 +552,7 @@
+             pane_outer_borders: config.ui.pane_outer_borders,
+             pane_scrollbars: config.ui.pane_scrollbars,
+             pane_gaps: config.ui.pane_gaps,
++            pane_equalize_on_split: config.ui.pane_equalize_on_split,
+             show_agent_labels_on_pane_borders: config.ui.show_agent_labels_on_pane_borders,
+             tab_bar_right: Vec::new(),
+             tab_bar_right_separator: String::new(),
+@@ -924,6 +925,7 @@
+                 self.state.pane_outer_borders = config.ui.pane_outer_borders;
+                 self.state.pane_scrollbars = config.ui.pane_scrollbars;
+                 self.state.pane_gaps = config.ui.pane_gaps;
++                self.state.pane_equalize_on_split = config.ui.pane_equalize_on_split;
+                 self.state.show_agent_labels_on_pane_borders =
+                     config.ui.show_agent_labels_on_pane_borders;
+                 self.configure_tab_bar_status(
+diff --git a/src/app/state.rs b/src/app/state.rs
+--- a/src/app/state.rs
++++ b/src/app/state.rs
+@@ -943,6 +943,7 @@
+     pub pane_outer_borders: bool,
+     pub pane_scrollbars: bool,
+     pub pane_gaps: bool,
++    pub pane_equalize_on_split: bool,
+     pub show_agent_labels_on_pane_borders: bool,
+     pub tab_bar_right: Vec<TabBarStatusSegment>,
+     pub tab_bar_right_separator: String,
+@@ -1004,6 +1005,22 @@
+         self.session_dirty = true;
+     }
+ 
++    /// Equalize a tab's split ratios when `pane_equalize_on_split` is on.
++    /// Call after a successful split, close, or move-insert, before reporting
++    /// the new layout; manual drags/resizes never call this.
++    pub(crate) fn equalize_pane_layout_if_enabled(&mut self, ws_idx: usize, tab_idx: usize) {
++        if !self.pane_equalize_on_split {
++            return;
++        }
++        if let Some(tab) = self
++            .workspaces
++            .get_mut(ws_idx)
++            .and_then(|ws| ws.tabs.get_mut(tab_idx))
++        {
++            tab.layout.equalize();
++        }
++    }
++
+     pub(crate) fn remove_alias_shadowed_by_new_pane(&mut self, pane_id: PaneId) {
+         self.pane_id_aliases.remove(&pane_id.raw());
+     }
+@@ -1185,6 +1202,7 @@
+             pane_outer_borders: true,
+             pane_scrollbars: true,
+             pane_gaps: false,
++            pane_equalize_on_split: false,
+             show_agent_labels_on_pane_borders: false,
+             tab_bar_right: Vec::new(),
+             tab_bar_right_separator: " ".into(),
+diff --git a/src/config/model.rs b/src/config/model.rs
+--- a/src/config/model.rs
++++ b/src/config/model.rs
+@@ -978,6 +978,10 @@
+     pub pane_scrollbars: bool,
+     /// Keep split panes visually separated instead of sharing divider borders. Default: true.
+     pub pane_gaps: bool,
++    /// Equalize split ratios by leaf count after a pane split or close.
++    /// Manual border drags and resizes keep their ratios until the next split
++    /// or close. Default: false.
++    pub pane_equalize_on_split: bool,
+     /// Show agent labels in split pane borders when no manual pane label is set. Default: false.
+     pub show_agent_labels_on_pane_borders: bool,
+     /// Hide the tab row when the workspace has one tab. Default: false.
+@@ -1217,6 +1221,7 @@
+             pane_outer_borders: true,
+             pane_scrollbars: true,
+             pane_gaps: true,
++            pane_equalize_on_split: false,
+             show_agent_labels_on_pane_borders: false,
+             hide_tab_bar_when_single_tab: false,
+             tab_bar_position: TabBarPositionConfig::Top,
+@@ -1524,6 +1529,7 @@
+         assert!(default_config.ui.pane_outer_borders);
+         assert!(default_config.ui.pane_scrollbars);
+         assert!(default_config.ui.pane_gaps);
++        assert!(!default_config.ui.pane_equalize_on_split);
+         assert!(!default_config.ui.show_agent_labels_on_pane_borders);
+         assert!(!default_config.ui.hide_tab_bar_when_single_tab);
+         assert_eq!(
+@@ -1539,6 +1545,7 @@
+ pane_outer_borders = false
+ pane_scrollbars = false
+ pane_gaps = true
++pane_equalize_on_split = true
+ show_agent_labels_on_pane_borders = true
+ hide_tab_bar_when_single_tab = true
+ tab_bar_position = "bottom"
+@@ -1556,6 +1563,7 @@
+         assert!(!config.ui.pane_outer_borders);
+         assert!(!config.ui.pane_scrollbars);
+         assert!(config.ui.pane_gaps);
++        assert!(config.ui.pane_equalize_on_split);
+         assert!(config.ui.show_agent_labels_on_pane_borders);
+         assert!(config.ui.hide_tab_bar_when_single_tab);
+         assert_eq!(config.ui.tab_bar_position, TabBarPositionConfig::Bottom);
+diff --git a/src/layout.rs b/src/layout.rs
+--- a/src/layout.rs
++++ b/src/layout.rs
+@@ -290,6 +290,15 @@
+         true
+     }
+ 
++    /// Set every split node's ratio to its first child's share of the node's
++    /// leaves, so panes divide their parent's area equally by leaf count.
++    /// E.g. a same-direction chain `A|(B|C)` gets root ratio 1/3 and inner
++    /// ratio 1/2. Unconditional: callers gate automatic use (see
++    /// `pane_equalize_on_split` in `[ui]` config).
++    pub fn equalize(&mut self) {
++        equalize_node(&mut self.root);
++    }
++
+     /// Set the ratio of a split node at the given path.
+     pub fn set_ratio_at(&mut self, path: &[bool], ratio: f32) -> bool {
+         set_ratio_at(&mut self.root, path, ratio.clamp(0.1, 0.9))
+@@ -499,6 +508,28 @@
+     }
+ }
+ 
++/// Recursively set each split's ratio to `leaves(first) / leaves(node)` and
++/// return the node's leaf count. Deliberately not clamped to the split-drag
++/// range: with many leaves the equal share can be below it.
++fn equalize_node(node: &mut Node) -> usize {
++    match node {
++        Node::Pane(_) => 1,
++        Node::Split {
++            ratio,
++            first,
++            second,
++            ..
++        } => {
++            let first_leaves = equalize_node(first);
++            let total = first_leaves + equalize_node(second);
++            if total > 0 {
++                *ratio = first_leaves as f32 / total as f32;
++            }
++            total
++        }
++    }
++}
++
+ fn collect_panes(node: &Node, area: Rect, focus: PaneId, result: &mut Vec<PaneInfo>) {
+     match node {
+         Node::Pane(id) => {
+@@ -1332,6 +1363,61 @@
+     }
+ 
+     #[test]
++    fn equalize_makes_three_same_direction_panes_equal_thirds() {
++        let (mut layout, root) = TileLayout::new();
++        let second = layout
++            .split_pane(root, Direction::Horizontal, 0.5)
++            .unwrap();
++        layout.split_pane(second, Direction::Horizontal, 0.5).unwrap();
++
++        layout.equalize();
++
++        let splits = split_snapshot(&layout);
++        assert_eq!(splits.len(), 2);
++        assert!((splits[0].1 - 1.0 / 3.0).abs() < f32::EPSILON);
++        assert!((splits[1].1 - 0.5).abs() < f32::EPSILON);
++        let widths: Vec<u16> = pane_rects(&layout).iter().map(|(_, rect)| rect.width).collect();
++        assert_eq!(widths, [33, 34, 33]);
++    }
++
++    #[test]
++    fn equalize_mixed_direction_tree_by_leaf_count() {
++        let mut layout = sample_layout();
++
++        layout.equalize();
++
++        let splits = split_snapshot(&layout);
++        assert_eq!(splits.len(), 3);
++        // Root H: pane(1) vs 3 leaves; inner V: pane(2) vs 2 leaves; inner H: 1 vs 1.
++        assert!((splits[0].1 - 0.25).abs() < f32::EPSILON);
++        assert!((splits[1].1 - 1.0 / 3.0).abs() < f32::EPSILON);
++        assert!((splits[2].1 - 0.5).abs() < f32::EPSILON);
++    }
++
++    #[test]
++    fn close_then_equalize_rebalances_remaining_panes() {
++        let (mut layout, root) = TileLayout::new();
++        let second = layout
++            .split_pane(root, Direction::Horizontal, 0.5)
++            .unwrap();
++        let third = layout
++            .split_pane(second, Direction::Horizontal, 0.5)
++            .unwrap();
++        let fourth = layout
++            .split_pane(third, Direction::Horizontal, 0.5)
++            .unwrap();
++
++        assert!(layout.close_pane(fourth));
++        layout.equalize();
++
++        assert_eq!(layout.pane_ids(), [root, second, third]);
++        let splits = split_snapshot(&layout);
++        assert_eq!(splits.len(), 2);
++        assert!((splits[0].1 - 1.0 / 3.0).abs() < f32::EPSILON);
++        assert!((splits[1].1 - 0.5).abs() < f32::EPSILON);
++    }
++
++    #[test]
+     fn failed_split_rollback_preserves_focus_history() {
+         let mut layout = sample_layout();
+         layout.focus_pane(pane(4));
+diff --git a/src/main.rs b/src/main.rs
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -308,6 +308,11 @@
+ # Keep split panes visually separated instead of sharing divider borders.
+ # pane_gaps = true
+ 
++# Equalize split panes by leaf count after a split or close, instead of
++# halving the focused pane every time. Manual resizes are kept until the
++# next split or close.
++# pane_equalize_on_split = false
++
+ # Show detected/reported agent labels in split pane borders when no manual pane name is set.
+ # show_agent_labels_on_pane_borders = false
+ 
