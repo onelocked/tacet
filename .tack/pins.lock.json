@@ -136,9 +136,9 @@
     "type": "github",
     "owner": "amaanq",
     "repo": "helium-flake",
-    "rev": "1cab9b68441242e32a29826f747f5e79c9b6bdf8",
-    "narHash": "sha256-fonU3Wf/C0FskaMFWG8Q8gPTANEzv6ULoIVxlEQkLKg=",
-    "lastModified": 1796830873,
+    "rev": "1f35bf550d7416f6ce593dfc116f4728b11ab971",
+    "narHash": "sha256-ksdN067di8A+iNAeo9kk+qK6xcIVGfNq0x3HMjarAP8=",
+    "lastModified": 1797010493,
     "public": true
   },
   "herdr": {
@@ -175,9 +175,9 @@
     "type": "github",
     "owner": "hyprwm",
     "repo": "Hyprland",
-    "rev": "fb363ee40f458a9c922230baa104c5d64adf08fb",
-    "narHash": "sha256-SJBOOt+P022HKtbeWTSX7pN84VwQ/gn4+VlVEKMTWYM=",
-    "lastModified": 1796925335,
+    "rev": "9728a2f9a925dd06e74503be9fd74493eb39cafe",
+    "narHash": "sha256-IxCXW1gdMJKA6RfHUS5aHzsKx0jt8Kcc/Thq630Tqq4=",
+    "lastModified": 1797015417,
     "public": true
   },
   "jellium-desktop": {
@@ -241,9 +241,9 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
-    "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
-    "lastModified": 1796541329,
+    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+    "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+    "lastModified": 1796840808,
     "public": true
   },
   "no-header-prompt": {
@@ -308,9 +308,9 @@
     "type": "github",
     "owner": "oxalica",
     "repo": "rust-overlay",
-    "rev": "33323a2a71411c41414a6cd8e761ec76e436a2cc",
-    "narHash": "sha256-wDDXfhfm9ncWX2BpKq/OIiEDOtO59VcBGVnmJNZJJMQ=",
-    "lastModified": 1796920792,
+    "rev": "50e7fb59e4cb12a3371e42eebfb392fe9ffc963d",
+    "narHash": "sha256-KXEAssYuJ2WRdhxEYNBnWWFpcAk7MFJwJxNb5y35FHc=",
+    "lastModified": 1797011676,
     "public": true
   },
   "scroll-overview": {
@@ -470,9 +470,9 @@
     "type": "github",
     "owner": "sxyazi",
     "repo": "yazi",
-    "rev": "e035fecf917d3b9d4b6a7d0c5c26dd77ceb66ede",
-    "narHash": "sha256-uHkLEmL4NMu68h8JSeKYI+Rv2LNiaUaUmix35sc+j/g=",
-    "lastModified": 1796890848,
+    "rev": "9d3e1b480ed8e6ddc82a5f500df0d5a9c940dff6",
+    "narHash": "sha256-8f2UvuzeNTceXJpdqewwqccDkvzX/MTlF8Kb+meG4Bk=",
+    "lastModified": 1796979215,
     "public": true
   },
   "yazi-plugins": {
@@ -492,9 +492,9 @@
     "type": "github",
     "owner": "0xc000022070",
     "repo": "zen-browser-flake",
-    "rev": "5232fa8576de46590d681a7ade3e4c9140b7b136",
-    "narHash": "sha256-gynJGCs4lnjbCPnFVV9POZAI87OgrDElg3rI4C6H7zg=",
-    "lastModified": 1796912604,
+    "rev": "3185a61674133a307b2516f6293dde4d3a91ccd2",
+    "narHash": "sha256-YPPOTs4FocTMPLta/IAMNIKxwPGHg2TJ+ebWK+jJGnA=",
+    "lastModified": 1796990267,
     "public": true
   }
 }
