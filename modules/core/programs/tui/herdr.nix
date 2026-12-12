@@ -1,13 +1,19 @@
 {
   tack.inputs.herdr.url = "gh:onelocked/herdr";
   exo.mods.dev =
-    { config, lib, ... }:
+    {
+      config,
+      lib,
+      constants,
+      ...
+    }:
     {
       forte.herdr = {
         enable = true;
         settings = {
           onboarding = false;
           terminal.new_cwd = "follow";
+          worktrees.directory = "${constants.homedir}/Development/agentic-coding/worktrees";
           theme.name = "terminal";
           ui.pane_equalize_on_split = true;
           ui.inactive_pane_border_color = "#362D40";

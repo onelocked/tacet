@@ -169,7 +169,7 @@
               skip-shell-integration-prompt = true;
               skip-commit-generation-prompt = true;
               switch.picker.pager = "delta --paging=never --width=$COLUMNS --dark --true-color=never";
-              worktree-path = "${constants.homedir}/Development/agentic-coding/{{ repo }}-wt/{{ branch | sanitize }}";
+              worktree-path = "${constants.homedir}/Development/agentic-coding/worktrees/{{ repo }}-wt/{{ branch | sanitize }}";
               merge = {
                 squash = false;
                 commit = false;
