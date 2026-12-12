@@ -1,8 +1,5 @@
 {
-  tack.inputs.herdr = {
-    url = "gh:herdrdev/herdr";
-    patches = [ "patches/herdr/equalize-panes.patch" ];
-  };
+  tack.inputs.herdr.url = "gh:onelocked/herdr";
   exo.mods.dev =
     { config, lib, ... }:
     {
@@ -12,6 +9,7 @@
           onboarding = false;
           theme.name = "terminal";
           ui.pane_equalize_on_split = true;
+          ui.inactive_pane_border_color = "#362D40";
           ui.toast.delivery = "system";
           keys = {
             prefix = "ctrl+b";
@@ -126,7 +124,6 @@
       };
     };
   perSystem = { packages', ... }: {
-    remotePackages.herdr = packages'.herdr.overrideAttrs { doCheck = false; };
+    remotePackages.herdr = packages'.herdr;
   };
-
 }

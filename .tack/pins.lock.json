@@ -9,7 +9,7 @@
     "disko": "github:nix-community/disko",
     "fuzzy-search": "github:onelocked/fuzzy-search.yazi",
     "helium-browser": "github:amaanq/helium-flake",
-    "herdr": "github:herdrdev/herdr",
+    "herdr": "github:onelocked/herdr",
     "hjem": "github:feel-co/hjem",
     "hyprland": "github:hyprwm/Hyprland",
     "jellium-desktop": "github:andrewrabert/jellium-desktop",
@@ -143,24 +143,12 @@
   },
   "herdr": {
     "type": "github",
-    "owner": "herdrdev",
+    "owner": "onelocked",
     "repo": "herdr",
-    "rev": "fc0f99a5c54e40e60270c4f91c20ebaef03bb924",
-    "narHash": "sha256-dr4HB98TW5aa687eXU54VY8L8DhXFQRMNlbAT5WOoP0=",
-    "lastModified": 1796504769,
-    "patched": {
-      "path": "/nix/store/1f8648dsfrxn2y6zrxykcgwc5vv08v3l-source",
-      "narHash": "sha256-pkcrvbnfG7C4GEBQ+rQ8OTzfxu8RE5i2+w6BNM7/aDo=",
-      "lastModified": 1796504769,
-      "patches": [
-        {
-          "source": "patches/herdr/equalize-panes.patch",
-          "file": "patches/herdr/equalize-panes.patch",
-          "sha256": "c936763177d1c38bf1e2a04b4958c9f8d811677129a9e4981bc5c55d0f31f66d"
-        }
-      ],
-      "diff": "8d4fe33830faca02e670eff5e76c82aa4e82b43b8ca1edde645c1ad98e218c0a"
-    }
+    "rev": "63372d53a6798720994ac99afe076c4d9f8760cb",
+    "narHash": "sha256-2cjHf10fU4F9/4pRaAKvNMeQDGevdgqWpstBvcx6Avo=",
+    "lastModified": 1797079771,
+    "public": true
   },
   "hjem": {
     "type": "github",

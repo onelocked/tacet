@@ -64,8 +64,7 @@ group = "browser"
 url = "gh:amaanq/helium-flake"
 
 [inputs.herdr]
-patches = ["patches/herdr/equalize-panes.patch"]
-url = "gh:herdrdev/herdr"
+url = "gh:onelocked/herdr"
 
 [inputs.hjem]
 group = "core"
