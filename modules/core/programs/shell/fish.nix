@@ -155,6 +155,37 @@
         programs.fish.interactiveShellInit = ''
           ${lib.getExe pkgs.zoxide} init fish | source
           ${lib.getExe pkgs.nix-your-shell} fish | source
+          if functions -q nix; and not functions -q __nix_your_shell_nix
+            functions -c nix __nix_your_shell_nix
+            function nix
+              if contains -- develop $argv; or contains -- shell $argv
+                if not contains -- -c $argv; and not contains -- --command $argv
+                  set -l _prev_in_nix_shell $IN_NIX_SHELL
+                  set -l _prev_nix_shell_level $NIX_SHELL_LEVEL
+                  set -gx IN_NIX_SHELL impure
+                  if test -n "$_prev_nix_shell_level"
+                    set -gx NIX_SHELL_LEVEL (math $_prev_nix_shell_level + 1)
+                  else
+                    set -gx NIX_SHELL_LEVEL 1
+                  end
+                  __nix_your_shell_nix $argv
+                  set -l _nix_status $status
+                  if test -n "$_prev_in_nix_shell"
+                    set -gx IN_NIX_SHELL $_prev_in_nix_shell
+                  else
+                    set --global --erase IN_NIX_SHELL
+                  end
+                  if test -n "$_prev_nix_shell_level"
+                    set -gx NIX_SHELL_LEVEL $_prev_nix_shell_level
+                  else
+                    set --global --erase NIX_SHELL_LEVEL
+                  end
+                  return $_nix_status
+                end
+              end
+              __nix_your_shell_nix $argv
+            end
+          end
           ${lib.getExe cfg.atuin} init fish | source
         '';
         programs.bash.interactiveShellInit = # bash

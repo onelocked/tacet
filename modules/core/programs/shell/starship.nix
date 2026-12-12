@@ -6,9 +6,8 @@
         enable = true;
         settings = {
           add_newline = false;
-          format = "[$directory ](color_green)$character";
+          format = "[$directory ](color_green)$nix_shell$character";
           palette = "mocha";
-          right_format = "$all";
           command_timeout = 1000;
           character = {
             vimcmd_symbol = "[](color_teal)";
@@ -39,10 +38,8 @@
             format = "[ ](bold cyan)";
           };
           nix_shell = {
-            format = "[$symbol$state( ($name))](color_fg0) ";
-            impure_msg = "[impure](color_red1)";
-            pure_msg = "[pure](color_dark_green)";
             symbol = " ";
+            format = "[$symbol( $level)](color_fg0) ";
           };
           docker_context = {
             symbol = "[󰡨 ](bold sky)";
