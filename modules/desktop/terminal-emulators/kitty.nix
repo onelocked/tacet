@@ -246,7 +246,7 @@
                             local info pane cwd
                             info=$(herdr pane current) || return 1
                             pane=$(jq -r '.result.pane.pane_id // empty' <<<"$info")
-                            cwd=$(jq -r '.result.pane.cwd // empty' <<<"$info")
+                            cwd=$(jq -r '.result.pane.foreground_cwd // .result.pane.cwd // empty' <<<"$info")
                             [ -n "$pane" ] || return 1
                             if [ -n "$cwd" ]; then
                               herdr pane split --pane "$pane" --direction right --cwd "$cwd" --focus

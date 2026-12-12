@@ -7,6 +7,7 @@
         enable = true;
         settings = {
           onboarding = false;
+          terminal.new_cwd = "follow";
           theme.name = "terminal";
           ui.pane_equalize_on_split = true;
           ui.inactive_pane_border_color = "#362D40";
