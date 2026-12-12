@@ -163,18 +163,18 @@
     "type": "github",
     "owner": "hyprwm",
     "repo": "Hyprland",
-    "rev": "9728a2f9a925dd06e74503be9fd74493eb39cafe",
-    "narHash": "sha256-IxCXW1gdMJKA6RfHUS5aHzsKx0jt8Kcc/Thq630Tqq4=",
-    "lastModified": 1797015417,
+    "rev": "250940bc9dee84270f53a61281c26f0b3148ab39",
+    "narHash": "sha256-Y65RY0d5U+Vl/J5w/rBIPsqzv3yAkh/owesVZKcUubw=",
+    "lastModified": 1797096029,
     "public": true
   },
   "jellium-desktop": {
     "type": "git",
     "url": "https://github.com/andrewrabert/jellium-desktop.git",
     "ref": "HEAD",
-    "rev": "998efae2f7e22423c187fe5c4d41e51b98125b78",
-    "narHash": "sha256-nfIBzCJt+y1BPUASIRILTxdhzwiTjZKISVhj5ZrGLH0=",
-    "lastModified": 1796544413,
+    "rev": "e6d4d1d5da67f6bde593e9b7064d35b278c0a0c8",
+    "narHash": "sha256-O8sf+G+9xHwvrzMK77KJfzPy81dMSzYlvNZgJ/X57jA=",
+    "lastModified": 1797104457,
     "submodules": true
   },
   "lan-mouse": {
@@ -211,18 +211,18 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nixos-core",
-    "rev": "046d5338bae9630f0a0122b186199b31452e96bf",
-    "narHash": "sha256-lCpC81+kYJAHnHtaKAmMhqV8DKYeXU4qRiDQPwXOZVM=",
-    "lastModified": 1796444701,
+    "rev": "af636334b10427b8829ee450901990faafc07b11",
+    "narHash": "sha256-VMCszva2Pq9gFK3cN27JQgV48V65sFFI6YDMLlG0Cf0=",
+    "lastModified": 1797049464,
     "public": true
   },
   "nixos-hardware": {
     "type": "github",
     "owner": "NixOS",
     "repo": "nixos-hardware",
-    "rev": "0837393fc236f9decb96b58db40e637cef852410",
-    "narHash": "sha256-vEeIESsXzY8A7cbv5ZdZ47ManqEcfrxcX6qUUvoxqQU=",
-    "lastModified": 1796906369,
+    "rev": "30df15cf202a5afb53eb10139ae6b8dc7ab2c920",
+    "narHash": "sha256-9IrIkP24q8lL2Qz/8d5hYRzlhDS9XdkPXGpvbwTc368=",
+    "lastModified": 1797081500,
     "public": true
   },
   "nixpkgs": {
@@ -261,11 +261,11 @@
   },
   "proton-ge": {
     "type": "fixed",
-    "url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-17/GE-Proton11-17-x86_64.tar.gz",
-    "sha256": "sha256-LqhWt4WF2iaFgJUAHC9B2q5LQYwCTSaqdS57Jg/pTHg=",
+    "url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-18/GE-Proton11-18-x86_64.tar.gz",
+    "sha256": "sha256-EmznrAZf7ZojnhGQ5RjQZduS3dYu83rbsH1MT3eiIc4=",
     "unpack": "tarball",
-    "tag": "GE-Proton11-17",
-    "version": "11-17"
+    "tag": "GE-Proton11-18",
+    "version": "11-18"
   },
   "quickshell": {
     "type": "github",
@@ -296,21 +296,21 @@
     "type": "github",
     "owner": "oxalica",
     "repo": "rust-overlay",
-    "rev": "50e7fb59e4cb12a3371e42eebfb392fe9ffc963d",
-    "narHash": "sha256-KXEAssYuJ2WRdhxEYNBnWWFpcAk7MFJwJxNb5y35FHc=",
-    "lastModified": 1797011676,
+    "rev": "4e81a34ecf6f8bb19dd28a404b2682af0ae7f6f3",
+    "narHash": "sha256-qGbmxE1eJOYSeCiJwKjpc6Szh4Fn/G4E13Gd55hGqew=",
+    "lastModified": 1797093872,
     "public": true
   },
   "scroll-overview": {
     "type": "github",
     "owner": "onelocked",
     "repo": "hyprland-scroll-overview",
-    "rev": "7a5f1c44dbab82afa01d986b95408603c618d237",
-    "narHash": "sha256-ltEiC7j1pUJ4Asb6kF1NoLUZeEE4o2gy1vWFZlYidms=",
-    "lastModified": 1796404929,
+    "rev": "dbb89bf8bf9a4a24fc7aa7db6b42b2b6a03e30b6",
+    "narHash": "sha256-frgKzp+O97SklLniyM1YbqJRwDdn/zukaO1MvQhQgLM=",
+    "lastModified": 1797083552,
     "archive": {
-      "hash": "sha256-YTWm7iG/0NDylL5yHWoNQmJvoELdF+a/fb0Fv30cArE=",
-      "outHash": "sha256-dxay7oS6guDYqZ4PJeaiXtP8B3Jplps4bNJai8RdFx0="
+      "hash": "sha256-U5updtjy2Crhq/Ga/Ct+e6l5LMW2kI6iNr1ejpHI/5w=",
+      "outHash": "sha256-q8GPFoLeFSsknCumjOJkrp3PUtT+1JbQEApNCWayKB8="
     },
     "public": true
   },
@@ -442,9 +442,9 @@
     "type": "git",
     "url": "https://gitea.onelock.org/onelock/tuishell",
     "ref": "HEAD",
-    "rev": "48d816dca15af604a763844747788230dbc39f95",
-    "narHash": "sha256-qHED1LzS0bIZUwFlxhn1p3vJ9Wdt2VI87NjAX+Uf3NA=",
-    "lastModified": 1796944744
+    "rev": "ba21052bc78223cb35acfc508bbc221951cce4f9",
+    "narHash": "sha256-vAFIbYjqWaT2Jqhn0k9rKbN2pyh1BbJv3CL4Bc0Cuow=",
+    "lastModified": 1797098160
   },
   "yazbar": {
     "type": "github",
@@ -480,9 +480,9 @@
     "type": "github",
     "owner": "0xc000022070",
     "repo": "zen-browser-flake",
-    "rev": "3185a61674133a307b2516f6293dde4d3a91ccd2",
-    "narHash": "sha256-YPPOTs4FocTMPLta/IAMNIKxwPGHg2TJ+ebWK+jJGnA=",
-    "lastModified": 1796990267,
+    "rev": "fa23d4aa76b2badbc2b241078415016888a576af",
+    "narHash": "sha256-SK2fx2oCU06hOWdTg7Ca9B/gmzIpXP3abBf7lgC4v+c=",
+    "lastModified": 1797052918,
     "public": true
   }
 }
