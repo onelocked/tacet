@@ -118,6 +118,10 @@
 
           hl.workspace_rule({ workspace = "6", layout_opts = { direction = "down" } })
           hl.workspace_rule({ workspace = "7", layout_opts = { direction = "down" } })
+
+          -- special workspace (scratchpad)
+          hl.bind("SUPER + Z", hl.dsp.workspace.toggle_special("magic"))
+          hl.bind("SUPER + X", hl.dsp.window.move({ workspace = "special:magic" }))
         '';
     };
   };

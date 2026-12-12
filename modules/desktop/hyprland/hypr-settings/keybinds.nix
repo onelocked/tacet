@@ -190,7 +190,7 @@
             end)
 
             -- center windows
-            hl.bind("SUPER + Z", function()
+            hl.bind("SUPER + N", function()
               local win = hl.get_active_window and hl.get_active_window() or nil
 
               if win and win.floating then
