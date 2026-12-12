@@ -45,6 +45,12 @@
                 description = "hunk diff --watch in right pane";
                 command = lib.getExe config.forte.herdr.hunkDiffPackage;
               }
+              {
+                key = "prefix+shift+m";
+                type = "shell";
+                description = "move pane to new workspace";
+                command = ''''${HERDR_BIN_PATH:-herdr} pane move --new-workspace --focus "$HERDR_ACTIVE_PANE_ID" '';
+              }
             ];
           };
         };
