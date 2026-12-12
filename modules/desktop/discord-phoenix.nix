@@ -57,6 +57,7 @@
           pipewire
           systemdLibs
           wayland
+          curl
 
           #video playback
           gst_all_1.gstreamer.out
