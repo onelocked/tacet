@@ -1,14 +1,15 @@
 {
   tack.inputs = {
     discord-phoenix = {
-      url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro";
+      url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro";
       type = "fixed";
       group = "discord";
     };
     sunbird = {
-      url = "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so";
+      url = "https://github.com/sunbird-tools/sunbird/releases/download/{tag}/libphoenix-linux-x86_64.so";
       type = "fixed";
       group = "discord";
+      tag = "v{version}";
     };
   };
   perSystem =

@@ -5,7 +5,7 @@
     "cef-binary": "https://cef-builds.spotifycdn.com/cef_binary_{version}+g{commit}+chromium-{major}.{minor}.{build}.{patch}_linux64_minimal.tar.bz2",
     "cliphist": "github:sentriz/cliphist",
     "confirm-dialog": "github:onelocked/confirm-dialog.yazi",
-    "discord-phoenix": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro",
+    "discord-phoenix": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro",
     "disko": "github:nix-community/disko",
     "fuzzy-search": "github:onelocked/fuzzy-search.yazi",
     "helium-browser": "github:amaanq/helium-flake",
@@ -34,7 +34,7 @@
     "sops-nix": "github:Mic92/sops-nix",
     "spicetify-nix": "github:Gerg-L/spicetify-nix",
     "spot": "github:AminurAlam/yazi-plugins",
-    "sunbird": "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so",
+    "sunbird": "https://github.com/sunbird-tools/sunbird/releases/download/{tag}/libphoenix-linux-x86_64.so",
     "systemctl-tui": "github:rgwood/systemctl-tui",
     "systems": "github:nix-systems/default-linux",
     "tack": "github:manic-systems/tack",
@@ -95,8 +95,8 @@
   },
   "discord-phoenix": {
     "type": "fixed",
-    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro",
-    "sha256": "sha256-HBLOjhvHxbapC8wt4s+F9R3gOUfHZTjxF+Q3zo+lI9c=",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro",
+    "sha256": "sha256-UMvHljG9H0JvAbd1MzwMLVeapOVlwifYu7X+OMYShXc=",
     "unpack": "file"
   },
   "disko": {
@@ -145,9 +145,9 @@
     "type": "github",
     "owner": "onelocked",
     "repo": "herdr",
-    "rev": "63372d53a6798720994ac99afe076c4d9f8760cb",
-    "narHash": "sha256-2cjHf10fU4F9/4pRaAKvNMeQDGevdgqWpstBvcx6Avo=",
-    "lastModified": 1797079771,
+    "rev": "ad7f4d6b45a9f716e9dfe557b11753ec445e22a1",
+    "narHash": "sha256-TqunuEvn1C8ZtR7idPhPKxT6gCiUq4mNNPBO/HXIFgs=",
+    "lastModified": 1797173534,
     "public": true
   },
   "hjem": {
@@ -202,9 +202,9 @@
     "type": "github",
     "owner": "onelocked",
     "repo": "nitovim",
-    "rev": "f691f2af7ee21296527e02e1478846dbb96c2d15",
-    "narHash": "sha256-ngyXOX5HlN+AaieIe/ap767gXNWEUMB1X0Y2CYo5e9M=",
-    "lastModified": 1797025906,
+    "rev": "6e28fa41ed58792f94ae486200f34ff602af9192",
+    "narHash": "sha256-3jNC+5jn7pbr9HbPpYnecY/TPGLNG7Ggj9D1JeNSdpI=",
+    "lastModified": 1797183781,
     "public": true
   },
   "nixos-core": {
@@ -365,9 +365,11 @@
   },
   "sunbird": {
     "type": "fixed",
-    "url": "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so",
-    "sha256": "sha256-vwpo/y7fbVGxsEVItaSmar1DZQ8n5QAqVdc65SY+OmU=",
-    "unpack": "file"
+    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.2/libphoenix-linux-x86_64.so",
+    "sha256": "sha256-0NM9h9K96VBOuFgEIo6bkCXHTLNuIVsXlbWBk7rrmrg=",
+    "unpack": "file",
+    "tag": "v0.8.2",
+    "version": "0.8.2"
   },
   "systemctl-tui": {
     "type": "github",
@@ -442,9 +444,9 @@
     "type": "git",
     "url": "https://gitea.onelock.org/onelock/tuishell",
     "ref": "HEAD",
-    "rev": "ba21052bc78223cb35acfc508bbc221951cce4f9",
-    "narHash": "sha256-vAFIbYjqWaT2Jqhn0k9rKbN2pyh1BbJv3CL4Bc0Cuow=",
-    "lastModified": 1797098160
+    "rev": "150e1dffe349059643e48ec620570b0aff591b5a",
+    "narHash": "sha256-9ntoCtUWbkweG6Egi4K9/NCcjksB5FmIXfjuky5hIgk=",
+    "lastModified": 1797207734
   },
   "yazbar": {
     "type": "github",

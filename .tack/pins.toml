@@ -48,7 +48,7 @@ url = "gh:onelocked/confirm-dialog.yazi"
 [inputs.discord-phoenix]
 group = "discord"
 type = "fixed"
-url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro"
+url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro"
 
 [inputs.disko]
 group = "core"
@@ -183,8 +183,9 @@ url = "gh:AminurAlam/yazi-plugins"
 
 [inputs.sunbird]
 group = "discord"
+tag = "v{version}"
 type = "fixed"
-url = "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so"
+url = "https://github.com/sunbird-tools/sunbird/releases/download/{tag}/libphoenix-linux-x86_64.so"
 
 [inputs.systemctl-tui]
 group = "general"
