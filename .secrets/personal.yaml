@@ -7,7 +7,6 @@ wireguard:
     rclip-sync:
         firekeeper: ENC[AES256_GCM,data:P+hRzxDMMZKLXcgs/39FjHulnIsVQZbfzeZyAO2jTfOJcscw4yEUJWJLP0E=,iv:HXQ/3yYJeu0fh5OXlGpt7juLZQ8Ylk+7yg+42PWso/E=,tag:sZsV0X7rZzkgnpeB2/iXmw==,type:str]
         lucatiel: ENC[AES256_GCM,data:J2CznJISk4Y+aDUmxkGhy7i3mypMIjAKvAw12T3QIVhTwbdnsZaNrN3TsTs=,iv:Ed9g2a54Sr9U9U2KSHO+QCHBA2e51pk9Vx5aZVjuFLk=,tag:fOB3T1TAOxs23PL4GJBHrg==,type:str]
-kitty: ENC[AES256_GCM,data:X2B/hOHOUCVYklfk3WaYhMEI5RXONo6pPYH8Ij6st0FKB/mVFIkuQMyVd272wA/n,iv:WhaDs28Mlu3QAcx84kWeWCXX7o/erhqoV+iDDV21Vv8=,tag:+aQiRemuxiJYRp+ibKJZ/Q==,type:str]
 pipi:
     linux-password: ENC[AES256_GCM,data:pkTNNBrfYysmBU9Yflvi3Cpp/D2eVsBe6d6gxAgY8ccR5XrSG7/1vwWpaTgJgdbGZYOezWZcGYpge/KwBe3yAbqtuC2zfFLKODw+PGrKih323Z1XjOvHrbzQpnjcMwKu5cdatif+OvOp3A==,iv:IKFcYl2/JkfT+2mO5Q/C6qcRFBEuLbdp9UZSDGpuaFw=,tag:s1OL5ehE9DWG7B1ybpReZA==,type:str]
     wifi:
@@ -29,7 +28,7 @@ sops:
             Sn1H32atf/JWJ12T+NSMatF9byNu4vGk4oM7WBJab9c7FApGX1pyCA==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1cu7gutqmcpxgst7xfqzq6tjmvr02w33ew0q7678nj85zqe7ly99s5fjx0m
-    lastmodified: "2026-11-30T17:11:17Z"
-    mac: ENC[AES256_GCM,data:6reSV/01WcRwCSguu/pvDwojIPfAuTFHAok3NERRKV6ilW5KJ648jquFU+Y0HsNZMvdAWsY1pR1bobdppRDy9s5KnOPI+ColP6lWUBpiNh1tpzJB83Gc6aA7bR1eIEiHm7kQ+mefL6j7quD36aRiBaAYYXkhZ8EAFrim8w7WGxk=,iv:bbSN8qVEIGaqsaFtqCKiJUxL5NdDM4SOSR9x3GIqE6I=,tag:ahBxwRouZBvT5Ip27m23gQ==,type:str]
+    lastmodified: "2026-12-13T21:20:39Z"
+    mac: ENC[AES256_GCM,data:x2KLP75XFhmNgURbV3w0A4PD+UgXoW69SPMZ77iIKCXPgG+usvfrdCRbu2tSbrl4tyEyPJPj7nSpqjjzeeI+BGWR6BrmtUqxAaT0qYYIq1Xuqq6UTKtnwyakZI3PxEBU30l2zZhzhEtIdqZFcifQE4V/h5hy3oDKM+bXgN4/5qk=,iv:GFfLygD5+ZbnZ6XIiDLZy7bIFnzRqSPqSxuApRQZtiU=,tag:PNaZbIMtinIHSns5qZ6ZpA==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3

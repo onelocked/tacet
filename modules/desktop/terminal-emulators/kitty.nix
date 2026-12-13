@@ -1,6 +1,6 @@
 {
   exo.mods.desktop =
-    { scheme, pkgs, ... }:
+    { scheme, ... }:
     {
       forte.kitty = {
         enable = true;
@@ -60,13 +60,8 @@
 
           window_border_width = "1.5pt";
 
-          # scrollback-kitty nvim plugin
-          "action_alias kitty_scrollback_nvim" =
-            "kitten ${pkgs.vimPlugins.kitty-scrollback-nvim}/python/kitty_scrollback_nvim.py";
         };
         keybindings = {
-          # scrollback-kitty nvim plugin
-          "alt+a" = "kitty_scrollback_nvim";
 
           "--when-focus-on cmdline:mdd ctrl+w>h" = "neighboring_window left";
           "--when-focus-on cmdline:mdd ctrl+w>j" = "neighboring_window bottom";
