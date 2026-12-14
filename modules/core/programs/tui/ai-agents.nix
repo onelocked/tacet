@@ -22,6 +22,35 @@
             *) cwd="$workdir" ;;
           esac
 
+          runtime_args=()
+          if [ -n "''${XDG_RUNTIME_DIR:-}" ] && [ -d "''${XDG_RUNTIME_DIR:-}" ]; then
+            runtime_args+=(
+              --bind "$XDG_RUNTIME_DIR" "$XDG_RUNTIME_DIR"
+              --setenv XDG_RUNTIME_DIR "$XDG_RUNTIME_DIR"
+            )
+            if [ -n "''${WAYLAND_DISPLAY:-}" ]; then
+              runtime_args+=(--setenv WAYLAND_DISPLAY "$WAYLAND_DISPLAY")
+            fi
+            if [ -n "''${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
+              runtime_args+=(--setenv HYPRLAND_INSTANCE_SIGNATURE "$HYPRLAND_INSTANCE_SIGNATURE")
+            fi
+            if [ -n "''${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+              runtime_args+=(--setenv DBUS_SESSION_BUS_ADDRESS "$DBUS_SESSION_BUS_ADDRESS")
+            fi
+          fi
+          if [ -d /dev/dri ]; then
+            runtime_args+=(--dev-bind /dev/dri /dev/dri)
+          fi
+          if [ -d /run/opengl-driver ]; then
+            runtime_args+=(--ro-bind /run/opengl-driver /run/opengl-driver)
+          fi
+          if [ -S /nix/var/nix/daemon-socket/socket ]; then
+            runtime_args+=(
+              --bind /nix/var/nix/daemon-socket/socket /nix/var/nix/daemon-socket/socket
+              --setenv NIX_REMOTE "unix:///nix/var/nix/daemon-socket/socket"
+            )
+          fi
+
           exec ${pkgs.bubblewrap}/bin/bwrap \
             --die-with-parent \
             --unshare-all --share-net \
@@ -38,6 +67,7 @@
             --setenv PATH "/etc/profiles/per-user/$(id -un)/bin:/run/current-system/sw/bin" \
             --setenv TERM "$TERM" \
             --setenv TMPDIR /tmp \
+            "''${runtime_args[@]}" \
             --chdir "$cwd" \
             ${lib.getExe pkg} "$@"
         '';
