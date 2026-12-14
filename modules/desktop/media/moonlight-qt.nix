@@ -1,7 +1,14 @@
 {
+  tack.inputs.moonlight-qt = {
+    url = "gh:moonlight-stream/moonlight-qt";
+    type = "fetch";
+    submodules = true;
+    group = "desktop";
+  };
   exo.mods.media = { self', ... }: {
     programs.moonlight-qt = {
       enable = true;
+      package = self'.packages.moonlight-qt;
       capSysNice = true;
     };
     perUser.onelock = {
@@ -132,146 +139,183 @@
         '';
     };
   };
-  perSystem = { pkgs, ... }: {
-    packages.moonpost = pkgs.stdenv.mkDerivation {
-      pname = "moonpost";
-      version = "0.1";
-      dontUnpack = true;
-      nativeBuildInputs = [ pkgs.rustc ];
-      buildPhase = ''
-        runHook preBuild
-        rustc --edition 2024 -O $src -o moonpost
-        runHook postBuild
-      '';
-      installPhase = ''
-        install -Dm755 moonpost $out/bin/moonpost
-      '';
-      src =
-        pkgs.writeText "main.rs" # rust
-          ''
-            //!   curl -X POST http://10.8.0.3:6969 -d firekeeper
-            //!   curl -X POST http://10.8.0.3:6969 -d lucatiel
+  perSystem =
+    {
+      pkgs,
+      inputs,
+      ...
+    }:
+    {
+      remotePackages.moonlight-qt = pkgs.stdenv.mkDerivation {
+        pname = "moonlight-qt";
+        version = inputs._meta.moonlight-qt.rev;
+        src = inputs.moonlight-qt;
+        nativeBuildInputs = with pkgs; [
+          qt6.qmake
+          qt6.wrapQtAppsHook
+          pkg-config
+          vulkan-headers
+        ];
+        buildInputs = with pkgs; [
+          SDL2
+          SDL2_ttf
+          ffmpeg
+          libopus
+          libplacebo
+          qt6.qtdeclarative
+          qt6.qtsvg
+          openssl
+          alsa-lib
+          libpulseaudio
+          libva
+          libvdpau
+          libxkbcommon
+          qt6.qtwayland
+          wayland
+          libdrm
+        ];
+        qmakeFlags = [ "CONFIG+=disable-prebuilts" ];
+        meta.mainProgram = "moonlight";
+      };
+      packages.moonpost = pkgs.stdenv.mkDerivation {
+        pname = "moonpost";
+        version = "0.1";
+        dontUnpack = true;
+        nativeBuildInputs = [ pkgs.rustc ];
+        buildPhase = ''
+          runHook preBuild
+          rustc --edition 2024 -O $src -o moonpost
+          runHook postBuild
+        '';
+        installPhase = ''
+          install -Dm755 moonpost $out/bin/moonpost
+        '';
+        src =
+          pkgs.writeText "main.rs" # rust
+            ''
+              //!   curl -X POST http://10.8.0.3:6969 -d firekeeper
+              //!   curl -X POST http://10.8.0.3:6969 -d lucatiel
 
-            use std::io::{Read, Write};
-            use std::net::{TcpListener, TcpStream};
-            use std::process::{Child, Command};
-            use std::sync::Mutex;
-            use std::thread;
-            use std::time::Duration;
+              use std::io::{Read, Write};
+              use std::net::{TcpListener, TcpStream};
+              use std::process::{Child, Command};
+              use std::sync::Mutex;
+              use std::thread;
+              use std::time::Duration;
 
-            const ADDR: &str = "10.8.0.3:6969";
-            const MAX_REQUEST: usize = 8 * 1024;
-            const READ_TIMEOUT: Duration = Duration::from_secs(5);
+              const ADDR: &str = "10.8.0.3:6969";
+              const MAX_REQUEST: usize = 8 * 1024;
+              const READ_TIMEOUT: Duration = Duration::from_secs(5);
 
-            static RUNNING: Mutex<Option<Child>> = Mutex::new(None);
+              static RUNNING: Mutex<Option<Child>> = Mutex::new(None);
 
-            fn target(body: &str) -> Option<&'static [&'static str]> {
-                match body.trim() {
-                    "firekeeper" => Some(&["moonlight", "stream", "firekeeper", "nix"]),
-                    "lucatiel" => Some(&["moonlight", "stream", "lucatiel", "desktop"]),
-                    _ => None,
-                }
-            }
+              fn target(body: &str) -> Option<&'static [&'static str]> {
+                  match body.trim() {
+                      "firekeeper" => Some(&["moonlight", "stream", "firekeeper", "nix"]),
+                      "lucatiel" => Some(&["moonlight", "stream", "lucatiel", "desktop"]),
+                      _ => None,
+                  }
+              }
 
-            fn respond(stream: &mut TcpStream, status: &str, body: &str) {
-                let _ = write!(
-                    stream,
-                    "HTTP/1.1 {status}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
-                    body.len()
-                );
-            }
+              fn respond(stream: &mut TcpStream, status: &str, body: &str) {
+                  let _ = write!(
+                      stream,
+                      "HTTP/1.1 {status}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                      body.len()
+                  );
+              }
 
-            fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
-                haystack.windows(needle.len()).position(|w| w == needle)
-            }
+              fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
+                  haystack.windows(needle.len()).position(|w| w == needle)
+              }
 
-            fn handle(mut stream: TcpStream) {
-                let _ = stream.set_read_timeout(Some(READ_TIMEOUT));
+              fn handle(mut stream: TcpStream) {
+                  let _ = stream.set_read_timeout(Some(READ_TIMEOUT));
 
-                let mut buf = Vec::with_capacity(1024);
-                let mut chunk = [0u8; 1024];
-                let head_end = loop {
-                    match stream.read(&mut chunk) {
-                        Ok(0) | Err(_) => return,
-                        Ok(n) => buf.extend_from_slice(&chunk[..n]),
-                    }
-                    if let Some(i) = find(&buf, b"\r\n\r\n") {
-                        break i + 4;
-                    }
-                    if buf.len() > MAX_REQUEST {
-                        respond(&mut stream, "431 Request Header Fields Too Large", "");
-                        return;
-                    }
-                };
+                  let mut buf = Vec::with_capacity(1024);
+                  let mut chunk = [0u8; 1024];
+                  let head_end = loop {
+                      match stream.read(&mut chunk) {
+                          Ok(0) | Err(_) => return,
+                          Ok(n) => buf.extend_from_slice(&chunk[..n]),
+                      }
+                      if let Some(i) = find(&buf, b"\r\n\r\n") {
+                          break i + 4;
+                      }
+                      if buf.len() > MAX_REQUEST {
+                          respond(&mut stream, "431 Request Header Fields Too Large", "");
+                          return;
+                      }
+                  };
 
-                let head = String::from_utf8_lossy(&buf[..head_end]);
-                let mut lines = head.lines();
-                let method = lines
-                    .next()
-                    .and_then(|line| line.split_whitespace().next())
-                    .unwrap_or("");
-                if method != "POST" {
-                    respond(&mut stream, "405 Method Not Allowed", "POST only\n");
-                    return;
-                }
+                  let head = String::from_utf8_lossy(&buf[..head_end]);
+                  let mut lines = head.lines();
+                  let method = lines
+                      .next()
+                      .and_then(|line| line.split_whitespace().next())
+                      .unwrap_or("");
+                  if method != "POST" {
+                      respond(&mut stream, "405 Method Not Allowed", "POST only\n");
+                      return;
+                  }
 
-                let length = lines
-                    .take_while(|line| !line.is_empty())
-                    .filter_map(|line| line.split_once(':'))
-                    .find(|(name, _)| name.eq_ignore_ascii_case("content-length"))
-                    .and_then(|(_, value)| value.trim().parse::<usize>().ok())
-                    .unwrap_or(0);
-                if length > MAX_REQUEST {
-                    respond(&mut stream, "413 Content Too Large", "");
-                    return;
-                }
+                  let length = lines
+                      .take_while(|line| !line.is_empty())
+                      .filter_map(|line| line.split_once(':'))
+                      .find(|(name, _)| name.eq_ignore_ascii_case("content-length"))
+                      .and_then(|(_, value)| value.trim().parse::<usize>().ok())
+                      .unwrap_or(0);
+                  if length > MAX_REQUEST {
+                      respond(&mut stream, "413 Content Too Large", "");
+                      return;
+                  }
 
-                while buf.len() < head_end + length {
-                    match stream.read(&mut chunk) {
-                        Ok(0) | Err(_) => return,
-                        Ok(n) => buf.extend_from_slice(&chunk[..n]),
-                    }
-                }
-                let body = String::from_utf8_lossy(&buf[head_end..head_end + length]);
+                  while buf.len() < head_end + length {
+                      match stream.read(&mut chunk) {
+                          Ok(0) | Err(_) => return,
+                          Ok(n) => buf.extend_from_slice(&chunk[..n]),
+                      }
+                  }
+                  let body = String::from_utf8_lossy(&buf[head_end..head_end + length]);
 
-                let Some(args) = target(&body) else {
-                    respond(&mut stream, "400 Bad Request", "unknown target\n");
-                    return;
-                };
+                  let Some(args) = target(&body) else {
+                      respond(&mut stream, "400 Bad Request", "unknown target\n");
+                      return;
+                  };
 
-                let mut running = RUNNING.lock().unwrap_or_else(|e| e.into_inner());
-                if let Some(mut child) = running.take() {
-                    let _ = child.kill();
-                    let _ = child.wait();
-                }
+                  let mut running = RUNNING.lock().unwrap_or_else(|e| e.into_inner());
+                  if let Some(mut child) = running.take() {
+                      let _ = child.kill();
+                      let _ = child.wait();
+                  }
 
-                match Command::new(args[0]).args(&args[1..]).spawn() {
-                    Ok(child) => {
-                        *running = Some(child);
-                        respond(&mut stream, "200 OK", "ok\n");
-                    }
-                    Err(e) => {
-                        eprintln!("moonpost: spawn {}: {e}", args.join(" "));
-                        respond(&mut stream, "500 Internal Server Error", "launch failed\n");
-                    }
-                }
-            }
+                  match Command::new(args[0]).args(&args[1..]).spawn() {
+                      Ok(child) => {
+                          *running = Some(child);
+                          respond(&mut stream, "200 OK", "ok\n");
+                      }
+                      Err(e) => {
+                          eprintln!("moonpost: spawn {}: {e}", args.join(" "));
+                          respond(&mut stream, "500 Internal Server Error", "launch failed\n");
+                      }
+                  }
+              }
 
-            fn main() {
-                let listener = match TcpListener::bind(ADDR) {
-                    Ok(listener) => listener,
-                    Err(e) => {
-                        eprintln!("moonpost: bind {ADDR}: {e}");
-                        std::process::exit(1);
-                    }
-                };
-                eprintln!("moonpost: listening on http://{ADDR}");
+              fn main() {
+                  let listener = match TcpListener::bind(ADDR) {
+                      Ok(listener) => listener,
+                      Err(e) => {
+                          eprintln!("moonpost: bind {ADDR}: {e}");
+                          std::process::exit(1);
+                      }
+                  };
+                  eprintln!("moonpost: listening on http://{ADDR}");
 
-                for stream in listener.incoming().flatten() {
-                    thread::spawn(move || handle(stream));
-                }
-            }
-          '';
+                  for stream in listener.incoming().flatten() {
+                      thread::spawn(move || handle(stream));
+                  }
+              }
+            '';
+      };
     };
-  };
 }

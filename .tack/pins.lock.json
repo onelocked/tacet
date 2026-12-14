@@ -15,6 +15,7 @@
     "jellium-desktop": "github:andrewrabert/jellium-desktop",
     "lan-mouse": "github:feschber/lan-mouse",
     "mddog": "github:qu8n/mddog",
+    "moonlight-qt": "github:moonlight-stream/moonlight-qt",
     "nitovim": "github:onelocked/nitovim",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixos-hardware": "github:NixOS/nixos-hardware",
@@ -202,6 +203,15 @@
       "outHash": "sha256-qqfawyGOjFTEYVRuranBTedeSxpCRQ+0FSNNL3O7jYg="
     },
     "public": true
+  },
+  "moonlight-qt": {
+    "type": "git",
+    "url": "https://github.com/moonlight-stream/moonlight-qt.git",
+    "ref": "HEAD",
+    "rev": "c8b3e89113a08457ca3ec0d17a8dbc822f3d581e",
+    "narHash": "sha256-YvBwIuZ10aS/glqHePpOBt50/op5k+OgXtHqjxD9P6o=",
+    "lastModified": 1796960210,
+    "submodules": true
   },
   "nitovim": {
     "type": "github",

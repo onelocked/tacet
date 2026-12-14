@@ -90,6 +90,12 @@ group = "cli"
 type = "fetch"
 url = "gh:qu8n/mddog"
 
+[inputs.moonlight-qt]
+group = "desktop"
+submodules = true
+type = "fetch"
+url = "gh:moonlight-stream/moonlight-qt"
+
 [inputs.nitovim]
 group = "general"
 url = "gh:onelocked/nitovim"
