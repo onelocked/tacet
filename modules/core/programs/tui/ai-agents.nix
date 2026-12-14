@@ -10,7 +10,7 @@
       cfg = config.forte.ai-agents;
 
       mkSandbox =
-        name: pkg: stateDirs:
+        name: pkg: stateDirs: extraPkgs:
         pkgs.writeShellScriptBin name ''
           set -eu
           workdir="$HOME/Development/agentic-coding"
@@ -19,6 +19,7 @@
 
           case "$PWD/" in
             "$workdir"/*) cwd="$PWD" ;;
+            "$HOME/NixOS"/*) cwd="$PWD" ;;
             *) cwd="$workdir" ;;
           esac
 
@@ -50,6 +51,10 @@
               --setenv NIX_REMOTE "unix:///nix/var/nix/daemon-socket/socket"
             )
           fi
+          # Main checkout only: worktree gitdirs live in ~/NixOS/.git; never bind $HOME.
+          if [ -d "$HOME/NixOS" ]; then
+            runtime_args+=(--bind "$HOME/NixOS" "$HOME/NixOS")
+          fi
 
           exec ${pkgs.bubblewrap}/bin/bwrap \
             --die-with-parent \
@@ -64,7 +69,9 @@
             ${lib.concatMapStringsSep "\n    " (d: ''--bind "$HOME/${d}" "$HOME/${d}" \'') stateDirs}
             --bind "$workdir" "$workdir" \
             --setenv HOME "$HOME" \
-            --setenv PATH "/etc/profiles/per-user/$(id -un)/bin:/run/current-system/sw/bin" \
+            --setenv PATH "/etc/profiles/per-user/$(id -un)/bin:/run/current-system/sw/bin${
+              lib.optionalString (extraPkgs != [ ]) ":${lib.makeBinPath extraPkgs}"
+            }" \
             --setenv TERM "$TERM" \
             --setenv TMPDIR /tmp \
             "''${runtime_args[@]}" \
@@ -78,26 +85,29 @@
           enable = lib.mkEnableOption "oh-my-pi";
           package = lib.mkOption {
             type = lib.types.package;
-            default = mkSandbox "omp" pkgs.omp [ ".omp" ];
+            default = mkSandbox "omp" pkgs.omp [ ".omp" ] [ pkgs.python3 ];
           };
         };
         opencode = {
           enable = lib.mkEnableOption "opencode";
           package = lib.mkOption {
             type = lib.types.package;
-            default = mkSandbox "opencode" pkgs.opencode [
-              ".config/opencode"
-              ".local/share/opencode"
-              ".local/state/opencode"
-              ".cache/opencode"
-            ];
+            default =
+              mkSandbox "opencode" pkgs.opencode
+                [
+                  ".config/opencode"
+                  ".local/share/opencode"
+                  ".local/state/opencode"
+                  ".cache/opencode"
+                ]
+                [ pkgs.python3 ];
           };
         };
         pi = {
           enable = lib.mkEnableOption "pi coding agent";
           package = lib.mkOption {
             type = lib.types.package;
-            default = mkSandbox "pi" pkgs.pi-coding-agent [ ".pi" ];
+            default = mkSandbox "pi" pkgs.pi-coding-agent [ ".pi" ] [ pkgs.python3 ];
           };
         };
       };
