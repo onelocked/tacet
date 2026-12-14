@@ -93,6 +93,37 @@
             ];
           };
       };
+
+      forte.hyprland.lua.window-rules = # lua
+        ''
+          hl.window_rule({
+              name  = "tag-proton-games",
+              match = { xdg_tag = "proton-game" },
+              content        = "game",
+              idle_inhibit   = "focus",
+              suppress_event = "maximize",
+              tag = "proton-game",
+          })
+
+          -- Non-Wayland Proton (WineX11) games get no xdg_tag; Steam sets their XWayland class to steam_app_<appid>.
+          hl.window_rule({
+              name  = "tag-proton-games-xwayland",
+              match = { class = "^steam_app_[0-9]+$" },
+              content        = "game",
+              idle_inhibit   = "focus",
+              suppress_event = "maximize",
+              tag = "proton-game",
+          })
+
+          hl.window_rule({
+            name = "float-steam-sub-windows",
+            match = {
+              title = "negative:Steam",
+              class = "^steam$",
+            },
+            float = true,
+          })
+        '';
       perUser.onelock = {
         hj.systemd.services = {
           steam-autostart = {
@@ -140,14 +171,6 @@
               scrolling_width = 0.505,
             })
 
-            hl.window_rule({
-              name = "float-steam-sub-windows",
-              match = {
-                title = "negative:Steam",
-                class = "^steam$",
-              },
-              float = true,
-            })
 
             hl.window_rule({
               name = "hide-steam-windows",
@@ -182,13 +205,9 @@
             })
 
             hl.window_rule({
-                name  = "move-all-games",
-                match = { xdg_tag = "proton-game" },
-                content        = "game",
-                workspace      = "2",
-                idle_inhibit   = "focus",
-                suppress_event = "maximize",
-                tag = "proton-game",
+                name      = "move-tagged-games",
+                match     = { tag = "proton-game" },
+                workspace = "2",
             })
             -- focus steam when the game window is closed
             local GAME_TAG    = "proton-game"
@@ -265,13 +284,9 @@
         forte.hyprland.lua.window-rules = # lua
           ''
             hl.window_rule({
-                name  = "move-all-games",
-                match = { xdg_tag = "proton-game" },
-                content        = "game",
-                workspace      = "3",
-                idle_inhibit   = "focus",
-                suppress_event = "maximize",
-                tag = "proton-game",
+                name      = "move-tagged-games",
+                match     = { tag = "proton-game" },
+                workspace = "3",
             })
 
             hl.window_rule({
@@ -282,14 +297,6 @@
               opacity = "0.9 override",
             })
 
-            hl.window_rule({
-              name = "float-steam-sub-windows",
-              match = {
-                title = "negative:Steam",
-                class = "^steam$",
-              },
-              float = true,
-            })
           '';
       };
     };
