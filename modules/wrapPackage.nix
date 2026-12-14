@@ -88,7 +88,7 @@ let
             textFiles = right |> lib.imap0 (index: file: file // { key = "f${toString index}"; });
             linkFiles = wrong;
           in
-          pkgs.runCommandLocal "${lib.getName package}-wrapped"
+          pkgs.runCommandLocal "${if binName == sourceBin then lib.getName package else binName}-wrapped"
             (
               {
                 nativeBuildInputs = with pkgs; [
@@ -159,6 +159,16 @@ let
                 else
                   wrapProgram "$out/bin/${binName}" ${wrapperArgs}
                 fi
+                ${lib.optionalString (binName != sourceBin) ''
+                  # Renamed wrapper: drop the original binary and its man page,
+                  # otherwise the output still provides (unwrapped) $out/bin/${sourceBin}
+                  # and collides with any other wrapper of the same package in a profile.
+                  # List the old name in `aliases` to keep it as a wrapped alias.
+                  rm -f "$out/bin/${sourceBin}"
+                  if [ -d "$out/share/man" ]; then
+                    find "$out/share/man" -name '${sourceBin}.*' -delete
+                  fi
+                ''}
                 ${
                   aliases
                   |> lib.concatMapStringsSep "\n" (
@@ -188,7 +198,12 @@ let
           type = lib.types.str;
           default = config.package.meta.mainProgram or (lib.getName config.package);
           defaultText = lib.literalExpression "config.package.meta.mainProgram or (lib.getName config.package)";
-          description = "Name of the wrapped binary at $out/bin/<binName>.";
+          description = ''
+            Name of the wrapped binary at $out/bin/<binName>. When it differs
+            from the package's main program, the original binary (and its man
+            page) are removed from the output; list the old name in `aliases`
+            to keep it as an alias for the wrapped binary.
+          '';
         };
 
         args = lib.mkOption {

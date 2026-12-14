@@ -50,7 +50,7 @@
         hj.packages = [ cfg.package ];
         forte.xdg.desktopEntries."mpvi" = {
           name = "MPV Image Viewer";
-          exec = "${cfg.package}/bin/mpv %U";
+          exec = "${cfg.package}/bin/mpvi %U";
           noDisplay = true;
           icon = "mpv";
           mimeType = [
@@ -99,6 +99,7 @@
             in
             wrapPackage {
               package = pkgs.mpv;
+              binName = "mpvi";
               files.configuration = {
                 "mpv.conf" = cfg.conf;
                 "input.conf" = cfg.input;
