@@ -261,6 +261,7 @@
                         name = "super-q";
                         runtimeInputs = [
                           pkgs.jq
+                          pkgs.libnotify
                           config.forte.herdr.package
                           cfg.package
                         ];
@@ -279,9 +280,16 @@
                           }
 
                           close_herdr_pane() {
-                            local pane
-                            pane=$(herdr pane current | jq -r '.result.pane.pane_id // empty') || return 1
-                            [ -n "$pane" ] || return 1
+                            local info pane ws count
+                            info=$(herdr pane current) || return 1
+                            pane=$(jq -r '.result.pane.pane_id // empty' <<<"$info")
+                            ws=$(jq -r '.result.pane.workspace_id // empty' <<<"$info")
+                            [ -n "$pane" ] && [ -n "$ws" ] || return 1
+                            count=$(herdr pane list | jq --arg ws "$ws" '[.result.panes[] | select(.workspace_id == $ws)] | length') || return 1
+                            if [ "$count" -le 1 ]; then
+                              notify-send -u normal "herdr" "Last pane in workspace — not closing (prefix+x closes with confirmation)"
+                              return 1
+                            fi
                             herdr pane close "$pane"
                           }
 

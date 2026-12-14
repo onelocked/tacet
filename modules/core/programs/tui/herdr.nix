@@ -16,6 +16,7 @@
           worktrees.directory = "${constants.homedir}/Development/agentic-coding/worktrees";
           theme.name = "terminal";
           ui.pane_equalize_on_split = true;
+          ui.confirm_close = true;
           ui.status_indicators = "symbols";
           ui.inactive_pane_border_color = "#362D40";
           ui.toast.delivery = "system";
