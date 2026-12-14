@@ -10,23 +10,13 @@ let
     {
       config = {
         makeWrapperArgs =
-          let
-            renderEnv =
-              value:
-              if lib.isPath value then
-                "${value}"
-              else if lib.isString value then
-                value
-              else
-                toString value;
-          in
-          lib.optionals (config.env != { }) (
+          (
             config.env
             |> lib.mapAttrsToList (
               name: value: [
                 "--set"
                 name
-                (renderEnv value)
+                (if lib.isPath value then "${value}" else toString value)
               ]
             )
             |> lib.concatLists
@@ -37,14 +27,14 @@ let
             ":"
             (config.extraPkgs |> lib.makeBinPath)
           ]
-          ++ lib.optionals (config.args != [ ]) (
+          ++ (
             config.args
             |> lib.concatMap (value: [
               "--add-flag"
               value
             ])
           )
-          ++ lib.optionals (config.runShell != [ ]) (
+          ++ (
             config.runShell
             |> lib.concatMap (value: [
               "--run"
@@ -60,7 +50,7 @@ let
               makeWrapperArgs
               ;
             paths = lib.unique config.paths;
-            aliases = lib.unique config.aliases;
+            aliases = lib.unique (lib.remove binName config.aliases);
             sourceBin = package.meta.mainProgram or (lib.getName package);
             flattenFiles =
               prefix: attrs:
@@ -81,12 +71,9 @@ let
                     ]
                 ) attrs
               );
-            inherit (flattenFiles "" files |> builtins.partition (file: lib.isString file.value))
-              right
-              wrong
-              ;
-            textFiles = right |> lib.imap0 (index: file: file // { key = "f${toString index}"; });
-            linkFiles = wrong;
+            partitioned = flattenFiles "" files |> builtins.partition (file: lib.isString file.value);
+            textFiles = partitioned.right |> lib.imap0 (index: file: file // { key = "f${toString index}"; });
+            linkFiles = partitioned.wrong;
           in
           pkgs.runCommandLocal "${if binName == sourceBin then lib.getName package else binName}-wrapped"
             (
@@ -126,20 +113,21 @@ let
                     if lib.isList file.value then
                       #bash
                       ''
-                        mkdir -p "$out/${file.name}"
+                        mkdir -p "$out/"${lib.escapeShellArg file.name}
                         ${lib.concatMapStringsSep "\n" (v: ''
                           if [ -d ${lib.escapeShellArg v} ]; then
-                            lndir -silent ${lib.escapeShellArg v} "$out/${file.name}"
+                            lndir -silent ${lib.escapeShellArg v} "$out/"${lib.escapeShellArg file.name}
                           else
-                            ln -sf ${lib.escapeShellArg v} "$out/${file.name}/"
+                            ln -sf ${lib.escapeShellArg v} "$out/"${lib.escapeShellArg file.name}/
                           fi
                         '') file.value}
                       ''
                     else
                       #bash
                       ''
-                        mkdir -p "$(dirname "$out/${file.name}")"
-                        ln -sf ${lib.escapeShellArg file.value} "$out/${file.name}"
+                        mkdir -p "$out/"${lib.escapeShellArg (dirOf file.name)}
+                        rm -rf -- "$out/"${lib.escapeShellArg file.name}
+                        ln -s ${lib.escapeShellArg file.value} "$out/"${lib.escapeShellArg file.name}
                       ''
                   )
                 }
@@ -149,30 +137,50 @@ let
                   |> lib.concatMapStringsSep "\n" (
                     file: # bash
                     ''
-                      install -Dm644 "''$${file.key}Path" "$out/${file.name}"
+                      rm -rf -- "$out/"${lib.escapeShellArg file.name}
+                      install -Dm644 "''$${file.key}Path" "$out/"${lib.escapeShellArg file.name}
                     ''
                   )
                 }
 
-                if [ ! -e "$out/bin/${binName}" ]; then
-                  makeWrapper ${lib.getExe' package sourceBin} "$out/bin/${binName}" ${wrapperArgs}
+                if [ ! -e "$out/bin/"${lib.escapeShellArg binName} ]; then
+                  makeWrapper ${lib.getExe' package sourceBin} "$out/bin/"${lib.escapeShellArg binName} ${wrapperArgs}
                 else
-                  wrapProgram "$out/bin/${binName}" ${wrapperArgs}
+                  wrapProgram "$out/bin/"${lib.escapeShellArg binName} ${wrapperArgs}
                 fi
                 ${lib.optionalString (binName != sourceBin) ''
-                  # Renamed wrapper: drop the original binary and its man page,
-                  # otherwise the output still provides (unwrapped) $out/bin/${sourceBin}
-                  # and collides with any other wrapper of the same package in a profile.
-                  # List the old name in `aliases` to keep it as a wrapped alias.
-                  rm -f "$out/bin/${sourceBin}"
+                  # Renamed wrapper: drop the original binary, otherwise the
+                  # output still provides (unwrapped) $out/bin/${sourceBin}
+                  # and collides with any other wrapper of the same package
+                  # in a profile. List the old name in `aliases` to keep it
+                  # as a wrapped alias.
+                  rm -f "$out/bin/"${lib.escapeShellArg sourceBin}
+                ''}
+                ${lib.optionalString (binName != sourceBin && !(lib.elem sourceBin aliases)) ''
+                  # Unless the old name is kept as an alias below, its man
+                  # page, desktop entry and shell completions would point
+                  # at the removed binary, so drop those too.
                   if [ -d "$out/share/man" ]; then
-                    find "$out/share/man" -name '${sourceBin}.*' -delete
+                    find "$out/share/man" -name ${lib.escapeShellArg "${sourceBin}.*"} -delete
+                  fi
+                  if [ -d "$out/share/applications" ]; then
+                    find "$out/share/applications" -maxdepth 1 -name ${lib.escapeShellArg "${sourceBin}.desktop"} -delete
+                  fi
+                  if [ -d "$out/share/fish/vendor_completions.d" ]; then
+                    find "$out/share/fish/vendor_completions.d" -maxdepth 1 -name ${lib.escapeShellArg "${sourceBin}.fish"} -delete
+                  fi
+                  if [ -d "$out/share/zsh/site-functions" ]; then
+                    find "$out/share/zsh/site-functions" -maxdepth 1 -name ${lib.escapeShellArg "_${sourceBin}"} -delete
+                  fi
+                  if [ -d "$out/share/bash-completion/completions" ]; then
+                    find "$out/share/bash-completion/completions" -maxdepth 1 -name ${lib.escapeShellArg sourceBin} -delete
                   fi
                 ''}
                 ${
                   aliases
                   |> lib.concatMapStringsSep "\n" (
-                    alias: "ln -sf \"$out/bin/${binName}\" \"$out/bin/\"${lib.escapeShellArg alias}"
+                    alias:
+                    "rm -rf -- \"$out/bin/\"${lib.escapeShellArg alias}\nln -sf \"$out/bin/\"${lib.escapeShellArg binName} \"$out/bin/\"${lib.escapeShellArg alias}"
                   )
                 }
               ''
@@ -198,11 +206,18 @@ let
           type = lib.types.str;
           default = config.package.meta.mainProgram or (lib.getName config.package);
           defaultText = lib.literalExpression "config.package.meta.mainProgram or (lib.getName config.package)";
+          apply =
+            name:
+            assert lib.assertMsg (
+              name != "" && name != "." && name != ".." && !lib.hasInfix "/" name
+            ) "wrapPackage: binName must be a plain file name, got '${name}'";
+            name;
           description = ''
             Name of the wrapped binary at $out/bin/<binName>. When it differs
-            from the package's main program, the original binary (and its man
-            page) are removed from the output; list the old name in `aliases`
-            to keep it as an alias for the wrapped binary.
+            from the package's main program, the original binary, its man
+            page, desktop entry and shell completions are removed from the
+            output; list the old name in `aliases` to keep it as an alias
+            for the wrapped binary.
           '';
         };
 
@@ -225,6 +240,12 @@ let
               int
             ]);
           default = { };
+          apply =
+            env:
+            assert lib.assertMsg
+              (builtins.all (name: builtins.match "[A-Za-z_][A-Za-z0-9_]*" name != null) (builtins.attrNames env))
+              "wrapPackage: env names must be valid shell identifiers, got ${builtins.toJSON (builtins.attrNames env)}";
+            env;
           description = ''
             Environment variables set by the wrapper (via `--set`).
             Path values are copied into the store.
@@ -261,6 +282,29 @@ let
             in
             lib.types.attrsOf tree;
           default = { };
+          apply =
+            files:
+            let
+              leafPaths =
+                prefix: attrs:
+                lib.concatMap (
+                  name:
+                  let
+                    target = if prefix == "" then name else "${prefix}/${name}";
+                    value = attrs.${name};
+                  in
+                  if lib.isAttrs value && !lib.isDerivation value then leafPaths target value else [ target ]
+                ) (builtins.attrNames attrs);
+              validPath =
+                path:
+                path != ""
+                && builtins.all (segment: segment != "" && segment != "." && segment != "..") (
+                  lib.splitString "/" path
+                );
+            in
+            assert lib.assertMsg (builtins.all validPath (leafPaths "" files))
+              "wrapPackage: files paths must be relative with no empty, '.' or '..' segments, got ${builtins.toJSON (leafPaths "" files)}";
+            files;
           description = ''
             Files to add to the wrapper output. String values are written
             verbatim; use a path, a package, or a single-element list to
@@ -279,6 +323,12 @@ let
         aliases = lib.mkOption {
           type = lib.types.listOf lib.types.str;
           default = [ ];
+          apply =
+            aliases:
+            assert lib.assertMsg (builtins.all (
+              alias: alias != "" && alias != "." && alias != ".." && !lib.hasInfix "/" alias
+            ) aliases) "wrapPackage: aliases must be plain file names, got ${builtins.toJSON aliases}";
+            aliases;
           description = "Additional names for the wrapped binary in $out/bin.";
         };
 
@@ -306,24 +356,52 @@ let
     pkgs: spec:
     let
       evaluated = lib.evalModules {
-        modules = [
-          wrapperModule
-          spec
-        ];
+        modules = [ wrapperModule ] ++ lib.toList spec;
         specialArgs = { inherit pkgs; };
       };
     in
     evaluated.config.wrapper.overrideAttrs (old: {
       passthru = (old.passthru or { }) // {
         inherit (evaluated.config) package;
-        unwrapped = evaluated.config.package;
-        override = newSpec: wrap pkgs (spec // newSpec);
+        override =
+          newSpec:
+          let
+            # Deep-merge specs, but treat derivations as leaves: they are
+            # attrsets, and recursing would leak the old package's
+            # passthru/meta into its replacement.
+            mergeSpecs =
+              a: b:
+              if lib.isAttrs a && lib.isAttrs b && !lib.isDerivation a && !lib.isDerivation b then
+                lib.mapAttrs (
+                  name: _value:
+                  if builtins.hasAttr name a && builtins.hasAttr name b then
+                    mergeSpecs a.${name} b.${name}
+                  else if builtins.hasAttr name b then
+                    b.${name}
+                  else
+                    a.${name}
+                ) (a // b)
+              else
+                b;
+          in
+          wrap pkgs (
+            if lib.isAttrs spec && lib.isAttrs newSpec then
+              mergeSpecs spec newSpec
+            # Module specs append instead: list options concatenate and
+            # scalar conflicts need mkForce, unlike the attrset path above
+            # where lists are replaced.
+            else
+              lib.toList spec ++ lib.toList newSpec
+          );
       };
     });
 
   wrapFunctor = pkgs: {
     inherit pkgs;
     __functor = self: spec: wrap pkgs spec;
+    # Self-reference placeholder: Nix substitutes this with the out path of
+    # whichever derivation embeds it, so it is only valid inside a wrapPackage
+    # spec (env, args, files) -- not in plain strings elsewhere.
     out = placeholder "out";
     toml = (pkgs.formats.toml { }).generate "config.toml";
     json = (pkgs.formats.json { }).generate "config.json";
@@ -339,7 +417,100 @@ in
     };
   perSystem =
     { pkgs, ... }:
+    let
+      dummy = pkgs.runCommandLocal "dummy" { passthru.onlyDummy = "old"; } ''
+        mkdir -p $out/bin/d $out/share/things $out/share/textdir $out/share/applications $out/share/man/man1 $out/share/fish/vendor_completions.d $out/share/zsh/site-functions $out/share/bash-completion/completions
+        printf '#!${pkgs.bash}/bin/bash\necho "args=$* var=$TEST_VAR conf=$(cat "$CONF_FILE")"\n' > $out/bin/dummy
+        chmod +x $out/bin/dummy
+        touch $out/bin/d/placeholder
+        printf 'inner\n' > $out/share/things/inner
+        printf 'textinner\n' > $out/share/textdir/inner
+        printf '[Desktop Entry]\nExec=dummy\n' > $out/share/applications/dummy.desktop
+        printf 'man\n' > $out/share/man/man1/dummy.1
+        printf 'fish\n' > $out/share/fish/vendor_completions.d/dummy.fish
+        printf 'zsh\n' > $out/share/zsh/site-functions/_dummy
+        printf 'bash\n' > $out/share/bash-completion/completions/dummy
+      '';
+      dummy2 = pkgs.runCommandLocal "dummy2" { passthru.onlyDummy2 = "new"; } ''
+        mkdir -p $out/bin
+        printf '#!${pkgs.bash}/bin/bash\necho dummy2-ran\n' > $out/bin/dummy2
+        chmod +x $out/bin/dummy2
+      '';
+      other = pkgs.runCommandLocal "other" { } ''
+        mkdir -p $out
+        printf 'linked\n' > $out/marker
+      '';
+      wrapped = wrapFunctor pkgs {
+        package = dummy;
+        env = {
+          TEST_VAR = "ok";
+          CONF_FILE = "${pkgs.lib.placeholder "out"}/conf.txt";
+          SELF_PATH = ./wrapPackage.nix;
+        };
+        args = [ "hello" ];
+        aliases = [ "d" ];
+        files = {
+          "conf.txt" = "filecontent";
+          "share/things" = other;
+          "share/textdir" = "textcontent";
+          "with space.txt" = "spacecontent";
+        };
+      };
+      overridden = wrapped.passthru.override {
+        env.TEST_VAR = "changed";
+      };
+      overriddenPackage = wrapped.passthru.override {
+        package = dummy2;
+      };
+      packageLeak =
+        if builtins.hasAttr "onlyDummy" overriddenPackage.passthru.package.passthru then
+          "leaked"
+        else
+          "clean";
+      renamed = wrapFunctor pkgs {
+        package = dummy;
+        binName = "renamed";
+        env = {
+          TEST_VAR = "renamed-var";
+          CONF_FILE = "${pkgs.lib.placeholder "out"}/share/things/inner";
+        };
+      };
+      renamedAlias = wrapFunctor pkgs {
+        package = dummy;
+        binName = "renamed";
+        aliases = [ "dummy" ];
+        env = {
+          TEST_VAR = "alias-var";
+          CONF_FILE = "${pkgs.lib.placeholder "out"}/share/things/inner";
+        };
+      };
+    in
     {
       _module.args.wrapPackage = wrapFunctor pkgs;
+      checks.wrapPackage = pkgs.runCommandLocal "wrapPackage-check" { } ''
+        set -e
+        test "$(${wrapped}/bin/dummy world)" = "args=hello world var=ok conf=filecontent"
+        test "$(${wrapped}/bin/d)" = "args=hello var=ok conf=filecontent"
+        test -L ${wrapped}/share/things
+        test "$(cat ${wrapped}/conf.txt)" = filecontent
+        test "$(cat ${wrapped}/share/textdir)" = textcontent
+        test "$(cat "${wrapped}/with space.txt")" = spacecontent
+        test -e ${wrapped}/share/man/man1/dummy.1
+        case "$(cat ${wrapped}/bin/dummy)" in *"SELF_PATH='/nix/store/"*) ;; *) echo path-env-not-store-copied; exit 1;; esac
+        test "$(${overridden}/bin/dummy)" = "args=hello var=changed conf=filecontent"
+        test "$(${overriddenPackage}/bin/dummy2)" = dummy2-ran
+        test "${packageLeak}" = clean
+        test "$(${renamed}/bin/renamed)" = "args= var=renamed-var conf=inner"
+        test ! -e ${renamed}/bin/dummy
+        test ! -e ${renamed}/share/man/man1/dummy.1
+        test ! -e ${renamed}/share/applications/dummy.desktop
+        test ! -e ${renamed}/share/fish/vendor_completions.d/dummy.fish
+        test ! -e ${renamed}/share/zsh/site-functions/_dummy
+        test ! -e ${renamed}/share/bash-completion/completions/dummy
+        test "$(${renamedAlias}/bin/dummy)" = "args= var=alias-var conf=inner"
+        test -e ${renamedAlias}/share/applications/dummy.desktop
+        test -e ${renamedAlias}/share/man/man1/dummy.1
+        mkdir -p $out
+      '';
     };
 }
