@@ -104,9 +104,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "6a4d8dfe4ae5803b9a16c7312cd37376afe2cdcb",
-    "narHash": "sha256-JmALrym7jFLg1smW4prFfy1QQRjbe61HKHvqlVOuNlk=",
-    "lastModified": 1797255597,
+    "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
+    "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
+    "lastModified": 1797487853,
     "public": true
   },
   "flake-parts": {
@@ -137,9 +137,9 @@
     "type": "github",
     "owner": "amaanq",
     "repo": "helium-flake",
-    "rev": "cee2106c0e9cc57598fe6b44243a5b0e47ddef78",
-    "narHash": "sha256-PTK92FjJyj13yQ3mvGHYCA3oA99UpJMEIaadqD2A6Ew=",
-    "lastModified": 1797461261,
+    "rev": "d4fa12119bb2473d9a8ac10cfe7405b603316d89",
+    "narHash": "sha256-0evX35a1oyV+LmQz/E3mBy57OjRlwudIDvrCgFIfuNw=",
+    "lastModified": 1797591955,
     "public": true
   },
   "herdr": {
@@ -164,9 +164,9 @@
     "type": "github",
     "owner": "hyprwm",
     "repo": "Hyprland",
-    "rev": "67d56b3587535fb5b83f1c72a9c5652b314954bf",
-    "narHash": "sha256-RrRrzTmJosrZvZkTzmwww+YCD/XIBwDBli2ZIInxVVM=",
-    "lastModified": 1797439612,
+    "rev": "d709fb08229598b992fdaf579a249ea408ea47df",
+    "narHash": "sha256-CBQRoMe/Ib3OLNocX3iablK7OusMPs7fISvEu/Dy6zM=",
+    "lastModified": 1797616390,
     "public": true
   },
   "jellium-desktop": {
@@ -195,12 +195,12 @@
     "type": "github",
     "owner": "qu8n",
     "repo": "mddog",
-    "rev": "04415f60703e66b800ecac8a53aaf566a703fc6b",
-    "narHash": "sha256-b6IGO7D5sIrBJkEOK5aey/lwZz/b41MFveU+3rVtovk=",
-    "lastModified": 1797386346,
+    "rev": "8378f212b4955538e72fd3dfa67d935bb9e531c0",
+    "narHash": "sha256-gx1OyRzdvNbM0qjE1bboTUwOZtlK0bafVwdfhH/bGUQ=",
+    "lastModified": 1797608374,
     "archive": {
-      "hash": "sha256-cAwKX9CAK+R3OlgHrvPj3BFZt/R6SD9Ph0QpWNABhVQ=",
-      "outHash": "sha256-hr2kpiVDtPwmjxeAlCb0RA+pSfoGUP96CPwPmLC2nvg="
+      "hash": "sha256-4svwJ0Z23iNp/9W7hBQi+RHeJngbpQGKgBYpSJhE9AM=",
+      "outHash": "sha256-nA7P4TFr70K6eCdeSF72z9buqw7hF6AChLswo8Mlnxw="
     },
     "public": true
   },
@@ -244,9 +244,9 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
-    "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
-    "lastModified": 1797333387,
+    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+    "lastModified": 1797460341,
     "public": true
   },
   "no-header-prompt": {
@@ -311,9 +311,9 @@
     "type": "github",
     "owner": "oxalica",
     "repo": "rust-overlay",
-    "rev": "5c68049ceaec8a437a9b51c325e2f6fd40dedd94",
-    "narHash": "sha256-aJDw22pKz/G37ccUC6a38gSKImWBa9qIQmrRWjXcmmI=",
-    "lastModified": 1797427257,
+    "rev": "7fa794cf6ea35b7d64455be9972fdd967d5748d5",
+    "narHash": "sha256-yTvztENzFoHl44aZNdsOdNxVQ5RQfOhcO7C7+hGAviA=",
+    "lastModified": 1797580610,
     "public": true
   },
   "scroll-overview": {
@@ -380,11 +380,11 @@
   },
   "sunbird": {
     "type": "fixed",
-    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.4/libphoenix-linux-x86_64.so",
-    "sha256": "sha256-bAcPPH0hHtsfo73ingSnN9QiH1eviJtCaqpDWYm1OU8=",
+    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.5/libphoenix-linux-x86_64.so",
+    "sha256": "sha256-+522ZpQjygPczH8j9DfSxpjMy0Q9ZmVwrRpW7wSUhlg=",
     "unpack": "file",
-    "tag": "v0.8.4",
-    "version": "0.8.4"
+    "tag": "v0.8.5",
+    "version": "0.8.5"
   },
   "systemctl-tui": {
     "type": "github",
@@ -430,13 +430,13 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "9402a3b42d9638ab71c08a074e4755730ecb7a61",
-    "narHash": "sha256-dxoyn56hF0karF5GHImcaacMRMTEgOBUMczB423ih1U=",
-    "lastModified": 1796864130,
+    "rev": "c1b75483b4dee11764b2e0afbd356c433926ce61",
+    "narHash": "sha256-0/hW7AIoKrs6n0FARvUkYEjOtp2aiK3hzg6ONbPn66k=",
+    "lastModified": 1797469642,
     "patched": {
-      "path": "/nix/store/ixz5f7m0gkrjjcz4ai56v6015331v5hk-source",
-      "narHash": "sha256-bFEl0aV0URFJtcmAh55yzudGqZEKLwJAdT2w5yIiQGU=",
-      "lastModified": 1796864130,
+      "path": "/nix/store/wx0f6fz7f57dihz51m9sdyga9sk1qpd6-source",
+      "narHash": "sha256-SxCGzjHVKvKRO6cnO5J9yBYRf0w9nU61M4awdRYzCAs=",
+      "lastModified": 1797469642,
       "patches": [
         {
           "source": "patches/tack/raise-tag-page-limit.patch",
@@ -497,9 +497,9 @@
     "type": "github",
     "owner": "0xc000022070",
     "repo": "zen-browser-flake",
-    "rev": "4e50f8583c504ec76f270d7ad481f6e63ada0b30",
-    "narHash": "sha256-MjWVhhPcmJ4XR01ZtWt2qhhk7b/wcNjwQWZZK71N4Xk=",
-    "lastModified": 1797404252,
+    "rev": "2e27449e3ca1550adde849956ac91284d6c13a1b",
+    "narHash": "sha256-N9EsT9fDfc4i9XtcPgtedXXsgvvCHXayUJEZDqlxlEQ=",
+    "lastModified": 1797605202,
     "public": true
   }
 }
