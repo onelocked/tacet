@@ -56,7 +56,6 @@
           perUser.onelock = {
             hj.systemd.services = {
               spotify = {
-                enableDefaultPath = false;
                 description = "spotify autostart";
                 after = [ "graphical-session.target" ];
                 wantedBy = [ "graphical-session.target" ];
@@ -64,13 +63,11 @@
                   Type = "simple";
                   ExecStart = "${lib.getExe cfg.spicedSpotify}";
 
-                  # sandbox: user units need PrivateUsers to get fs namespaces
                   NoNewPrivileges = true;
                   PrivateUsers = true;
                   PrivateTmp = true;
                   ProtectSystem = "strict";
                   ProtectHome = "tmpfs";
-                  # empty home; bind back only app data and the runtime dir
                   BindPaths = [
                     "-%h/.config/spotify"
                     "-%h/.cache/spotify"
@@ -79,7 +76,7 @@
                     "-%h/.cache/radv_builtin_shaders"
                     "-%t"
                   ];
-                  # home data is bind-mounted from here; hide the backing store
+
                   InaccessiblePaths = [ "-/persist" ];
                   ProtectKernelTunables = true;
                   ProtectKernelModules = true;

@@ -123,7 +123,6 @@
           in
           {
             discord-phoenix = {
-              enableDefaultPath = false;
               description = "discord autostart";
               after = [ "graphical-session.target" ];
               wantedBy = [ "graphical-session.target" ];
