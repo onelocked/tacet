@@ -3,6 +3,7 @@
     "amdgpu_top": "github:onelocked/amdgpu_top",
     "apple-font-emoji": "https://github.com/samuelngs/apple-emoji-ttf/releases/download/macos-26-20260613-f1fc560b/AppleColorEmoji-Linux.ttf",
     "cef-binary": "https://cef-builds.spotifycdn.com/cef_binary_{version}+g{commit}+chromium-{major}.{minor}.{build}.{patch}_linux64_minimal.tar.bz2",
+    "cinamoroll-shell": "git+https://gitea.onelock.org/onelock/cinamoroll-shell",
     "cliphist": "github:sentriz/cliphist",
     "confirm-dialog": "github:onelocked/confirm-dialog.yazi",
     "discord-phoenix": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro",
@@ -72,6 +73,14 @@
     "unpack": "tarball",
     "tag": "cef_binary_158.0.7+g8900448+chromium-158.0.8127.108_linux64_minimal.tar.bz2",
     "version": "158.0.7"
+  },
+  "cinamoroll-shell": {
+    "type": "git",
+    "url": "https://gitea.onelock.org/onelock/cinamoroll-shell",
+    "ref": "HEAD",
+    "rev": "a0b1464b11efee5c3d4f98444bafa39b7df155a4",
+    "narHash": "sha256-qxqzh/FPCoqLCUE43mueHUiyH3fNLjl93/AwOybR+48=",
+    "lastModified": 1797626580
   },
   "cliphist": {
     "type": "github",

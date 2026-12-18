@@ -1,8 +1,68 @@
 { inputs, ... }:
+let
+  mkQuickshell =
+    {
+      lib,
+      config,
+      pkgs,
+      wrapPackage,
+      self',
+    }:
+    {
+      binName,
+      project,
+      extraPkgs ? [ ],
+      env ? { },
+    }:
+    let
+      extraPkgs' =
+        with pkgs.kdePackages;
+        [ qtmultimedia ]
+        ++ (with pkgs; [
+          ddcutil
+          imagemagick
+          self'.packages.cliphist
+          cava
+          python3
+          app2unit
+          libnotify
+          hyprshutdown
+        ])
+        ++ extraPkgs;
+
+      qmlImportPath = lib.makeSearchPath pkgs.kdePackages.qtbase.qtQmlPrefix extraPkgs'; # lib/qt-6/qml
+      qtPluginPath = lib.makeSearchPath pkgs.kdePackages.qtbase.qtPluginPrefix extraPkgs'; # lib/qt-6/plugins
+    in
+    wrapPackage {
+      inherit binName;
+      args = [
+        "-p"
+        "${project}"
+      ];
+      package = self'.packages.quickshell;
+      aliases = [ "qs" ];
+      extraPkgs = extraPkgs';
+      env = {
+        QT_QPA_PLATFORMTHEME = "xdgdesktoopportal";
+        QS_ICON_THEME = config.forte.gtk.icons.name;
+        QS_DROP_EXPENSIVE_FONTS = "1";
+        QML_IMPORT_PATH = qmlImportPath;
+        QML2_IMPORT_PATH = qmlImportPath;
+        QT_PLUGIN_PATH = qtPluginPath;
+        FONTCONFIG_FILE = pkgs.makeFontsConf { fontDirectories = [ pkgs.lucide ]; };
+      }
+      // env;
+    };
+in
 {
   tack.inputs = {
     tuishell = {
       url = "git+https://gitea.onelock.org/onelock/tuishell";
+      type = "fetch";
+      group = "desktop";
+    };
+    cinamoroll-shell = {
+      url = "git+https://gitea.onelock.org/onelock/cinamoroll-shell";
       type = "fetch";
       group = "desktop";
     };
@@ -14,34 +74,15 @@
   exo.mods.desktop =
     {
       lib,
+      config,
       pkgs,
       wrapPackage,
       self',
-      config,
-      theme,
       ...
     }:
-    let
-      cfg = config.forte.quickshell;
-    in
     {
-      config = lib.mkIf (cfg.enable) {
-        hj = {
-          packages = [ cfg.package ];
-          systemd.services.tuishell = {
-            enableDefaultPath = false;
-            description = "tuishell";
-            after = [ "graphical-session.target" ];
-            wantedBy = [ "graphical-session.target" ];
-            serviceConfig = {
-              Type = "simple";
-              ExecStart = "${cfg.package}/bin/tuishell";
-              Restart = "on-failure";
-              MemoryHigh = "1024M";
-              MemoryMax = "2048M";
-            };
-          };
-        };
+      forte.quickshell.enable = true;
+      perUser.onelock = {
         forte.hyprland.lua.settings = # lua
           ''
             hl.permission({ binary = "/nix/store/.*/bin/[.]quickshell-wrapped", type = "screencopy", mode = "allow" })
@@ -77,7 +118,60 @@
           files = [ ".netrc" ];
           directories = [ ".cache/tuishell" ];
         };
-
+      };
+      perUser.pipi = {
+        forte.hyprland.lua.keybinds = # lua
+          ''
+            hl.bind("Print", hl.dsp.exec_raw("cinamoroll ipc call screenshot toggle"))
+          '';
+        forte.quickshell.package =
+          mkQuickshell
+            {
+              inherit
+                lib
+                config
+                pkgs
+                wrapPackage
+                self'
+                ;
+            }
+            {
+              binName = "cinamoroll";
+              project = inputs.cinamoroll-shell;
+            };
+      };
+    };
+  exo.skeleton =
+    {
+      lib,
+      pkgs,
+      wrapPackage,
+      self',
+      config,
+      theme,
+      ...
+    }:
+    let
+      cfg = config.forte.quickshell;
+    in
+    {
+      config = lib.mkIf (cfg.enable) {
+        hj = {
+          packages = [ cfg.package ];
+          systemd.services.quickshell = {
+            enableDefaultPath = false;
+            description = "tuishell";
+            after = [ "graphical-session.target" ];
+            wantedBy = [ "graphical-session.target" ];
+            serviceConfig = {
+              Type = "simple";
+              ExecStart = "${lib.getExe cfg.package}";
+              Restart = "on-failure";
+              MemoryHigh = "1024M";
+              MemoryMax = "2048M";
+            };
+          };
+        };
       };
       options = {
         forte.quickshell = {
@@ -86,47 +180,23 @@
           };
           package = lib.mkOption {
             type = lib.types.package;
-            default = wrapPackage {
-              binName = "tuishell";
-              args = [
-                "-p"
-                "${inputs.tuishell}"
-              ];
-              package =
-                let
-                  extraPkgs =
-                    with pkgs.kdePackages;
-                    [ qtmultimedia ]
-                    ++ (with pkgs; [
-                      ddcutil
-                      imagemagick
-                      self'.packages.cliphist
-                      cava
-                      python3
-                      app2unit
-                      libnotify
-                      config.forte.mpv.mpv-wlpaste
-                    ]);
-
-                  qmlImportPath = lib.makeSearchPath pkgs.kdePackages.qtbase.qtQmlPrefix extraPkgs; # lib/qt-6/qml
-                  qtPluginPath = lib.makeSearchPath pkgs.kdePackages.qtbase.qtPluginPrefix extraPkgs; # lib/qt-6/plugins
-                in
-                wrapPackage {
-                  inherit extraPkgs;
-                  package = self'.packages.quickshell;
-                  aliases = [ "qs" ];
-                  env = {
-                    QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
-                    QS_ICON_THEME = config.forte.gtk.icons.name;
-                    QS_DROP_EXPENSIVE_FONTS = "1";
-                    QML_IMPORT_PATH = qmlImportPath;
-                    QML2_IMPORT_PATH = qmlImportPath;
-                    QT_PLUGIN_PATH = qtPluginPath;
-                    FONTCONFIG_FILE = pkgs.makeFontsConf { fontDirectories = [ pkgs.lucide ]; };
-                    TUISHELL_THEME = theme;
-                  };
+            default =
+              mkQuickshell
+                {
+                  inherit
+                    lib
+                    config
+                    pkgs
+                    wrapPackage
+                    self'
+                    ;
+                }
+                {
+                  binName = "tuishell";
+                  project = inputs.tuishell;
+                  extraPkgs = [ config.forte.mpv.mpv-wlpaste ];
+                  env.TUISHELL_THEME = theme;
                 };
-            };
           };
         };
       };

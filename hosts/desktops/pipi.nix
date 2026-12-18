@@ -23,7 +23,6 @@
         forte.xdg.termfilechooser.enable = false;
         forte.mpv.enable = lib.mkForce false;
         forte.mpv-image.enable = lib.mkForce false;
-        forte.quickshell.enable = lib.mkForce false;
         forte.kitty.server.enable = false;
         forte.nautilus.enable = true;
         forte.gpu-screen-recorder.enable = true;
