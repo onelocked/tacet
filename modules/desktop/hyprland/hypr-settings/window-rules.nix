@@ -22,7 +22,7 @@
           match = {
             class = "hyprland-share-picker",
           },
-          size  = { 700, 350 },
+          size  = { 750, 550 },
           float = true,
         })
 

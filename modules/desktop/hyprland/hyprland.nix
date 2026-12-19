@@ -21,10 +21,12 @@
       pkgs,
       self',
       constants,
+      scheme,
       ...
     }:
     let
       cfg = config.forte.hyprland;
+      argb = name: "0xFF${scheme.noHashtag.${name}}";
     in
     {
       config =
@@ -92,6 +94,22 @@
                         max_fps = 60
                         allow_token_by_default = true
                     }
+                  '';
+
+                "hypr/hyprtoolkit.conf".text = # hyprlang
+                  ''
+                    background       = ${argb "base00"}
+                    base             = ${argb "base01"}
+                    alternate_base   = ${argb "base02"}
+                    text             = ${argb "base05"}
+                    bright_text      = ${argb "base07"}
+                    link_text        = ${argb "base0C"}
+                    accent           = ${argb "base0D"}
+                    accent_secondary = ${argb "base0C"}
+                    rounding_large   = 0
+                    rounding_small   = 0
+                    font_family      = SF Pro
+                    font_size        = 13
                   '';
               }
             ];
