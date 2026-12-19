@@ -2,9 +2,6 @@
 let
   mkQuickshell =
     {
-      lib,
-      config,
-      pkgs,
       wrapPackage,
       self',
     }:
@@ -14,44 +11,13 @@ let
       extraPkgs ? [ ],
       env ? { },
     }:
-    let
-      extraPkgs' =
-        with pkgs.kdePackages;
-        [ qtmultimedia ]
-        ++ (with pkgs; [
-          ddcutil
-          imagemagick
-          self'.packages.cliphist
-          cava
-          python3
-          app2unit
-          libnotify
-          hyprshutdown
-        ])
-        ++ extraPkgs;
-
-      qmlImportPath = lib.makeSearchPath pkgs.kdePackages.qtbase.qtQmlPrefix extraPkgs'; # lib/qt-6/qml
-      qtPluginPath = lib.makeSearchPath pkgs.kdePackages.qtbase.qtPluginPrefix extraPkgs'; # lib/qt-6/plugins
-    in
     wrapPackage {
-      inherit binName;
+      inherit binName extraPkgs env;
       args = [
         "-p"
         "${project}"
       ];
       package = self'.packages.quickshell;
-      aliases = [ "qs" ];
-      extraPkgs = extraPkgs';
-      env = {
-        QT_QPA_PLATFORMTHEME = "xdgdesktoopportal";
-        QS_ICON_THEME = config.forte.gtk.icons.name;
-        QS_DROP_EXPENSIVE_FONTS = "1";
-        QML_IMPORT_PATH = qmlImportPath;
-        QML2_IMPORT_PATH = qmlImportPath;
-        QT_PLUGIN_PATH = qtPluginPath;
-        FONTCONFIG_FILE = pkgs.makeFontsConf { fontDirectories = [ pkgs.lucide ]; };
-      }
-      // env;
     };
 in
 {
@@ -74,8 +40,6 @@ in
   exo.mods.desktop =
     {
       lib,
-      config,
-      pkgs,
       wrapPackage,
       self',
       ...
@@ -128,9 +92,6 @@ in
           mkQuickshell
             {
               inherit
-                lib
-                config
-                pkgs
                 wrapPackage
                 self'
                 ;
@@ -144,7 +105,6 @@ in
   exo.skeleton =
     {
       lib,
-      pkgs,
       wrapPackage,
       self',
       config,
@@ -155,9 +115,12 @@ in
       cfg = config.forte.quickshell;
     in
     {
-      config = lib.mkIf (cfg.enable) {
+      config = lib.mkIf cfg.enable {
         hj = {
-          packages = [ cfg.package ];
+          packages = [
+            cfg.package
+            self'.packages.quickshell
+          ];
           systemd.services.quickshell = {
             enableDefaultPath = false;
             description = "tuishell";
@@ -184,9 +147,6 @@ in
               mkQuickshell
                 {
                   inherit
-                    lib
-                    config
-                    pkgs
                     wrapPackage
                     self'
                     ;
@@ -202,22 +162,59 @@ in
       };
     };
   perSystem =
-    { packages', ... }:
     {
-      remotePackages.quickshell =
-        (packages'.quickshell.override {
-          withWayland = true;
-          withPipewire = true;
-          withQtSvg = true;
-          withJemalloc = true;
-          withHyprland = true;
-          withNetworkManager = true;
-          withPolkit = true;
-          withPam = true;
+      config,
+      lib,
+      pkgs,
+      packages',
+      wrapPackage,
+      ...
+    }:
+    let
+      extraPkgs =
+        with pkgs.kdePackages;
+        [ qtmultimedia ]
+        ++ (with pkgs; [
+          ddcutil
+          imagemagick
+          config.remotePackages.cliphist
+          cava
+          python3
+          app2unit
+          libnotify
+          hyprshutdown
+        ]);
 
-          withX11 = false;
-          withI3 = false;
-        }).overrideAttrs
-          { doCheck = false; };
+      qmlImportPath = lib.makeSearchPath pkgs.kdePackages.qtbase.qtQmlPrefix extraPkgs; # lib/qt-6/qml
+      qtPluginPath = lib.makeSearchPath pkgs.kdePackages.qtbase.qtPluginPrefix extraPkgs; # lib/qt-6/plugins
+    in
+    {
+      remotePackages.quickshell = wrapPackage {
+        package =
+          (packages'.quickshell.override {
+            withWayland = true;
+            withPipewire = true;
+            withQtSvg = true;
+            withJemalloc = true;
+            withHyprland = true;
+            withNetworkManager = true;
+            withPolkit = true;
+            withPam = true;
+
+            withX11 = false;
+            withI3 = false;
+          }).overrideAttrs
+            { doCheck = false; };
+        inherit extraPkgs;
+        aliases = [ "qs" ];
+        env = {
+          QT_QPA_PLATFORMTHEME = "xdgdesktoopportal";
+          QS_DROP_EXPENSIVE_FONTS = "1";
+          QML_IMPORT_PATH = qmlImportPath;
+          QML2_IMPORT_PATH = qmlImportPath;
+          QT_PLUGIN_PATH = qtPluginPath;
+          FONTCONFIG_FILE = pkgs.makeFontsConf { fontDirectories = [ pkgs.lucide ]; };
+        };
+      };
     };
 }

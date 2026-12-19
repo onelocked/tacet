@@ -153,7 +153,15 @@ let
                   # output still provides (unwrapped) $out/bin/${sourceBin}
                   # and collides with any other wrapper of the same package
                   # in a profile. List the old name in `aliases` to keep it
-                  # as a wrapped alias.
+                  # as a wrapped alias. Symlinks to the original binary (e.g.
+                  # upstream aliases) would bypass the wrapper, so drop them too.
+                  for entry in "$out/bin"/*; do
+                    [ -L "$entry" ] || continue
+                    target=$(readlink -f -- "$entry" 2>/dev/null || readlink -- "$entry")
+                    if [ "''${target##*/}" = ${lib.escapeShellArg sourceBin} ]; then
+                      rm -f -- "$entry"
+                    fi
+                  done
                   rm -f "$out/bin/"${lib.escapeShellArg sourceBin}
                 ''}
                 ${lib.optionalString (binName != sourceBin && !(lib.elem sourceBin aliases)) ''
@@ -422,6 +430,7 @@ in
         mkdir -p $out/bin/d $out/share/things $out/share/textdir $out/share/applications $out/share/man/man1 $out/share/fish/vendor_completions.d $out/share/zsh/site-functions $out/share/bash-completion/completions
         printf '#!${pkgs.bash}/bin/bash\necho "args=$* var=$TEST_VAR conf=$(cat "$CONF_FILE")"\n' > $out/bin/dummy
         chmod +x $out/bin/dummy
+        ln -s dummy $out/bin/dummy-alias
         touch $out/bin/d/placeholder
         printf 'inner\n' > $out/share/things/inner
         printf 'textinner\n' > $out/share/textdir/inner
@@ -500,8 +509,10 @@ in
         test "$(${overridden}/bin/dummy)" = "args=hello var=changed conf=filecontent"
         test "$(${overriddenPackage}/bin/dummy2)" = dummy2-ran
         test "${packageLeak}" = clean
+        test -L ${wrapped}/bin/dummy-alias
         test "$(${renamed}/bin/renamed)" = "args= var=renamed-var conf=inner"
         test ! -e ${renamed}/bin/dummy
+        test ! -e ${renamed}/bin/dummy-alias
         test ! -e ${renamed}/share/man/man1/dummy.1
         test ! -e ${renamed}/share/applications/dummy.desktop
         test ! -e ${renamed}/share/fish/vendor_completions.d/dummy.fish

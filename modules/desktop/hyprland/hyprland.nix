@@ -178,7 +178,7 @@
                 end)
               '';
           })
-          (lib.mkIf (cfg.withUWSM) {
+          (lib.mkIf cfg.withUWSM {
             forte.xdg.desktopEntries."uuctl".noDisplay = true;
             programs.uwsm.enable = true;
           })
@@ -203,7 +203,7 @@
               reboot = ''${lib.getExe pkgs.hyprshutdown} -t "Restarting..." --post-cmd "reboot"'';
             };
           })
-          (lib.mkIf (cfg.withHypridle) {
+          (lib.mkIf cfg.withHypridle {
             hj.packages = [ pkgs.hypridle ];
             hj.systemd.services.hypridle = {
               description = "Hypridle autostart";
