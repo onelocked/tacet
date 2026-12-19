@@ -6,7 +6,7 @@
     "cinamoroll-shell": "git+https://gitea.onelock.org/onelock/cinamoroll-shell",
     "cliphist": "github:sentriz/cliphist",
     "confirm-dialog": "github:onelocked/confirm-dialog.yazi",
-    "discord-phoenix": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro",
+    "discord-phoenix": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/{version}/full.distro",
     "disko": "github:nix-community/disko",
     "fuzzy-search": "github:onelocked/fuzzy-search.yazi",
     "helium-browser": "github:amaanq/helium-flake",
@@ -105,9 +105,11 @@
   },
   "discord-phoenix": {
     "type": "fixed",
-    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro",
-    "sha256": "sha256-UMvHljG9H0JvAbd1MzwMLVeapOVlwifYu7X+OMYShXc=",
-    "unpack": "file"
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101989/full.distro",
+    "sha256": "sha256-jbN3ewAq93Li1iQM5hy4NgpSqy872LoujK7tUeOGKm4=",
+    "unpack": "file",
+    "tag": "x64/2.0.101989/full.distro",
+    "version": "2.0.101989"
   },
   "disko": {
     "type": "github",

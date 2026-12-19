@@ -1,8 +1,10 @@
 {
   tack.inputs = {
     discord-phoenix = {
-      url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro";
+      url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/{version}/full.distro";
       type = "fixed";
+      tag = "x64/{version}/full.distro";
+      tags_from = "https://updates.discord.com/distributions/phoenix/manifests/latest?channel=stable&platform=linux&arch=x64";
       group = "discord";
     };
     sunbird = {
