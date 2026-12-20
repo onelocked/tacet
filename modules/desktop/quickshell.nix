@@ -109,6 +109,8 @@ in
       self',
       config,
       theme,
+      pkgs,
+      constants,
       ...
     }:
     let
@@ -119,6 +121,7 @@ in
         hj = {
           packages = [
             cfg.package
+            pkgs.hyprshutdown
             self'.packages.quickshell
           ];
           systemd.services.quickshell = {
@@ -128,7 +131,11 @@ in
             wantedBy = [ "graphical-session.target" ];
             serviceConfig = {
               Type = "simple";
-              ExecStart = "${lib.getExe cfg.package}";
+              ExecStart =
+                if constants.username == "onelock" then
+                  lib.getExe cfg.package
+                else
+                  "${lib.getExe self'.packages.vpnrun} ${lib.getExe cfg.package}";
               Restart = "on-failure";
               MemoryHigh = "1024M";
               MemoryMax = "2048M";
@@ -208,7 +215,7 @@ in
         inherit extraPkgs;
         aliases = [ "qs" ];
         env = {
-          QT_QPA_PLATFORMTHEME = "xdgdesktoopportal";
+          QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
           QS_DROP_EXPENSIVE_FONTS = "1";
           QML_IMPORT_PATH = qmlImportPath;
           QML2_IMPORT_PATH = qmlImportPath;
