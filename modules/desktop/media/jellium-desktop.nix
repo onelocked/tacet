@@ -4,6 +4,7 @@
       lib,
       config,
       self',
+      wrapPackage,
       ...
     }:
     let
@@ -49,7 +50,14 @@
         };
         package = lib.mkOption {
           type = lib.types.package;
-          default = self'.packages.jellium-desktop;
+          default = wrapPackage {
+            package = self'.packages.jellium-desktop;
+            args = [
+              "--platform-paint"
+              "dmabuf"
+              "--platform=wayland"
+            ];
+          };
         };
       };
     };
@@ -131,6 +139,7 @@
 
           # Network and disc media support
           curl,
+          aws-lc,
           libcdio,
 
           # Archive and scripting support
@@ -185,11 +194,7 @@
           cargoRoot = "src";
           cargoLock = {
             lockFile = "${inputs.jellium-desktop}/src/Cargo.lock";
-            outputHashes = {
-              "cryoglyph-0.1.0" = "sha256-KOKHPv+PZkwdMkGoR2nNixUAatUR23VYPW0hLHFQ08M=";
-              "iced_core-0.15.0-dev" = "sha256-MUV9CrQF2AhgpSxHqJS7DAhKrrW46AW5TyA6KM7KImI=";
-              "cosmic-text-0.19.0" = "sha256-93zdZ04BRwQTKqsdwYtFOaQkOsTzp2Aq4VQhNwFE8cQ=";
-            };
+            allowBuiltinFetchGit = true;
           };
 
           patchPhase = "patchShebangs third_party/mpv ";
@@ -229,8 +234,7 @@
                   vulkan-loader
                 ]
               }" \
-              --prefix XDG_DATA_DIRS : "/run/opengl-driver/share" \
-              --add-flags "--platform-paint dmabuf --platform=wayland --hwdec=yes"
+              --prefix XDG_DATA_DIRS : "/run/opengl-driver/share"
           '';
 
           doCheck = false;
@@ -251,6 +255,7 @@
 
           buildInputs = [
             alsa-lib
+            aws-lc
             cef
             curl
             ffmpeg
@@ -290,7 +295,7 @@
             zimg
           ];
         }
-      ) { cef-binary = self'.packages.cef-binary; };
+      ) { inherit (self'.packages) cef-binary; };
       packages.cef-binary = pkgs.callPackage (
         {
           lib,
@@ -361,7 +366,7 @@
         in
         stdenv.mkDerivation {
           pname = "cef-binary";
-          version = inputs._meta.cef-binary.version;
+          inherit (inputs._meta.cef-binary) version;
 
           src = inputs.cef-binary;
 
