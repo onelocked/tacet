@@ -31,6 +31,9 @@
               pkgs.gamemode.lib
             ];
             extraEnv = {
+              __GL_SHADER_DISK_CACHE_SIZE = "32000000000";
+              __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = "1";
+
               STEAM_FORCE_DESKTOPUI_SCALING = "1.35";
               DBUS_FATAL_WARNINGS = "0";
               GAMEMODERUNEXEC = "mangohud";

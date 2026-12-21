@@ -95,7 +95,7 @@
       });
     };
 
-  exo.mods.desktop =
+  exo.mods.media =
     { self', pkgs, ... }:
     {
       hj.packages = [ self'.packages.discord-phoenix ];
