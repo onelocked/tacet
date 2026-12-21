@@ -331,12 +331,12 @@
     "type": "github",
     "owner": "onelocked",
     "repo": "hyprland-scroll-overview",
-    "rev": "9f6b99d2d3f6976ccbe46f33d69936dc5c9a4c78",
-    "narHash": "sha256-E9nRbIfy+kXUx6Act9zZ5cRnJgS65x3YoYPub7qmbG8=",
-    "lastModified": 1797471093,
+    "rev": "023cff1d4beeea6a5689e060bd9b44921c21922a",
+    "narHash": "sha256-Eb49hY/eXwPerz3WSggDX1VtPshfFn4Joc9UPUot8IQ=",
+    "lastModified": 1797812023,
     "archive": {
-      "hash": "sha256-FyP2MVmym4m3DMm/7vq16PeHHfudfnQe81Zh7E7/71w=",
-      "outHash": "sha256-8I2jSEI8aoIIvcpwqaxzf6mCpC3bxbg4WwnAkFiCTVo="
+      "hash": "sha256-n5Z/bKivo0rUE6zHEN4KYzl0LKUI7BE9NpYJYWCLErQ=",
+      "outHash": "sha256-WgDQnZmWnHeda3FeE8Fgvf5J0UTRSNGXXRd3XS8VEgc="
     },
     "public": true
   },
