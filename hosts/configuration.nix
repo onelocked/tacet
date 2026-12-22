@@ -8,66 +8,69 @@
 {
   config = {
     flake.nixosConfigurations =
-      config.exo.configurations
-      |> lib.mapAttrs (
-        hostName: hostConfig:
-        withSystem hostConfig.system (
-          {
-            self',
-            inputs',
-            inputs,
-            packages',
-            rootPath,
-            ...
-          }:
-          let
-            base = lib.nixosSystem {
-              specialArgs = {
-                inherit
-                  inputs
-                  self'
-                  inputs'
-                  packages'
-                  rootPath
-                  hostName
-                  ;
-                inherit (hostConfig) hardware theme server;
-                scheme = mkScheme config.schemes.${hostConfig.theme};
-                constants = {
-                  username = hostConfig.user;
-                  homedir = "/home/${hostConfig.user}";
+      if !config.tack.pinsInSync then
+        throw "tack: .tack/pins.toml is out of sync with module config"
+      else
+        config.exo.configurations
+        |> lib.mapAttrs (
+          hostName: hostConfig:
+          withSystem hostConfig.system (
+            {
+              self',
+              inputs',
+              inputs,
+              packages',
+              rootPath,
+              ...
+            }:
+            let
+              base = lib.nixosSystem {
+                specialArgs = {
+                  inherit
+                    inputs
+                    self'
+                    inputs'
+                    packages'
+                    rootPath
+                    hostName
+                    ;
+                  inherit (hostConfig) hardware theme server;
+                  scheme = mkScheme config.schemes.${hostConfig.theme};
+                  constants = {
+                    username = hostConfig.user;
+                    homedir = "/home/${hostConfig.user}";
+                  };
                 };
-              };
-              modules =
-                hostConfig.modules
-                ++ [
-                  {
-                    networking.hostName = lib.mkDefault hostName;
-                    nixpkgs.hostPlatform = lib.mkDefault hostConfig.system;
-                  }
-                ]
-                ++ lib.optionals (!hostConfig.bare) (
-                  [
-                    inputs.disko.nixosModules.disko
-                    config.exo.skeleton
-                    config.exo.core
-                    config.exo.hardware.${hostConfig.hardware}
-                    config.exo.disko.${hostConfig.hardware}
-                    hostConfig.extraConfig
+                modules =
+                  hostConfig.modules
+                  ++ [
+                    {
+                      networking.hostName = lib.mkDefault hostName;
+                      nixpkgs.hostPlatform = lib.mkDefault hostConfig.system;
+                    }
                   ]
-                  ++ lib.optional (!hostConfig.server) config.exo.mods.desktop
-                  ++ lib.optional hostConfig.server { environment.variables.TERM = "xterm-256color"; }
-                );
-            };
-          in
-          if hostConfig.bare then
-            base
-          else
-            base.extendModules {
-              modules = [ (lib.attrByPath [ hostConfig.user ] { } base.config.perUser) ];
-            }
-        )
-      );
+                  ++ lib.optionals (!hostConfig.bare) (
+                    [
+                      inputs.disko.nixosModules.disko
+                      config.exo.skeleton
+                      config.exo.core
+                      config.exo.hardware.${hostConfig.hardware}
+                      config.exo.disko.${hostConfig.hardware}
+                      hostConfig.extraConfig
+                    ]
+                    ++ lib.optional (!hostConfig.server) config.exo.mods.desktop
+                    ++ lib.optional hostConfig.server { environment.variables.TERM = "xterm-256color"; }
+                  );
+              };
+            in
+            if hostConfig.bare then
+              base
+            else
+              base.extendModules {
+                modules = [ (lib.attrByPath [ hostConfig.user ] { } base.config.perUser) ];
+              }
+          )
+        );
     exo.core =
       {
         config,

@@ -6,6 +6,9 @@
 }:
 let
   inherit (lib) mkOption types;
+  tackConfig =
+    tack: lib.removeAttrs tack [ "pinsInSync" ] |> lib.filterAttrsRecursive (_: value: !isNull value);
+  pinsToml = lib.fromTOML (lib.readFile (rootPath + /.tack/pins.toml));
 in
 {
   config = {
@@ -67,7 +70,7 @@ in
 
               text =
                 let
-                  cfg = config.tack |> lib.filterAttrsRecursive (_: value: !isNull value);
+                  cfg = tackConfig config.tack;
                   nameValuePairToToml =
                     name: value: "${lib.strings.escapeNixIdentifier name} = ${mapValueToTomlRhs value}";
                   mapAttrSetToToml = sep: lib.concatMapAttrsStringSep sep nameValuePairToToml;
@@ -94,8 +97,7 @@ in
                     );
                   # The contents of pins.toml generated via nix
                   tackTomlString = "${tackOptsToml}${tackInputsToml}";
-                  oldTackTomlString = lib.readFile (rootPath + /.tack/pins.toml);
-                  oldTackToml = lib.fromTOML oldTackTomlString;
+                  oldTackToml = pinsToml;
                   oldInputs = oldTackToml.inputs;
                   newInputs = cfg.inputs;
                   oldKeys = lib.attrNames oldInputs;
@@ -196,6 +198,13 @@ in
       };
   };
   options.tack = {
+    pinsInSync = mkOption {
+      type = types.bool;
+      readOnly = true;
+      default = tackConfig config.tack == pinsToml;
+      description = "Whether .tack/pins.toml is in sync with the module configuration.";
+    };
+
     shorturls = mkOption {
       type = types.nullOr (types.attrsOf types.str);
       description = ''
