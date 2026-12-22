@@ -8,7 +8,7 @@ let
   inherit (lib) mkOption types;
   tackConfig =
     tack: lib.removeAttrs tack [ "pinsInSync" ] |> lib.filterAttrsRecursive (_: value: !isNull value);
-  pinsToml = lib.fromTOML (lib.readFile (rootPath + /.tack/pins.toml));
+  pinsToml = lib.importTOML (rootPath + /.tack/pins.toml);
 in
 {
   config = {
