@@ -38,7 +38,7 @@
         text = # bash
           ''
             usage() {
-              echo "usage: rungame [--network] [--proton ge|cachyos|<path>] <game.exe> [args...]" >&2
+              echo "usage: rungame [--network] [--proton ge|cachyos|dw|<path>] <game.exe> [args...]" >&2
               exit 2
             }
 
@@ -52,6 +52,7 @@
                   case "$2" in
                     ge | proton-ge) proton_path="${self'.packages.proton-ge.steamcompattool}" ;;
                     cachyos | proton-cachyos) proton_path="${self'.packages.proton-cachyos.steamcompattool}" ;;
+                    dw | proton-dw) proton_path="${self'.packages.proton-dw.steamcompattool}" ;;
                     *)
                       [ -d "$2" ] || {
                         echo "rungame: unknown proton '$2'" >&2

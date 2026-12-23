@@ -29,6 +29,7 @@
     "no-header-prompt": "github:onelocked/no-header-prompt.yazi",
     "pkg-install": "github:Muggle345/PKGInstall",
     "proton-cachyos": "https://github.com/CachyOS/proton-cachyos/releases/download/{tag}/proton-cachyos-{version}-slr-x86_64_v3.tar.xz",
+    "proton-dw": "https://dawn.wine/dawn-winery/dwproton/releases/download/{tag}/{tag}-x86_64.tar.xz",
     "proton-ge": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/{tag}/{tag}-x86_64.tar.gz",
     "quickshell": "github:quickshell-mirror/quickshell",
     "rclip-sync": "github:onelocked/rclip-sync",
@@ -346,6 +347,14 @@
     "unpack": "tarball",
     "tag": "cachyos-11.0-20261204-slr",
     "version": "11.0-20261204"
+  },
+  "proton-dw": {
+    "type": "fixed",
+    "url": "https://dawn.wine/dawn-winery/dwproton/releases/download/dwproton-11.0-20/dwproton-11.0-20-x86_64.tar.xz",
+    "sha256": "sha256-FmdHp5LhgDDHYp2V8GN+4PB+Rn5SKQyvyFjXE9bl2TQ=",
+    "unpack": "tarball",
+    "tag": "dwproton-11.0-20",
+    "version": "11.0-20"
   },
   "proton-ge": {
     "type": "fixed",

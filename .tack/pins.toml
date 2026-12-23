@@ -161,6 +161,13 @@ type = "fixed"
 unpack = "tarball"
 url = "https://github.com/CachyOS/proton-cachyos/releases/download/{tag}/proton-cachyos-{version}-slr-x86_64_v3.tar.xz"
 
+[inputs.proton-dw]
+group = "gaming"
+tag = "dwproton-{version}"
+type = "fixed"
+unpack = "tarball"
+url = "https://dawn.wine/dawn-winery/dwproton/releases/download/{tag}/{tag}-x86_64.tar.xz"
+
 [inputs.proton-ge]
 group = "gaming"
 tag = "GE-Proton{version}"
