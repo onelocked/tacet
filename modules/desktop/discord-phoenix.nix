@@ -3,8 +3,8 @@
     discord-phoenix = {
       url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/{version}/full.distro";
       type = "fixed";
-      tag = "x64/{version}/full.distro";
-      tags_from = "https://updates.discord.com/distributions/phoenix/manifests/latest?channel=stable&platform=linux&arch=x64";
+      tag = "linux/x64/{version}/full.distro";
+      tags_from = "https://raw.githubusercontent.com/sunbird-tools/sunbird/refs/heads/main/web/discord.json";
       group = "discord";
     };
     sunbird = {

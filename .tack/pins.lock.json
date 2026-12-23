@@ -123,11 +123,11 @@
   },
   "discord-phoenix": {
     "type": "fixed",
-    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101989/full.distro",
-    "sha256": "sha256-jbN3ewAq93Li1iQM5hy4NgpSqy872LoujK7tUeOGKm4=",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101652/full.distro",
+    "sha256": "sha256-UXd5pUiBUTFOCiiwI3ZQm+iWwF7L/iNf0GJpO/kaZN0=",
     "unpack": "file",
-    "tag": "x64/2.0.101989/full.distro",
-    "version": "2.0.101989"
+    "tag": "linux/x64/2.0.101652/full.distro",
+    "version": "2.0.101652"
   },
   "disko": {
     "type": "github",
@@ -393,12 +393,12 @@
     "type": "github",
     "owner": "onelocked",
     "repo": "hyprland-scroll-overview",
-    "rev": "581541660f8a9e980d2da9b7fa3e7347243cb581",
-    "narHash": "sha256-3TNHD1nV5Cp0dv4mVFPEE01NX0FGMfGDPODdOP9ImFc=",
-    "lastModified": 1798042741,
+    "rev": "b997cd49e3a54044f308bc251769dde5568e7588",
+    "narHash": "sha256-6t/EiVGckyZXS7zJfHiR0X8qNAqOEFxq0T+cKYIQBsg=",
+    "lastModified": 1798057187,
     "archive": {
-      "hash": "sha256-r2yU8Kp8U7RK4TNLMh0C8ERHAzPwM48A+HX6WTkiNRw=",
-      "outHash": "sha256-R6J3rkYbQsBWb3Dv2MtTFtP8jWy5JR6PmiXDyZAHC6k="
+      "hash": "sha256-PB3NNaw1ydiQHmQH4RlyN5dvnPDNnstq14Yculf4hdE=",
+      "outHash": "sha256-Y5JoQOZKnAISL3PaSAjexr1DqjOEUDCnSfHpWkeJz4U="
     },
     "public": true
   },
