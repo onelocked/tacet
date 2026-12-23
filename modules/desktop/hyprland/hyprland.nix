@@ -327,21 +327,21 @@
             (pkgs.writeText "window-initial-focus" # cpp
               ''
                 diff --git a/src/desktop/view/window/Window.cpp b/src/desktop/view/window/Window.cpp
-                index 0599be3..00a2259 100644
+                index 3c87b13..f5ac628 100644
                 --- a/src/desktop/view/window/Window.cpp
                 +++ b/src/desktop/view/window/Window.cpp
-                @@ -880,6 +880,10 @@ void CWindow::requestClientFullscreen(const SClientFullscreenRequest& request) {
+                @@ -876,6 +876,10 @@ void CWindow::requestClientFullscreen(const SClientFullscreenRequest& request) {
                          if (m_isMapped) {
                              if (request.fullscreen.value()) {
                                  static auto PCLIENTREQFSHANDLER = CConfigValue<Config::BOOL>("binds:client_requested_fs_uses_layout_handler");
                 +                if (m_target->floating() && !(m_state & WINDOW_STATE_PINNED) && !DRAGTARGET && !m_ruleApplicator->static_.floating.has_value() &&
                 +                    m_ruleApplicator->syncFullscreen().valueOrDefault() && *PCLIENTREQFSHANDLER &&
                 +                    Fullscreen::controller()->tiledLayoutSupportsLayoutFS(m_workspace))
-                +                    Config::Actions::floatWindow(Config::Actions::TOGGLE_ACTION_DISABLE, m_self.lock());
+                +                    Actions::floatWindow(Actions::TOGGLE_ACTION_DISABLE, m_self.lock());
                                  // Keep ternery as `? nullopt : false` because the "layout allowed" means handler is not contrained, so let controller decide if there's an applicable layout handler
                                  Fullscreen::controller()->setFullscreenMode(m_self.lock(), std::nullopt, Fullscreen::FSMODE_FULLSCREEN,
                                                                              (*PCLIENTREQFSHANDLER) ? std::nullopt : std::optional<bool>(false));
-                @@ -1443,6 +1447,13 @@ void CWindow::mapWindow() {
+                @@ -1436,6 +1440,13 @@ void CWindow::mapWindow() {
 
                      syncInitialWorkspaceToken(m_workspace);
 
@@ -355,7 +355,7 @@
                      m_swallowing->reserveCandidate();
 
                      // emit the IPC event before the layout might focus the window to avoid a focus event first
-                @@ -1522,8 +1533,9 @@ void CWindow::mapWindow() {
+                @@ -1515,8 +1526,9 @@ void CWindow::mapWindow() {
                              Fullscreen::controller()->setFullscreenMode(Fullscreen::controller()->getFullscreenWindow(m_workspace), Fullscreen::FSMODE_NONE, std::nullopt);
                      }
 
@@ -367,10 +367,10 @@
                          // don't steal pointer focus with X11 when buttons are held (e.g., during drags)
                          // if the incoming window is an OR
                 diff --git a/src/fullscreen/FullscreenController.cpp b/src/fullscreen/FullscreenController.cpp
-                index 593daa0..257a0d3 100644
+                index 3721650..9488f2d 100644
                 --- a/src/fullscreen/FullscreenController.cpp
                 +++ b/src/fullscreen/FullscreenController.cpp
-                @@ -152,6 +152,17 @@ bool CFullscreenController::layoutManagedFS(const PHLWINDOW window) {
+                @@ -161,6 +161,17 @@ bool CFullscreenController::layoutManagedFS(const PHLWINDOW window) {
                      return FS_HANDLER_NAME & FULLSCREEN_HANDLER_LAYOUT;
                  }
 
@@ -389,10 +389,10 @@
                      if (!workspace)
                          return false;
                 diff --git a/src/fullscreen/FullscreenController.hpp b/src/fullscreen/FullscreenController.hpp
-                index 841eba2..2897e24 100644
+                index 4725768..9fbbeea 100644
                 --- a/src/fullscreen/FullscreenController.hpp
                 +++ b/src/fullscreen/FullscreenController.hpp
-                @@ -29,6 +29,7 @@ namespace Fullscreen {
+                @@ -31,6 +31,7 @@ namespace Fullscreen {
                          bool            isAllowedOverPresentedFullscreen(const PHLWINDOW window);
 
                          bool            layoutManagedFS(const PHLWINDOW window);
