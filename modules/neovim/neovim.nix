@@ -1,7 +1,14 @@
+{ config, ... }:
 {
-  tack.inputs.nitovim = {
-    url = "gh:onelocked/nitovim";
-    group = "general";
+  tack.inputs = {
+    nixvim = {
+      url = "gh:nix-community/nixvim";
+      group = "nitovim";
+    };
+    neovim = {
+      url = "gh:nix-community/neovim-nightly-overlay";
+      group = "nitovim";
+    };
   };
   exo.mods.neovim = {
     forte.neovim.enable = true;
@@ -15,15 +22,44 @@
       ];
     };
   };
-  perSystem = { inputs', ... }: {
-    remotePackages.neovim = inputs'.nitovim.packages.neovim;
-  };
+  perSystem =
+    {
+      inputs,
+      packages',
+      pkgs,
+      ...
+    }:
+    {
+      remotePackages = { inherit (packages') nib neovim; };
+
+      packages.nitovim =
+        (inputs.nixvim.lib.evalNixvim {
+          extraSpecialArgs = {
+            inherit inputs packages';
+            inherit (inputs.nixvim.lib.nixvim) mkRaw;
+          };
+          modules = with config.neovim; [
+            core
+            mods
+            visual
+            {
+              package = self'.packages.neovim;
+              nixpkgs = { inherit pkgs; };
+              nito.theme = "dark";
+              withPython3 = true;
+              withRuby = false;
+              withNodeJs = false;
+              withPerl = false;
+              version.enableNixpkgsReleaseCheck = false;
+            }
+          ];
+        }).config.build.package;
+    };
   exo.skeleton =
     {
       lib,
-      inputs',
+      self',
       config,
-      theme,
       pkgs,
       ...
     }:
@@ -168,7 +204,7 @@
         enable = lib.mkEnableOption "neovim";
         package = lib.mkOption {
           type = lib.types.package;
-          default = inputs'.nitovim.packages.${theme};
+          default = self'.packages.nitovim;
           defaultText = "default package for neovim";
         };
       };

@@ -6,9 +6,12 @@
     "cinamoroll-shell": "git+https://gitea.onelock.org/onelock/cinamoroll-shell",
     "cliphist": "github:sentriz/cliphist",
     "confirm-dialog": "github:onelocked/confirm-dialog.yazi",
+    "diffview-plus": "github:dlyongemallo/diffview-plus.nvim",
     "discord-phoenix": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/{version}/full.distro",
     "disko": "github:nix-community/disko",
     "fuzzy-search": "github:onelocked/fuzzy-search.yazi",
+    "gist-nvim": "github:rawnly/gist.nvim",
+    "grug-far": "github:MagicDuck/grug-far.nvim",
     "helium-browser": "github:amaanq/helium-flake",
     "herdr": "github:onelocked/herdr",
     "hjem": "github:feel-co/hjem",
@@ -17,10 +20,12 @@
     "lan-mouse": "github:feschber/lan-mouse",
     "mddog": "github:qu8n/mddog",
     "moonlight-qt": "github:moonlight-stream/moonlight-qt",
-    "nitovim": "github:onelocked/nitovim",
+    "neovim": "github:nix-community/neovim-nightly-overlay",
+    "nib": "github:manic-systems/nib",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixos-hardware": "github:NixOS/nixos-hardware",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
+    "nixvim": "github:nix-community/nixvim",
     "no-header-prompt": "github:onelocked/no-header-prompt.yazi",
     "pkg-install": "github:Muggle345/PKGInstall",
     "proton-cachyos": "https://github.com/CachyOS/proton-cachyos/releases/download/{tag}/proton-cachyos-{version}-slr-x86_64_v3.tar.xz",
@@ -103,6 +108,19 @@
     "narHash": "sha256-3KxK0cTjm9z+ilXhBFbvWyZmWVfiaJKKIpbVcEABjYE=",
     "lastModified": 1779719331
   },
+  "diffview-plus": {
+    "type": "github",
+    "owner": "dlyongemallo",
+    "repo": "diffview-plus.nvim",
+    "rev": "85618f29e24d19aa03b289eb2037d05f23f866c2",
+    "narHash": "sha256-s5Qn6V2NE8PxFsbGGn0mbFQEUql/PN6ZBSLCi4bCxqw=",
+    "lastModified": 1797954755,
+    "archive": {
+      "hash": "sha256-a/Fg9YzPVIEZ3R6rtH4yQkuhMREfAt2+ZKc5ovccywQ=",
+      "outHash": "sha256-Fx/r97aT1u18SxZMvIDKYx5LjN520TF0iwl3UAUdAY8="
+    },
+    "public": true
+  },
   "discord-phoenix": {
     "type": "fixed",
     "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101989/full.distro",
@@ -124,9 +142,9 @@
     "type": "github",
     "owner": "hercules-ci",
     "repo": "flake-parts",
-    "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
-    "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
-    "lastModified": 1793576659
+    "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+    "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+    "lastModified": 1796169493
   },
   "flake-utils": {
     "type": "github",
@@ -143,6 +161,32 @@
     "rev": "7be2437b45be1da9b3be0ed2f244709c9b9be242",
     "narHash": "sha256-vW6o5vbYXr++cFAcyvl7E2tYHQMV5lGK2rEOG5iiRPg=",
     "lastModified": 1779745726
+  },
+  "gist-nvim": {
+    "type": "github",
+    "owner": "rawnly",
+    "repo": "gist.nvim",
+    "rev": "c09e1229527e0dc16de13396cbd9e7a81448a677",
+    "narHash": "sha256-mO8YU8WzADhfefNg90R/hTzxytiRU+LuCtE3S7fmFN0=",
+    "lastModified": 1793219540,
+    "archive": {
+      "hash": "sha256-0GNnffoViLuUWPh4J0SgBQqhJn+SDD8DdHr/20yziwE=",
+      "outHash": "sha256-1If/VwDFHXqCxGphx630k31F/8qXrwJhmwFlwZbVmcM="
+    },
+    "public": true
+  },
+  "grug-far": {
+    "type": "github",
+    "owner": "MagicDuck",
+    "repo": "grug-far.nvim",
+    "rev": "a3491e3ddae72013a10dd8bd6bdc8c026222da41",
+    "narHash": "sha256-UL8+gnk1QpczzhzI6ZRiETR121GY4helKC9dQKwECdw=",
+    "lastModified": 1797962737,
+    "archive": {
+      "hash": "sha256-e8apM/v1qK0+yO0qVjjvyQ/K4Fbacn1b/jnOvkGJ6rI=",
+      "outHash": "sha256-dwcxXNiYOYeLQ2AARxWR74V+gT+MczfOquWzWqvPE3k="
+    },
+    "public": true
   },
   "helium-browser": {
     "type": "github",
@@ -224,13 +268,22 @@
     "lastModified": 1797806447,
     "submodules": true
   },
-  "nitovim": {
+  "neovim": {
     "type": "github",
-    "owner": "onelocked",
-    "repo": "nitovim",
-    "rev": "dabeaa37b9ad3169899f424c2575d2077a34508d",
-    "narHash": "sha256-E+pI0XJ6hlTJYWqzOLD61Cq/4jgHmIFkfDrN/WGtbt0=",
-    "lastModified": 1797690418,
+    "owner": "nix-community",
+    "repo": "neovim-nightly-overlay",
+    "rev": "0aa96bca6a5547048b2cb43c9320054fc5fbca19",
+    "narHash": "sha256-6BCLJzitF6expPUlMe0UravdBHb8UebIaPMizP4WrRk=",
+    "lastModified": 1797984179,
+    "public": true
+  },
+  "nib": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "nib",
+    "rev": "81ddea653dffb2c2c187206ba8b16512e58865e0",
+    "narHash": "sha256-UHbblqZYRVKjMI+ZXCaznFWn+6w0WcLipYdhZ8DdVag=",
+    "lastModified": 1798019963,
     "public": true
   },
   "nixos-core": {
@@ -258,6 +311,15 @@
     "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
     "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
     "lastModified": 1797460341,
+    "public": true
+  },
+  "nixvim": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nixvim",
+    "rev": "7a670a66c735f4d27b61975625582d535ae85644",
+    "narHash": "sha256-x3cu6AZKei3BG8NfQTQ0jX06tDyxgHGB1hl9WzNx1ug=",
+    "lastModified": 1796767873,
     "public": true
   },
   "no-header-prompt": {

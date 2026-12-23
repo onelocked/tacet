@@ -50,6 +50,11 @@ group = "sxyazi"
 type = "fetch"
 url = "gh:onelocked/confirm-dialog.yazi"
 
+[inputs.diffview-plus]
+group = "nitovim"
+type = "fetch"
+url = "gh:dlyongemallo/diffview-plus.nvim"
+
 [inputs.discord-phoenix]
 group = "discord"
 tag = "x64/{version}/full.distro"
@@ -65,6 +70,16 @@ url = "gh:nix-community/disko"
 group = "sxyazi"
 type = "fetch"
 url = "gh:onelocked/fuzzy-search.yazi"
+
+[inputs.gist-nvim]
+group = "nitovim"
+type = "fetch"
+url = "gh:rawnly/gist.nvim"
+
+[inputs.grug-far]
+group = "nitovim"
+type = "fetch"
+url = "gh:MagicDuck/grug-far.nvim"
 
 [inputs.helium-browser]
 group = "browser"
@@ -103,9 +118,13 @@ submodules = true
 type = "fetch"
 url = "gh:moonlight-stream/moonlight-qt"
 
-[inputs.nitovim]
-group = "general"
-url = "gh:onelocked/nitovim"
+[inputs.neovim]
+group = "nitovim"
+url = "gh:nix-community/neovim-nightly-overlay"
+
+[inputs.nib]
+group = "nitovim"
+url = "gh:manic-systems/nib"
 
 [inputs.nixos-core]
 group = "core"
@@ -118,6 +137,10 @@ url = "gh:NixOS/nixos-hardware"
 [inputs.nixpkgs]
 group = "core"
 url = "gh:nixos/nixpkgs/nixos-unstable"
+
+[inputs.nixvim]
+group = "nitovim"
+url = "gh:nix-community/nixvim"
 
 [inputs.no-header-prompt]
 group = "sxyazi"

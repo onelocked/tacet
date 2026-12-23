@@ -131,6 +131,19 @@
         "aarch64-linux"
       ];
     };
+
+    neovim = {
+      mods = lib.mkOption {
+        type = lib.types.deferredModule;
+      };
+      visual = lib.mkOption {
+        type = lib.types.deferredModule;
+      };
+      core = lib.mkOption {
+        type = lib.types.deferredModule;
+      };
+    };
+
     exo = {
       core = lib.mkOption { type = lib.types.deferredModule; };
       skeleton = lib.mkOption { type = lib.types.deferredModule; };
