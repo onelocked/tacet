@@ -83,9 +83,9 @@
     "type": "git",
     "url": "https://gitea.onelock.org/onelock/cinamoroll-shell",
     "ref": "HEAD",
-    "rev": "caefee1b4a90e852d0533fa4708dd17ba1325710",
-    "narHash": "sha256-fI9wvNADledzjUdc6ezBN8qUIQ2cNN0qd5qad7Zthjs=",
-    "lastModified": 1797791705
+    "rev": "1681b6ff1fe84d9d8f60e82048ba21524ce98710",
+    "narHash": "sha256-dXUX/vgQ+xqAEDY3WgoaqRCgyAI8VU3Fak1PmQyDwwU=",
+    "lastModified": 1798081600
   },
   "cliphist": {
     "type": "github",
@@ -393,12 +393,12 @@
     "type": "github",
     "owner": "onelocked",
     "repo": "hyprland-scroll-overview",
-    "rev": "023cff1d4beeea6a5689e060bd9b44921c21922a",
-    "narHash": "sha256-Eb49hY/eXwPerz3WSggDX1VtPshfFn4Joc9UPUot8IQ=",
-    "lastModified": 1797812023,
+    "rev": "581541660f8a9e980d2da9b7fa3e7347243cb581",
+    "narHash": "sha256-3TNHD1nV5Cp0dv4mVFPEE01NX0FGMfGDPODdOP9ImFc=",
+    "lastModified": 1798042741,
     "archive": {
-      "hash": "sha256-n5Z/bKivo0rUE6zHEN4KYzl0LKUI7BE9NpYJYWCLErQ=",
-      "outHash": "sha256-WgDQnZmWnHeda3FeE8Fgvf5J0UTRSNGXXRd3XS8VEgc="
+      "hash": "sha256-r2yU8Kp8U7RK4TNLMh0C8ERHAzPwM48A+HX6WTkiNRw=",
+      "outHash": "sha256-R6J3rkYbQsBWb3Dv2MtTFtP8jWy5JR6PmiXDyZAHC6k="
     },
     "public": true
   },

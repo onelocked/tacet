@@ -27,6 +27,7 @@
       inputs,
       packages',
       pkgs,
+      self',
       ...
     }:
     {
@@ -35,7 +36,7 @@
       packages.nitovim =
         (inputs.nixvim.lib.evalNixvim {
           extraSpecialArgs = {
-            inherit inputs packages';
+            inherit inputs packages' self';
             inherit (inputs.nixvim.lib.nixvim) mkRaw;
           };
           modules = with config.neovim; [
