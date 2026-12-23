@@ -81,13 +81,14 @@
             mkdir -p $out/opt/discord-phoenix $out/bin
             brotli -d < $src | tar xf - --strip-components=1 -C $out/opt/discord-phoenix files
             chmod +x $out/opt/discord-phoenix/bin/discord-phoenix
+            install -Dm644 ${inputs.sunbird} $out/lib/libphoenix-linux-x86_64.so
 
             makeWrapper $out/opt/discord-phoenix/bin/discord-phoenix $out/bin/discord-phoenix \
               --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath finalAttrs.buildInputs} \
               --prefix LD_LIBRARY_PATH : ${pkgs.addDriverRunpath.driverLink}/lib \
               --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${pkgs.lib.makeSearchPath "lib/gstreamer-1.0" finalAttrs.buildInputs} \
               --prefix XDG_DATA_DIRS : ${pkgs.addDriverRunpath.driverLink}/share \
-              --set LD_PRELOAD "${inputs.sunbird}" \
+              --set LD_PRELOAD "$out/lib/libphoenix-linux-x86_64.so" \
               --suffix VK_ADD_DRIVER_FILES : ${pkgs.addDriverRunpath.driverLink}/share/vulkan/icd.d
 
             ln -s $out/opt/discord-phoenix/share $out/share
