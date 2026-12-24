@@ -185,6 +185,10 @@ url = "gh:onelocked/rclip-sync"
 [inputs.rls]
 url = "gh:onelocked/rls"
 
+[inputs.rom]
+group = "core"
+url = "gh:manic-systems/rom"
+
 [inputs.rust-overlay]
 url = "gh:oxalica/rust-overlay"
 

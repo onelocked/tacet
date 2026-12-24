@@ -77,7 +77,7 @@
     {
       remotePackages.cliphist = wrapPackage {
         env.CLIPHIST_MAX_STORE_SIZE = "1GB";
-        package = pkgs.buildGoModule (finalAttrs: {
+        package = pkgs.buildGoModule {
           pname = inputs._meta.cliphist.repo;
           version = inputs._meta.cliphist.rev;
           src = inputs.cliphist;
@@ -118,7 +118,7 @@
               ''
             )
           ];
-        });
+        };
       };
     };
 }

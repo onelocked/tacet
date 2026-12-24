@@ -34,6 +34,7 @@
     "quickshell": "github:quickshell-mirror/quickshell",
     "rclip-sync": "github:onelocked/rclip-sync",
     "rls": "github:onelocked/rls",
+    "rom": "github:manic-systems/rom",
     "rust-overlay": "github:oxalica/rust-overlay",
     "scroll-overview": "github:onelocked/hyprland-scroll-overview/master",
     "sf-compact": "https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg",
@@ -387,6 +388,15 @@
     "rev": "f6f554154649bdac4f6ea394243c1f4b14740156",
     "narHash": "sha256-KdpWtALjVe01lAbwa3LOUYbBTA66cczjdpqGk7d2Xic=",
     "lastModified": 1797724642,
+    "public": true
+  },
+  "rom": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "rom",
+    "rev": "ab7d23b2b9a19c00a63905212c9a09936a78cf51",
+    "narHash": "sha256-wBK2FTDZr6MfdNZXNseA2FVPqgjEDGy/Yq73+9EZM7E=",
+    "lastModified": 1798068648,
     "public": true
   },
   "rust-overlay": {

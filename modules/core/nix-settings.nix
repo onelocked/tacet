@@ -12,13 +12,21 @@
       url = "gh:nix-systems/default-linux";
       group = "core";
     };
+    rom = {
+      url = "gh:manic-systems/rom";
+      group = "core";
+    };
   };
+
+  perSystem = { packages', ... }: { remotePackages = { inherit (packages') rom; }; };
+
   exo.core =
     {
       pkgs,
       lib,
       constants,
       config,
+      self',
       ...
     }:
     {
@@ -56,7 +64,7 @@
       };
 
       environment.systemPackages = [
-        pkgs.rom
+        self'.packages.rom
         pkgs.dix
       ];
       hj.xdg.config.files = {
@@ -72,9 +80,27 @@
       programs.fish.shellAbbrs = {
         nb = "rom build";
         nd = "rom develop";
-        nr = "nix run";
-        tr = "nix run .#tack-rebuild";
+        nr = "rom run";
+        tr = "rom run .#tack-rebuild";
       };
+      programs.fish.shellFunctions.__rom_nix_complete.body = # fish
+        ''
+          set -l tokens (commandline --current-process --tokenize --cut-at-cursor)
+          set -l current (commandline --current-token --cut-at-cursor)
+          set -l rest $tokens[2..-1]
+          set -l at (contains -i -- '--' $rest)
+          if test -n "$at"
+            set -e rest[$at]
+          end
+          set -l nix_args nix $rest
+          set -l response (env NIX_GET_COMPLETIONS=(count $nix_args) $nix_args $current)
+          string collect -- $response[2..-1]
+        '';
+      programs.fish.interactiveShellInit =
+        # fish
+        ''
+          complete -c rom -f -a '(__rom_nix_complete)'
+        '';
     };
 
   exo.mods.desktop = {
