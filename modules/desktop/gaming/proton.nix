@@ -84,4 +84,13 @@
         }
         |> lib.mapAttrs mkProton;
     };
+  exo.mods.gaming = { self', ... }: {
+    programs.steam = {
+      extraCompatPackages = with self'.packages; [
+        proton-ge
+        proton-cachyos
+        proton-dw
+      ];
+    };
+  };
 }

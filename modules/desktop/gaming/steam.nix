@@ -19,11 +19,6 @@
           pulseaudio
           systemd
         ];
-        extraCompatPackages = with self'.packages; [
-          proton-ge
-          proton-cachyos
-          proton-dw
-        ];
         package =
           pkgs.steam.override {
             extraLibraries = pkgs: [
