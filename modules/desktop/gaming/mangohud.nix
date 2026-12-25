@@ -7,7 +7,7 @@
         position = "top-left";
         hud_compact = true;
         round_corners = 0;
-        font_size = 17;
+        font_size = 13;
 
         background_alpha = 0;
         fps = true;
