@@ -19,6 +19,7 @@
     "jellium-desktop": "github:andrewrabert/jellium-desktop",
     "lan-mouse": "github:feschber/lan-mouse",
     "mddog": "github:qu8n/mddog",
+    "me3": "github:garyttierney/me3",
     "moonlight-qt": "github:moonlight-stream/moonlight-qt",
     "neovim": "github:nix-community/neovim-nightly-overlay",
     "nib": "github:manic-systems/nib",
@@ -258,6 +259,19 @@
     "archive": {
       "hash": "sha256-aduIYsxlqlskxkPO0xAt9eUYcB1fGcMxF/y5R1w4HzQ=",
       "outHash": "sha256-PCU5Saw6YlppopnZI89TXzqiDU6br9xwux5jHQ0gxQ8="
+    },
+    "public": true
+  },
+  "me3": {
+    "type": "github",
+    "owner": "garyttierney",
+    "repo": "me3",
+    "rev": "df0fb3b7c28bc85b22b5472f23b82138bbdb4445",
+    "narHash": "sha256-iv5wqwsyhTx9t5FPvh9h6+YfKHh2ho5H9JVPiE2A970=",
+    "lastModified": 1797951915,
+    "archive": {
+      "hash": "sha256-pdOo2O4cw+ddYFztOiTNTmUm7wfXSaGY/Oz1HjbuT40=",
+      "outHash": "sha256-5LtH8BMLYHGMJ/KZ/XUG+VG90KFwIrW4gCuMwOyOfLY="
     },
     "public": true
   },

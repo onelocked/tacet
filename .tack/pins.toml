@@ -112,6 +112,11 @@ group = "cli"
 type = "fetch"
 url = "gh:qu8n/mddog"
 
+[inputs.me3]
+group = "gaming"
+type = "fetch"
+url = "gh:garyttierney/me3"
+
 [inputs.moonlight-qt]
 group = "desktop"
 submodules = true
