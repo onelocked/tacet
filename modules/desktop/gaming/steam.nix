@@ -138,28 +138,6 @@
         };
         forte.hyprland.lua.window-rules = # lua
           ''
-            hl.on("workspace.active", function(ws)
-              if not ws or ws.id ~= 1 then
-                return
-              end
-
-              local steamExists   = false
-              local friendsExists = false
-
-              for _, win in ipairs(ws:get_windows()) do
-                if win.class == "steam" then
-                  steamExists = true
-                  if win.title == "Friends List" then
-                    friendsExists = true
-                  end
-                end
-              end
-
-              if steamExists and not friendsExists then
-                hl.exec_cmd("xdg-open steam://open/friends")
-              end
-            end)
-
             hl.window_rule({
               name = "steam-move-workspace",
               match = {
@@ -167,7 +145,7 @@
                   title = "negative:^(notificationtoasts_.*_desktop)$",
               },
               workspace = "1 silent",
-              scrolling_width = 0.505,
+              scrolling_width = 0.7,
             })
 
 
@@ -192,15 +170,6 @@
               },
               float = false,
               scrolling_width = 0.1,
-            })
-
-            hl.window_rule({
-              name = "steam-big-picture",
-              match = {
-                title = "Steam Big Picture Mode",
-                class = "^steam$",
-              },
-              fullscreen_state = "3 3",
             })
 
             hl.window_rule({
