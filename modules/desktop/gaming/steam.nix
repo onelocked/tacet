@@ -163,16 +163,6 @@
             })
 
             hl.window_rule({
-              name = "steam-friends-list",
-              match = {
-                class = "^steam$",
-                title = "^Friends List$",
-              },
-              float = false,
-              scrolling_width = 0.1,
-            })
-
-            hl.window_rule({
                 name      = "move-tagged-games",
                 match     = { tag = "proton-game" },
                 workspace = "2",
