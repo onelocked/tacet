@@ -218,7 +218,7 @@
               wantedBy = [ "graphical-session.target" ];
               serviceConfig = {
                 Type = "simple";
-                KillMode = "mixed";
+                KillMode = "process";
                 ExecStart = "${self'.packages.vpnhost}/bin/vpnhost ${self'.packages.discord-phoenix}/bin/discord-phoenix";
               };
             };

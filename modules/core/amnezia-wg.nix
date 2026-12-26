@@ -64,8 +64,6 @@
         exec ${self'.packages.vpnhost}/bin/vpnhost --daemon --user ${constants.username}
       '';
       vpnCgroupsStop = pkgs.writeShellScript "vpn-cgroups-stop" ''
-        ${nft} delete table inet vpn_split 2>/dev/null || true
-        ${nft} delete table ip vpn_split_nat 2>/dev/null || true
         rm -f /run/vpnhost/sock
         rmdir /run/vpnhost 2>/dev/null || true
       '';
@@ -73,6 +71,9 @@
       vpnPolicyStart = pkgs.writeShellScript "vpn-policy-start" ''
         set -eu
         ${ip} route replace default via 10.200.0.2 dev vpn-rtr table ${vpnTable}
+        ${lib.concatMapStrings (r: ''
+          ${ip} route replace blackhole ${r.cidr} table ${vpnTable}
+        '') bypass}
         ${lib.concatMapStrings (r: ''
           ${ip} rule del pref ${toString r.pref} 2>/dev/null || true
           ${ip} rule add pref ${toString r.pref} ${policyRule r}
@@ -82,11 +83,9 @@
       '';
       vpnPolicyStop = pkgs.writeShellScript "vpn-policy-stop" ''
         set -u
-        ${lib.concatMapStrings (r: ''
-          ${ip} rule del pref ${toString r.pref} 2>/dev/null || true
-        '') bypass}
+        ${ip} route replace blackhole default table ${vpnTable} 2>/dev/null || true
         ${ip} rule del pref 4100 2>/dev/null || true
-        ${ip} route flush table ${vpnTable} 2>/dev/null || true
+        ${ip} rule add pref 4100 fwmark ${vpnMark} lookup ${vpnTable} 2>/dev/null || true
       '';
     in
     {
@@ -213,12 +212,17 @@
       # cgroup) alive; the nftables socket-cgroup rule is loaded after the
       # directory exists so its cgroup ID never goes stale.
       systemd.services.vpn-cgroups = {
-        description = "VPN split-tunnel cgroup tree and nftables rules";
+        description = "VPN split-tunnel cgroup and nftables rules";
         wantedBy = [ "multi-user.target" ];
+        restartIfChanged = false;
         serviceConfig = {
           Type = "simple";
           ExecStart = "${vpnCgroupsStart}";
           ExecStopPost = "${vpnCgroupsStop}";
+          KillMode = "process";
+          Delegate = true;
+          Restart = "on-failure";
+          RestartSec = 1;
         };
       };
 
@@ -227,7 +231,7 @@
       systemd.services.vpn-policy = {
         description = "VPN split-tunnel policy routing";
         wantedBy = [ "multi-user.target" ];
-        requires = [ "wireguard-vpn.service" ];
+        wants = [ "wireguard-vpn.service" ];
         after = [ "wireguard-vpn.service" ];
         partOf = [ "wireguard-vpn.service" ];
         serviceConfig = {
