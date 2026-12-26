@@ -38,7 +38,7 @@
             "vesktop" = {
               name = "Vesktop";
               genericName = "0350am";
-              exec = "${self'.packages.vpnrun}/bin/vpnrun vesktop %U";
+              exec = "${self'.packages.vpnhost}/bin/vpnhost vesktop %U";
               terminal = false;
               type = "Application";
               icon = "vesktop";
@@ -61,10 +61,12 @@
               enableDefaultPath = false;
               description = "vesktop autostart";
               after = [ "graphical-session.target" ];
+              partOf = [ "graphical-session.target" ];
               wantedBy = [ "graphical-session.target" ];
               serviceConfig = {
                 Type = "simple";
-                ExecStart = "${self'.packages.vpnrun}/bin/vpnrun ${lib.getExe cfg.package}";
+                KillMode = "mixed";
+                ExecStart = "${self'.packages.vpnhost}/bin/vpnhost ${lib.getExe cfg.package}";
               };
             };
           };

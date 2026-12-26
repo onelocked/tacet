@@ -45,7 +45,7 @@
             "com.ayugram.desktop" = {
               name = "Telegram";
               genericName = "Internet Messenger";
-              exec = "env DESKTOPINTEGRATION=1 ${self'.packages.vpnrun}/bin/vpnrun AyuGram -- %U";
+              exec = "env DESKTOPINTEGRATION=1 ${self'.packages.vpnhost}/bin/vpnhost AyuGram -- %U";
               terminal = false;
               type = "Application";
               icon = "com.ayugram.desktop";

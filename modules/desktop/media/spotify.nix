@@ -125,7 +125,7 @@
               "spotify" = {
                 name = "Spotify";
                 genericName = "Music Player";
-                exec = "${self'.packages.vpnrun}/bin/vpnrun spotify %U";
+                exec = "${self'.packages.vpnhost}/bin/vpnhost spotify %U";
                 terminal = false;
                 type = "Application";
                 icon = "spotify";

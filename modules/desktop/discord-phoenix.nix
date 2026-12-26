@@ -183,7 +183,7 @@
             "com.discord.libdiscord" = {
               name = "Discord Phoenix";
               genericName = "0350am";
-              exec = "${self'.packages.vpnrun}/bin/vpnrun ${self'.packages.discord-phoenix}/bin/discord-phoenix %U";
+              exec = "${self'.packages.vpnhost}/bin/vpnhost ${self'.packages.discord-phoenix}/bin/discord-phoenix %U";
               terminal = false;
               type = "Application";
               icon = "com.discord.libdiscord";
@@ -191,7 +191,7 @@
             "discord-alt" = {
               name = "Discord";
               genericName = "nevesomm";
-              exec = "${self'.packages.vpnrun}/bin/vpnrun ${discord-phoenix-alt}/bin/discord-phoenix-alt %U";
+              exec = "${self'.packages.vpnhost}/bin/vpnhost ${discord-phoenix-alt}/bin/discord-phoenix-alt %U";
               terminal = false;
               type = "Application";
               icon = "discord";
@@ -214,10 +214,12 @@
               enableDefaultPath = false;
               description = "discord autostart";
               after = [ "graphical-session.target" ];
+              partOf = [ "graphical-session.target" ];
               wantedBy = [ "graphical-session.target" ];
               serviceConfig = {
                 Type = "simple";
-                ExecStart = "${self'.packages.vpnrun}/bin/vpnrun ${self'.packages.discord-phoenix}/bin/discord-phoenix";
+                KillMode = "mixed";
+                ExecStart = "${self'.packages.vpnhost}/bin/vpnhost ${self'.packages.discord-phoenix}/bin/discord-phoenix";
               };
             };
           };

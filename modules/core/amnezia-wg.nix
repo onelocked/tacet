@@ -8,6 +8,87 @@
       constants,
       ...
     }:
+    let
+      vpnMark = "0x4242";
+      vpnTable = "200";
+      bypass = [
+        {
+          pref = 4000;
+          cidr = "10.0.0.0/8";
+        }
+        {
+          pref = 4001;
+          cidr = "172.16.0.0/12";
+        }
+        {
+          pref = 4002;
+          cidr = "192.168.0.0/16";
+        }
+        {
+          pref = 4003;
+          cidr = "169.254.0.0/16";
+        }
+        {
+          pref = 4004;
+          cidr = "224.0.0.0/4";
+        }
+        {
+          pref = 4005;
+          cidr = "240.0.0.0/4";
+        }
+      ];
+      ip = "${pkgs.iproute2}/bin/ip";
+      nft = "${pkgs.nftables}/bin/nft";
+      nftRules = pkgs.writeText "vpn-split.nft" ''
+        table inet vpn_split {
+          chain output {
+            type route hook output priority mangle; policy accept;
+            socket cgroupv2 level 3 "system.slice/vpn-cgroups.service/on" meta nfproto ipv6 drop
+            socket cgroupv2 level 3 "system.slice/vpn-cgroups.service/on" counter meta mark set ${vpnMark}
+          }
+        }
+        table ip vpn_split_nat {
+          chain postrouting {
+            type nat hook postrouting priority srcnat; policy accept;
+            oifname "vpn-rtr" masquerade
+          }
+        }
+      '';
+      vpnCgroupsStart = pkgs.writeShellScript "vpn-cgroups-start" ''
+        set -eu
+        cg=/sys/fs/cgroup/system.slice/vpn-cgroups.service
+        mkdir -p "$cg/on"
+        ${nft} delete table inet vpn_split 2>/dev/null || true
+        ${nft} delete table ip vpn_split_nat 2>/dev/null || true
+        ${nft} -f ${nftRules}
+        exec ${self'.packages.vpnhost}/bin/vpnhost --daemon --user ${constants.username}
+      '';
+      vpnCgroupsStop = pkgs.writeShellScript "vpn-cgroups-stop" ''
+        ${nft} delete table inet vpn_split 2>/dev/null || true
+        ${nft} delete table ip vpn_split_nat 2>/dev/null || true
+        rm -f /run/vpnhost/sock
+        rmdir /run/vpnhost 2>/dev/null || true
+      '';
+      policyRule = r: "fwmark ${vpnMark} to ${r.cidr} lookup main";
+      vpnPolicyStart = pkgs.writeShellScript "vpn-policy-start" ''
+        set -eu
+        ${ip} route replace default via 10.200.0.2 dev vpn-rtr table ${vpnTable}
+        ${lib.concatMapStrings (r: ''
+          ${ip} rule del pref ${toString r.pref} 2>/dev/null || true
+          ${ip} rule add pref ${toString r.pref} ${policyRule r}
+        '') bypass}
+        ${ip} rule del pref 4100 2>/dev/null || true
+        ${ip} rule add pref 4100 fwmark ${vpnMark} lookup ${vpnTable}
+      '';
+      vpnPolicyStop = pkgs.writeShellScript "vpn-policy-stop" ''
+        set -u
+        ${lib.concatMapStrings (r: ''
+          ${ip} rule del pref ${toString r.pref} 2>/dev/null || true
+        '') bypass}
+        ${ip} rule del pref 4100 2>/dev/null || true
+        ${ip} route flush table ${vpnTable} 2>/dev/null || true
+      '';
+    in
     {
       sops.secrets."pipi/amnezia/privateKey" = { };
       sops.secrets."pipi/amnezia/presharedKey" = { };
@@ -126,7 +207,42 @@
         setuid = true;
         permissions = "u+rx,g+rx,o-rwx";
       };
-      environment.systemPackages = [ self'.packages.vpnrun ];
+
+      # Persistent marked cgroup for host-netns processes whose traffic is
+      # steered into the "vpn" namespace. vpnhostd keeps the service (and its
+      # cgroup) alive; the nftables socket-cgroup rule is loaded after the
+      # directory exists so its cgroup ID never goes stale.
+      systemd.services.vpn-cgroups = {
+        description = "VPN split-tunnel cgroup tree and nftables rules";
+        wantedBy = [ "multi-user.target" ];
+        serviceConfig = {
+          Type = "simple";
+          ExecStart = "${vpnCgroupsStart}";
+          ExecStopPost = "${vpnCgroupsStop}";
+        };
+      };
+
+      # Policy routing for marked sockets. Separate from wireguard-vpn.service
+      # so changing/starting it never restarts the tunnel (sshd runs in the vpn ns).
+      systemd.services.vpn-policy = {
+        description = "VPN split-tunnel policy routing";
+        wantedBy = [ "multi-user.target" ];
+        requires = [ "wireguard-vpn.service" ];
+        after = [ "wireguard-vpn.service" ];
+        partOf = [ "wireguard-vpn.service" ];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          ExecStart = "${vpnPolicyStart}";
+          ExecStopPost = "${vpnPolicyStop}";
+        };
+      };
+
+      environment.systemPackages = [
+        self'.packages.vpnrun
+        self'.packages.vpnhost
+        pkgs.nftables
+      ];
     };
   perSystem = { pkgs, ... }: {
     packages = {
@@ -216,6 +332,18 @@
         '';
         installPhase = ''
           install -Dm755 vpnns $out/bin/vpnns
+        '';
+      };
+      vpnhost = pkgs.stdenv.mkDerivation {
+        pname = "vpnhost";
+        version = "1.0";
+        src = ./vpnhost.c;
+        dontUnpack = true;
+        buildPhase = ''
+          $CC -O2 -Wall -Wextra -o vpnhost "$src"
+        '';
+        installPhase = ''
+          install -Dm755 vpnhost $out/bin/vpnhost
         '';
       };
     };

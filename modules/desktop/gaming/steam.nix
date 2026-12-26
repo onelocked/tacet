@@ -13,12 +13,15 @@
       programs.steam = {
         enable = true;
         protontricks.enable = true;
-        extraPackages = with pkgs; [
-          mangohud
-          gamemode
-          pulseaudio
-          systemd
-        ];
+        extraPackages =
+          with pkgs;
+          [
+            mangohud
+            gamemode
+            pulseaudio
+            systemd
+          ]
+          ++ lib.optional (constants.username == "pipi") self'.packages.vpnhost;
         package =
           pkgs.steam.override {
             extraLibraries = pkgs: [
@@ -227,18 +230,6 @@
           '';
       };
       perUser.pipi = {
-        forte.xdg.desktopEntries = {
-          "steam-vpn" = {
-            name = "Steam (VPN)";
-            genericName = "Gaming Platform";
-            comment = "Steam running inside the VPN network namespace";
-            exec = "${self'.packages.vpnrun}/bin/vpnrun ${config.programs.steam.package}/bin/steam %U";
-            terminal = false;
-            type = "Application";
-            icon = "steam";
-            categories = [ "Game" ];
-          };
-        };
         forte.hyprland.lua.window-rules = # lua
           ''
             hl.window_rule({
