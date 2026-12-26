@@ -126,19 +126,19 @@
             float = true,
           })
         '';
-      perUser.onelock = {
-        hj.systemd.services = {
-          steam-autostart = {
-            enableDefaultPath = false;
-            description = "steam autostart";
-            after = [ "graphical-session.target" ];
-            wantedBy = [ "graphical-session.target" ];
-            serviceConfig = {
-              Type = "simple";
-              ExecStart = "${lib.getExe config.programs.steam.package}";
-            };
+      hj.systemd.services = {
+        steam = {
+          enableDefaultPath = false;
+          description = "steam autostart";
+          after = [ "graphical-session.target" ];
+          wantedBy = [ "graphical-session.target" ];
+          serviceConfig = {
+            Type = "simple";
+            ExecStart = "${lib.getExe config.programs.steam.package}";
           };
         };
+      };
+      perUser.onelock = {
         forte.hyprland.lua.window-rules = # lua
           ''
             hl.window_rule({
@@ -241,11 +241,10 @@
             hl.window_rule({
               name = "steam-move-workspace",
               match = { class = "^steam$" },
-              workspace = "2",
+              workspace = "2 silent",
               scrolling_width = 0.7,
               opacity = "0.9 override",
             })
-
           '';
       };
     };
