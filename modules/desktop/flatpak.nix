@@ -23,6 +23,14 @@
             ];
           };
         };
+
+        systemd.tmpfiles.settings."10-flatpak-dir" = {
+          "${constants.homedir}/.var".d = {
+            mode = "0700";
+            user = constants.username;
+            group = config.users.users.${constants.username}.group;
+          };
+        };
       };
       options.forte.flatpak = {
         enable = lib.mkEnableOption "Flatpak";

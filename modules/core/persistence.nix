@@ -8,6 +8,11 @@
     }:
     let
       cfg = config.forte.persist;
+      homeDirAttrs = {
+        mode = "0700";
+        user = constants.username;
+        group = config.users.users.${constants.username}.group;
+      };
     in
     {
       config = lib.mkIf cfg.enable {
@@ -28,6 +33,19 @@
         };
 
         systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
+
+        systemd.tmpfiles.settings."10-home-dirs" = {
+          "${constants.homedir}/.cache".d = homeDirAttrs;
+          "${constants.homedir}/.config".d = homeDirAttrs;
+          "${constants.homedir}/.local".d = homeDirAttrs;
+          "${constants.homedir}/.local/share".d = homeDirAttrs;
+          "${constants.homedir}/.local/state".d = homeDirAttrs;
+        };
+
+        systemd.services.nixos-core-persistence = {
+          wants = [ "systemd-tmpfiles-setup.service" ];
+          after = [ "systemd-tmpfiles-setup.service" ];
+        };
 
         system.nixos-core.persistence =
           let

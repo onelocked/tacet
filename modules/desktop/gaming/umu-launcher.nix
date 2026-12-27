@@ -7,14 +7,6 @@
 
         boot.kernel.sysctl."dev.tty.legacy_tiocsti" = 0;
 
-        systemd.tmpfiles.settings."10-localshare" = {
-          "${constants.username}/.local/share".d = {
-            mode = "0700";
-            user = constants.username;
-            group = "users";
-          };
-        };
-
         systemd.tmpfiles.settings."10-umu" = {
           "/games/umu".d = {
             mode = "0700";
