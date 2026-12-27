@@ -51,7 +51,7 @@
               --setenv NIX_REMOTE "unix:///nix/var/nix/daemon-socket/socket"
             )
           fi
-          # Main checkout only: worktree gitdirs live in ~/NixOS/.git; never bind $HOME.
+
           if [ -d "$HOME/NixOS" ]; then
             runtime_args+=(--bind "$HOME/NixOS" "$HOME/NixOS")
           fi

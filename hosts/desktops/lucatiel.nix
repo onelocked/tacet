@@ -149,6 +149,11 @@
       networking.interfaces.enp6s0.wakeOnLan.enable = true;
       hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
+      powerManagement = {
+        cpuFreqGovernor = "powersave";
+        cpufreq.min = 800000;
+      };
+
       hardware.graphics = {
         enable32Bit = true;
         extraPackages = with pkgs; [

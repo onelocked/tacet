@@ -127,7 +127,6 @@
               "thp_anon=madvise"
 
               "hpet=disable" # Kill the High Precision Event Timer
-              "intel_idle.max_cstate=1"
             ];
             boot.kernel.sysctl = {
               "kernel.sched_cfs_bandwidth_slice_us" = 3000;
