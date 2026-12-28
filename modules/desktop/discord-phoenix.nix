@@ -186,10 +186,10 @@
               exec = "${self'.packages.vpnhost}/bin/vpnhost ${self'.packages.discord-phoenix}/bin/discord-phoenix %U";
               terminal = false;
               type = "Application";
-              icon = "com.discord.libdiscord";
+              icon = "discord";
             };
             "discord-alt" = {
-              name = "Discord";
+              name = "Discord Alt";
               genericName = "nevesomm";
               exec = "${self'.packages.vpnhost}/bin/vpnhost ${discord-phoenix-alt}/bin/discord-phoenix-alt %U";
               terminal = false;
