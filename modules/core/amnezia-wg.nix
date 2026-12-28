@@ -11,6 +11,7 @@
     let
       vpnMark = "0x4242";
       vpnTable = "200";
+      vpnMss = "1240";
       bypass = [
         {
           pref = 4000;
@@ -45,6 +46,11 @@
             type route hook output priority mangle; policy accept;
             socket cgroupv2 level 3 "system.slice/vpn-cgroups.service/on" meta nfproto ipv6 drop
             socket cgroupv2 level 3 "system.slice/vpn-cgroups.service/on" counter meta mark set ${vpnMark}
+            socket cgroupv2 level 3 "system.slice/vpn-cgroups.service/on" tcp flags syn tcp option maxseg size set ${vpnMss}
+          }
+          chain input {
+            type filter hook input priority mangle; policy accept;
+            iifname "vpn-rtr" tcp flags syn tcp option maxseg size set ${vpnMss}
           }
         }
         table ip vpn_split_nat {

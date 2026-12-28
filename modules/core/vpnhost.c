@@ -412,6 +412,11 @@ int main(int argc, char **argv) {
   if (request(req, resp, sizeof(resp)) < 0)
     return 1;
 
+  /* Keep Steam's launch wrapper from moving the game into its own systemd
+   * scope, which would take it back out of the marked cgroup. */
+  setenv("STEAM_LAUNCH_WRAPPER_SCOPE", "0", 1);
+  setenv("PRESSURE_VESSEL_SYSTEMD_SCOPE", "0", 1);
+
   execvp(argv[cmd_idx], &argv[cmd_idx]);
   err = errno;
   fprintf(stderr, "vpnhost: execvp %s: %s\n", argv[cmd_idx], strerror(err));
