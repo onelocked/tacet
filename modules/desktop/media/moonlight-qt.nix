@@ -39,26 +39,6 @@
         '';
     };
     perUser.pipi = {
-      forte.xdg.desktopEntries = {
-        "firekeeper" = {
-          name = "firekeeper";
-          genericName = "Moonlight stream";
-          comment = "Start streaming gaming-pc";
-          exec = "app2unit moonlight stream firekeeper nix";
-          type = "Application";
-          icon = "moonlight";
-          startupNotify = false;
-        };
-        "lucatiel" = {
-          name = "firekeeper";
-          genericName = "Moonlight stream";
-          comment = "Start streaming gaming-pc";
-          exec = "app2unit moonlight stream lucatiel desktop";
-          type = "Application";
-          icon = "moonlight";
-          startupNotify = false;
-        };
-      };
       hj.systemd.services.moonpost = {
         enableDefaultPath = false;
         description = "moonshine - HTTP trigger for Moonlight streams";
