@@ -56,7 +56,7 @@
                 psk = "$WIFI_PSK";
               };
               ipv4.method = "auto";
-              ipv6.method = "auto";
+              ipv6.method = "disabled";
             };
           };
         };

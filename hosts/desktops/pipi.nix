@@ -28,6 +28,7 @@
         forte.gpu-screen-recorder.enable = true;
         forte.thumbnailer.enable = true;
         services.flatpak.enable = true;
+        networking.enableIPv6 = false;
 
         systemd.services.sshd = {
           requires = [ "wireguard-vpn.service" ];
