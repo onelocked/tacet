@@ -26,6 +26,8 @@
           brotli
           autoPatchelfHook
           makeWrapper
+          patchelf
+          wrapGAppsHook3
         ];
 
         buildInputs = with pkgs; [
@@ -34,11 +36,16 @@
           at-spi2-atk
           at-spi2-core
           cairo
+          dbus.lib
           expat
           fontconfig
           gdk-pixbuf
           glib
+          glib-networking
+          gsettings-desktop-schemas
           cups
+          gtk3
+          krb5.lib
           libgbm
           libglvnd
           libpulseaudio
@@ -58,6 +65,9 @@
           pango
           pciutils
           pipewire
+          shared-mime-info
+          speechd-minimal
+          stdenv.cc.cc.lib
           systemdLibs
           wayland
           curl
@@ -71,27 +81,40 @@
 
         ];
 
-        runtimeDependencies = [ pkgs.stdenv.cc.cc.lib ];
+        autoPatchelfFlags = [ "--preserve-origin" ];
 
         dontUnpack = true;
         dontStrip = true;
+        dontWrapGApps = true;
 
         installPhase = # bash
           ''
             mkdir -p $out/opt/discord-phoenix $out/bin
             brotli -d < $src | tar xf - --strip-components=1 -C $out/opt/discord-phoenix files
             chmod +x $out/opt/discord-phoenix/bin/discord-phoenix
-            install -Dm644 ${inputs.sunbird} $out/lib/libphoenix-linux-x86_64.so
 
+            # The codec helper clears its environment and dlopens OpenH264 by fd,
+            # so it must load libstdc++ before that happens.
+            helper=$out/opt/discord-phoenix/lib/discord-phoenix/discord-openh264-helper
+            if [[ -x "$helper" ]]; then
+              patchelf --add-needed libstdc++.so.6 "$helper"
+            fi
+
+            install -Dm644 ${inputs.sunbird} $out/lib/libphoenix-linux-x86_64.so
+            ln -s $out/opt/discord-phoenix/share $out/share
+          '';
+
+        preFixup = # bash
+          ''
             makeWrapper $out/opt/discord-phoenix/bin/discord-phoenix $out/bin/discord-phoenix \
               --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath finalAttrs.buildInputs} \
               --prefix LD_LIBRARY_PATH : ${pkgs.addDriverRunpath.driverLink}/lib \
-              --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${pkgs.lib.makeSearchPath "lib/gstreamer-1.0" finalAttrs.buildInputs} \
               --prefix XDG_DATA_DIRS : ${pkgs.addDriverRunpath.driverLink}/share \
               --set LD_PRELOAD "$out/lib/libphoenix-linux-x86_64.so" \
-              --suffix VK_ADD_DRIVER_FILES : ${pkgs.addDriverRunpath.driverLink}/share/vulkan/icd.d
-
-            ln -s $out/opt/discord-phoenix/share $out/share
+              --suffix VK_ADD_DRIVER_FILES : ${pkgs.addDriverRunpath.driverLink}/share/vulkan/icd.d \
+              "''${gappsWrapperArgs[@]}" \
+              --suffix XDG_DATA_DIRS : ${pkgs.shared-mime-info}/share \
+              --suffix PATH : ${pkgs.lib.makeBinPath [ pkgs.xdg-utils pkgs.zenity ]}
           '';
       });
     };
