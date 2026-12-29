@@ -240,12 +240,12 @@
     "type": "github",
     "owner": "feschber",
     "repo": "lan-mouse",
-    "rev": "b11c34cb5bbb6deedcd26ab62c091ece033db2d2",
-    "narHash": "sha256-VrN47m0JN4wFb4Jd0kz6wmAKl2IMgrSVan5J5PxcYn4=",
-    "lastModified": 1798490902,
+    "rev": "77d6a2070d3406a340766c52ff53865719e9dff2",
+    "narHash": "sha256-MOi5SXB1dWGXVWRPhxq9sqQ31eSXhJ4/wAJBvnPonpM=",
+    "lastModified": 1798116526,
     "archive": {
-      "hash": "sha256-KED7yEiImdl30V/uj+zBesEQWeeTUef18zYoNmRp61Y=",
-      "outHash": "sha256-KYouFss5B7kv2cBYTyUJMyueD9/kQ1FalOCmB+xXIew="
+      "hash": "sha256-DpdSak0fHjCsALq324vQFR7jWAHCY3me7p43idw5AEI=",
+      "outHash": "sha256-D/TGNHnH0BP6HXh3XTrMW6LP3/bAE8N7OCzo/JPvBQk="
     },
     "public": true
   },
