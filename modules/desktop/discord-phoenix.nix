@@ -114,7 +114,12 @@
               --suffix VK_ADD_DRIVER_FILES : ${pkgs.addDriverRunpath.driverLink}/share/vulkan/icd.d \
               "''${gappsWrapperArgs[@]}" \
               --suffix XDG_DATA_DIRS : ${pkgs.shared-mime-info}/share \
-              --suffix PATH : ${pkgs.lib.makeBinPath [ pkgs.xdg-utils pkgs.zenity ]}
+              --suffix PATH : ${
+                pkgs.lib.makeBinPath [
+                  pkgs.xdg-utils
+                  pkgs.zenity
+                ]
+              }
           '';
       });
     };
@@ -206,7 +211,7 @@
             "com.discord.libdiscord" = {
               name = "Discord Phoenix";
               genericName = "0350am";
-              exec = "${self'.packages.vpnhost}/bin/vpnhost ${self'.packages.discord-phoenix}/bin/discord-phoenix %U";
+              exec = "${self'.packages.vpnrun}/bin/vpnrun ${self'.packages.discord-phoenix}/bin/discord-phoenix %U";
               terminal = false;
               type = "Application";
               icon = "discord";
@@ -214,7 +219,7 @@
             "discord-alt" = {
               name = "Discord Alt";
               genericName = "nevesomm";
-              exec = "${self'.packages.vpnhost}/bin/vpnhost ${discord-phoenix-alt}/bin/discord-phoenix-alt %U";
+              exec = "${self'.packages.vpnrun}/bin/vpnrun ${discord-phoenix-alt}/bin/discord-phoenix-alt %U";
               terminal = false;
               type = "Application";
               icon = "discord";
@@ -242,7 +247,7 @@
               serviceConfig = {
                 Type = "simple";
                 KillMode = "process";
-                ExecStart = "${self'.packages.vpnhost}/bin/vpnhost ${self'.packages.discord-phoenix}/bin/discord-phoenix";
+                ExecStart = "${self'.packages.vpnrun}/bin/vpnrun ${self'.packages.discord-phoenix}/bin/discord-phoenix";
               };
             };
           };

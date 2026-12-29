@@ -11,7 +11,7 @@
     let
       vpnMark = "0x4242";
       vpnTable = "200";
-      vpnMss = "1240";
+      vpnMss = "1380";
       bypass = [
         {
           pref = 4000;
@@ -101,7 +101,7 @@
 
       networking.wireguard.interfaces.vpn = {
         type = "amneziawg";
-        mtu = 1280;
+        mtu = 1420;
         ips = [ "10.8.0.3/32" ];
         privateKeyFile = config.sops.secrets."pipi/amnezia/privateKey".path;
 
@@ -132,9 +132,9 @@
           ${pkgs.iproute2}/bin/ip link set vpn-rtr-peer netns vpn
 
           ${pkgs.iproute2}/bin/ip addr add 10.200.0.1/30 dev vpn-rtr
-          ${pkgs.iproute2}/bin/ip link set vpn-rtr mtu 1280 up
+          ${pkgs.iproute2}/bin/ip link set vpn-rtr mtu 1420 up
           ${pkgs.iproute2}/bin/ip -n vpn addr add 10.200.0.2/30 dev vpn-rtr-peer
-          ${pkgs.iproute2}/bin/ip -n vpn link set vpn-rtr-peer mtu 1280 up
+          ${pkgs.iproute2}/bin/ip -n vpn link set vpn-rtr-peer mtu 1420 up
 
           # Route only the selected hosts into the namespace
           ${

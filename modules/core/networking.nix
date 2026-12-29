@@ -55,7 +55,11 @@
                 key-mgmt = "wpa-psk";
                 psk = "$WIFI_PSK";
               };
-              ipv4.method = "auto";
+              ipv4 = {
+                method = "auto";
+                ignore-auto-dns = "true";
+                dns = "1.1.1.1;8.8.8.8;77.88.8.8;77.88.8.1";
+              };
               ipv6.method = "disabled";
             };
           };
