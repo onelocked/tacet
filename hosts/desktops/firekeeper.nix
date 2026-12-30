@@ -12,6 +12,7 @@
         remote-access
         agents
         dev
+        syncthing
       ];
       extraConfig =
         {

@@ -9,3 +9,6 @@ creation_rules:
   - path_regex: vps\.yaml$
     key_groups:
       - age: [*vps_key]
+  - path_regex: syncthing\.yaml$
+    key_groups:
+      - age: [*personal]

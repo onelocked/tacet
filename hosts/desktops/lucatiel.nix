@@ -11,6 +11,7 @@
         neovim
         shadps4
         dev
+        syncthing
       ];
       extraConfig =
         {

@@ -9,6 +9,7 @@
         media
         gaming
         vpn
+        syncthing
       ];
       extraConfig = { lib, pkgs, ... }: {
 
