@@ -88,9 +88,9 @@
     "type": "git",
     "url": "https://gitea.onelock.org/onelock/cinamoroll-shell",
     "ref": "HEAD",
-    "rev": "9509542e5cfd3e471cb19df18fbecc025ce53b3d",
-    "narHash": "sha256-C8/5lr13QegtngHFhaZCC5OHG1BvQSmyN4LU3S10A7A=",
-    "lastModified": 1798671379
+    "rev": "431027b8d9dc788ae4183d086379a38fa0cb0839",
+    "narHash": "sha256-4wstqtZbE0L6R95O73JiRG5UcrKup++PlCkrLIj9Fow=",
+    "lastModified": 1798739968
   },
   "cliphist": {
     "type": "github",

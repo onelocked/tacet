@@ -64,7 +64,7 @@ in
 
               runtimeInputs = [
                 self'.packages.tack
-                pkgs.delta
+                pkgs.hunk
                 pkgs.nh
               ];
 
@@ -171,7 +171,7 @@ in
                   ${addPatchCommands}
 
                   ${lib.optionalString (cfg != oldTackToml) # bash
-                    ''delta --dark --paging=never --diff-highlight "$TMP_PINS" "$PINS_FILE" || true''
+                    ''git diff --no-index -- "$TMP_PINS" "$PINS_FILE" | TERM=dumb GIT_PAGER=hunk hunk pager || true''
                   }
 
                   if [[ $# -gt 0 ]]; then
