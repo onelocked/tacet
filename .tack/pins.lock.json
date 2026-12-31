@@ -50,6 +50,7 @@
     "tack": "github:manic-systems/tack",
     "theme-store": "github:zen-browser/theme-store",
     "tuishell": "git+https://gitea.onelock.org/onelock/tuishell",
+    "vpnhost": "github:onelocked/vpnhost",
     "yazbar": "github:onelocked/yazbar.yazi",
     "yazi": "github:sxyazi/yazi",
     "yazi-plugins": "github:yazi-rs/plugins",
@@ -568,6 +569,15 @@
     "rev": "d227a5bc0b3c7576b99fa15fd61c0e316447226c",
     "narHash": "sha256-+NqQat1xXo2/7aQ+grVbPaL0Gce5iKW964X7tZ2ah08=",
     "lastModified": 1797261033
+  },
+  "vpnhost": {
+    "type": "github",
+    "owner": "onelocked",
+    "repo": "vpnhost",
+    "rev": "949a7e5bd654ab76917da0c046cbf0495737b23a",
+    "narHash": "sha256-gYHeTBx23HAzY59WvqOVhZpJ7b1Tqe0+cF0sbaMy9rw=",
+    "lastModified": 1798682470,
+    "public": true
   },
   "yazbar": {
     "type": "github",

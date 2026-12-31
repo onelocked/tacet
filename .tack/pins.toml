@@ -265,6 +265,12 @@ group = "desktop"
 type = "fetch"
 url = "git+https://gitea.onelock.org/onelock/tuishell"
 
+[inputs.vpnhost]
+frozen = true
+group = "custom"
+type = "fetch"
+url = "gh:onelocked/vpnhost"
+
 [inputs.yazbar]
 group = "sxyazi"
 type = "fetch"

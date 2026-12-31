@@ -254,8 +254,26 @@
         pkgs.nftables
       ];
     };
-  perSystem = { pkgs, ... }: {
+  tack.inputs.vpnhost = {
+    url = "gh:onelocked/vpnhost";
+    type = "fetch";
+    frozen = true;
+    group = "custom";
+  };
+  perSystem = { pkgs, inputs, ... }: {
     packages = {
+      vpnhost = pkgs.stdenv.mkDerivation {
+        pname = "vpnhost";
+        version = "1.0";
+        src = inputs.vpnhost;
+        dontUnpack = true;
+        buildPhase = ''
+          $CC -O2 -Wall -Wextra -o vpnhost "$src/vpnhost.c"
+        '';
+        installPhase = ''
+          install -Dm755 vpnhost $out/bin/vpnhost
+        '';
+      };
       vpnrun = pkgs.writeShellScriptBin "vpnrun" ''
         exec /run/wrappers/bin/vpnns "$@"
       '';
@@ -342,18 +360,6 @@
         '';
         installPhase = ''
           install -Dm755 vpnns $out/bin/vpnns
-        '';
-      };
-      vpnhost = pkgs.stdenv.mkDerivation {
-        pname = "vpnhost";
-        version = "1.0";
-        src = ./vpnhost.c;
-        dontUnpack = true;
-        buildPhase = ''
-          $CC -O2 -Wall -Wextra -o vpnhost "$src"
-        '';
-        installPhase = ''
-          install -Dm755 vpnhost $out/bin/vpnhost
         '';
       };
     };
