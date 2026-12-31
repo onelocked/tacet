@@ -10,8 +10,8 @@
     {
       hj.packages = [ self'.packages.rls ];
       environment.shellAliases = {
-        ls = "${self'.packages.rls}/bin/rls";
-        la = "${self'.packages.rls}/bin/rls --show-hidden";
+        ls = "${self'.packages.rls}/bin/rls --git --show-links";
+        la = "${self'.packages.rls}/bin/rls --show-hidden --show-links --git";
       };
     };
 }
