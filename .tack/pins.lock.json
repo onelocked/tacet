@@ -54,6 +54,7 @@
     "yazbar": "github:onelocked/yazbar.yazi",
     "yazi": "github:sxyazi/yazi",
     "yazi-plugins": "github:yazi-rs/plugins",
+    "youtube-aspect-ratio": "github:onelocked/youtube-aspect-ratio",
     "zen-browser": "github:0xc000022070/zen-browser-flake"
   },
   "amdgpu_top": {
@@ -606,6 +607,19 @@
     "archive": {
       "hash": "sha256-Rti13e00glTrswJUZSq+4u+teF1Ud3qn8X0jP2ovFWY=",
       "outHash": "sha256-n5kDDtdLqik/nalNwbaVXmzSlwNbHlm2uMNh8uggW4Y="
+    },
+    "public": true
+  },
+  "youtube-aspect-ratio": {
+    "type": "github",
+    "owner": "onelocked",
+    "repo": "youtube-aspect-ratio",
+    "rev": "8e2ec08d805ed17fea3f42f0137c414f69a1fe3c",
+    "narHash": "sha256-1nctaTRL9UqCbvCH2F0hs28V2uQJ1H6JhapvAMARHt0=",
+    "lastModified": 1798726034,
+    "archive": {
+      "hash": "sha256-MdPOalRn5mwfKXjt38xXyK2HvnnS1x7uSNhAWrN8otI=",
+      "outHash": "sha256-5iMLt/YoiHv0u1kgq1a3eyp7FwzXLHxkYCYtA8CZF0c="
     },
     "public": true
   },

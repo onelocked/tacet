@@ -15,10 +15,30 @@ let
   ];
 in
 {
-  tack.inputs.helium-browser = {
-    url = "gh:amaanq/helium-flake";
-    group = "browser";
+  tack.inputs = {
+    helium-browser = {
+      url = "gh:amaanq/helium-flake";
+      group = "browser";
+    };
+    youtube-aspect-ratio = {
+      url = "gh:onelocked/youtube-aspect-ratio";
+      type = "fetch";
+      group = "browser";
+    };
   };
+
+  perSystem =
+    { pkgs, inputs, ... }:
+    {
+      packages.helium-youtube-aspect-host = pkgs.rustPlatform.buildRustPackage {
+        pname = "helium-youtube-aspect-host";
+        version = "0.1.0";
+        src = inputs.youtube-aspect-ratio + "/host";
+        cargoLock.lockFile = inputs.youtube-aspect-ratio + "/host/Cargo.lock";
+        doCheck = false;
+        meta.mainProgram = "helium-youtube-aspect-host";
+      };
+    };
 
   exo.mods.desktop = {
     forte.helium-browser = {
@@ -136,6 +156,9 @@ in
     {
       lib,
       packages',
+      self',
+      inputs,
+      wrapPackage,
       config,
       ...
     }:
@@ -144,7 +167,22 @@ in
     in
     {
       config = lib.mkIf cfg.enable {
-        hj.packages = [ cfg.package ];
+        hj.packages = [
+          cfg.package
+          self'.packages.helium-youtube-aspect-host
+        ];
+
+        hj.xdg.config.files."net.imput.helium/NativeMessagingHosts/helium_youtube_aspect.json".text =
+          builtins.toJSON
+            {
+              name = "helium_youtube_aspect";
+              description = "Resize Helium's scrolling column to match a YouTube video's aspect ratio";
+              path = "${self'.packages.helium-youtube-aspect-host}/bin/helium-youtube-aspect-host";
+              type = "stdio";
+              allowed_origins = [
+                "chrome-extension://lcfbgkenpmjnmegkddipimnbedmbgaij/"
+              ];
+            };
 
         forte.persist.home.directories = [
           ".config/net.imput.helium"
@@ -160,7 +198,11 @@ in
         enable = lib.mkEnableOption "helium-browser";
         package = lib.mkOption {
           type = lib.types.package;
-          default = packages'.helium-browser;
+          default = wrapPackage {
+            package = packages'.helium-browser;
+            binName = "helium";
+            args = [ "--load-extension=${inputs.youtube-aspect-ratio}" ];
+          };
         };
         setAsDefaultBrowser = lib.mkOption {
           type = lib.types.bool;

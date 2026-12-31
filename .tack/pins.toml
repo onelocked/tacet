@@ -285,6 +285,11 @@ group = "sxyazi"
 type = "fetch"
 url = "gh:yazi-rs/plugins"
 
+[inputs.youtube-aspect-ratio]
+group = "browser"
+type = "fetch"
+url = "gh:onelocked/youtube-aspect-ratio"
+
 [inputs.zen-browser]
 group = "browser"
 url = "gh:0xc000022070/zen-browser-flake"
