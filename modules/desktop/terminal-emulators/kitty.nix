@@ -261,7 +261,6 @@
                         name = "super-q";
                         runtimeInputs = [
                           pkgs.jq
-                          pkgs.libnotify
                           config.forte.herdr.package
                           cfg.package
                         ];
@@ -279,35 +278,20 @@
                                | select(test("(^|/)herdr$"))] | length > 0' >/dev/null
                           }
 
-                          close_herdr_pane() {
-                            local info pane ws count
-                            info=$(herdr pane current) || return 1
-                            pane=$(jq -r '.result.pane.pane_id // empty' <<<"$info")
-                            ws=$(jq -r '.result.pane.workspace_id // empty' <<<"$info")
-                            [ -n "$pane" ] && [ -n "$ws" ] || return 1
-                            count=$(herdr pane list | jq --arg ws "$ws" '[.result.panes[] | select(.workspace_id == $ws)] | length') || return 1
-                            if [ "$count" -le 1 ]; then
-                              notify-send -u normal "herdr" "Last pane in workspace — not closing (prefix+x closes with confirmation)"
-                              return 1
-                            fi
-                            herdr pane close "$pane"
-                          }
-
-                          close_kitty_window() {
-                            local id
-                            id=$(kitty @ --to "$socket" ls | jq -r '
+                          focused_window_id() {
+                            kitty @ --to "$socket" ls | jq -r '
                               [.[] | select(.is_focused)
                                | .tabs[] | .windows[]
                                | select(.is_focused)
-                               | .id][0] // empty') || return 1
-                            [ -n "$id" ] || return 1
-                            kitty @ --to "$socket" close-window -m "id:$id"
+                               | .id][0] // empty'
                           }
 
                           if is_herdr_window; then
-                            close_herdr_pane
+                            herdr client close-pane
                           else
-                            close_kitty_window
+                            id=$(focused_window_id) || exit 1
+                            [ -n "$id" ] || exit 1
+                            kitty @ --to "$socket" close-window -m "id:$id"
                           fi
                         '';
                       };
